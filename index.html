@@ -178,16 +178,16 @@
     <section class="pulse-strip" aria-label="Verified SFI JNU Unit highlights">
       <div class="container pulse-grid">
         <div class="pulse-item">
+          <span class="pulse-value">99K+</span>
+          <span class="pulse-label">Followers on Facebook (sfijnuunit)</span>
+        </div>
+        <div class="pulse-item">
           <span class="pulse-value">21.5K+</span>
           <span class="pulse-label">Followers on X (@sfijnuunit)</span>
         </div>
         <div class="pulse-item">
           <span class="pulse-value">2.2K+</span>
           <span class="pulse-label">WhatsApp Channel Followers</span>
-        </div>
-        <div class="pulse-item">
-          <span class="pulse-value">4,720+</span>
-          <span class="pulse-label">Posts on X Since 2016</span>
         </div>
         <div class="pulse-item">
           <span class="pulse-value">1970</span>
@@ -316,7 +316,8 @@
               </div>
             </dl>
             <div class="btn-group">
-              <a class="btn btn-primary" href="https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x" target="_blank" rel="noopener noreferrer">Join WhatsApp Channel &nearr;</a>
+              <a class="btn btn-primary" href="https://forms.gle/joGdgYzSRzpbCAcL7" target="_blank" rel="noopener noreferrer">Official Membership Form &nearr;</a>
+              <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x" target="_blank" rel="noopener noreferrer">WhatsApp Channel &nearr;</a>
               <button class="btn btn-ghost" type="button" id="open-charter-btn">Read Unit Charter</button>
             </div>
           </div>
@@ -411,10 +412,19 @@
       <div class="container">
         <div class="section-header split">
           <div>
-            <p class="eyebrow eyebrow-dark">Real Unit Media &middot; @sfijnuunit</p>
+            <p class="eyebrow eyebrow-dark">Real Unit Media &middot; Facebook &amp; X</p>
             <h2 class="section-title title-on-dark">From our official pages</h2>
           </div>
-          <p class="section-intro intro-on-dark">Pulled directly from publicly accessible official posts on X. Instagram returned HTTP 429 and Facebook required sign-in, so drop additional campus photos anytime to expand this gallery.</p>
+          <p class="section-intro intro-on-dark">22 real photographs, posters, memorandums, and statements drawn directly from SFI JNU Unit's official Facebook page (<code>facebook.com/sfijnuunit</code>) and X handle (<code>@sfijnuunit</code>). Click any card to view full size.</p>
+        </div>
+
+        <div class="filter-bar filter-bar--dark" role="group" aria-label="Filter gallery by category" id="gallery-filters">
+          <button class="filter-chip filter-chip--dark is-active" type="button" data-gfilter="all">All</button>
+          <button class="filter-chip filter-chip--dark" type="button" data-gfilter="marches">Marches &amp; Solidarity</button>
+          <button class="filter-chip filter-chip--dark" type="button" data-gfilter="events">Events &amp; Meetings</button>
+          <button class="filter-chip filter-chip--dark" type="button" data-gfilter="statements">Statements &amp; Memos</button>
+          <button class="filter-chip filter-chip--dark" type="button" data-gfilter="posters">Helpdesks &amp; Posters</button>
+          <span class="gallery-count" id="gallery-count" aria-live="polite"></span>
         </div>
 
         <div class="poster-gallery-grid" id="gallery-grid"></div>
@@ -449,7 +459,7 @@
             <p class="eyebrow">Campus Calendar</p>
             <h2 class="section-title">Public lectures &amp; gatherings</h2>
           </div>
-          <p class="section-intro">Featuring our recent documented public lecture (<em>Mapping Inclusion</em>, Aug 18, 2026) alongside editable slots for upcoming programmes in <code>app.js</code>.</p>
+          <p class="section-intro">Documented marches, vigils, public meetings, and study circles from SFI JNU Unit's official Facebook page, X feed, RoSC, and Dastak.</p>
         </div>
 
         <div class="event-list" id="event-list"></div>
@@ -494,7 +504,7 @@
 
         <form class="join-form" id="join-form" novalidate>
           <h3 class="form-title">Membership &amp; Interest Form</h3>
-          <p class="form-note">Local preview form &mdash; connect to a backend/Google Form endpoint before going live, or use the QR code on the official poster above.</p>
+          <p class="form-note">Local preview form &mdash; or join directly right now via the <a class="inline-link-light" href="https://forms.gle/joGdgYzSRzpbCAcL7" target="_blank" rel="noopener noreferrer">official SFI membership Google Form &nearr;</a> or the QR code on the poster above.</p>
 
           <div class="form-row">
             <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
@@ -633,7 +643,7 @@
       <figcaption>
         <strong id="lightbox-title"></strong>
         <span id="lightbox-caption"></span>
-        <a class="lightbox-link" id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open original post on X &nearr;</a>
+        <a class="lightbox-link" id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open original source &nearr;</a>
       </figcaption>
     </figure>
     <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="Next image">&rarr;</button>

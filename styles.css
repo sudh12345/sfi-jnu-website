@@ -770,6 +770,16 @@ code {
 .filter-chip:hover { border-color: var(--crimson-500); color: var(--crimson-600); }
 .filter-chip.is-active { background: var(--crimson-500); color: #ffffff; border-color: var(--crimson-500); }
 
+.filter-bar--dark { justify-content: flex-start; margin-bottom: 1.75rem; align-items: center; }
+.filter-chip--dark {
+  background: var(--ink-850);
+  border-color: var(--border-dark);
+  color: rgba(255, 255, 255, 0.86);
+}
+.filter-chip--dark:hover { border-color: rgba(215, 25, 32, 0.65); color: #ffffff; }
+.filter-chip--dark.is-active { background: var(--crimson-500); border-color: var(--crimson-500); color: #ffffff; }
+.gallery-count { margin-left: auto; font-size: 0.84rem; color: var(--text-muted-dark); font-weight: 500; }
+
 .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 
 .campaign-card {
@@ -1141,6 +1151,7 @@ code {
   .pulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .charter-metrics, .card-grid, .poster-gallery-grid, .event-list, .form-row-2, .check-grid, .footer-grid { grid-template-columns: 1fr; }
   .parcha-row { grid-template-columns: 1fr; gap: 0.7rem; }
+  .gallery-count { margin-left: 0; width: 100%; margin-top: 0.2rem; }
   .lightbox-prev { left: 0.5rem; }
   .lightbox-next { right: 0.5rem; }
 }

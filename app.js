@@ -88,62 +88,273 @@
 
   const GALLERY = [
     {
+      src: "assets/fb-bekhauf-azadi.jpg",
+      category: "marches",
+      tag: "March · Facebook",
+      title: "Bekhauf Azaadi March",
+      caption: "Comrade Deevya addressing students during the Bekhauf Azaadi March on campus.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-save-democracy-march.jpg",
+      category: "marches",
+      tag: "March · 06 Dec",
+      title: "Save Democracy March — Barak Hostel to North Gate",
+      caption: "JNUSU call on Mahaparinirvan Diwas defending constitutional values and opposing communal polarisation.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-workers-march.jpg",
+      category: "marches",
+      tag: "Solidarity · Delhi",
+      title: "March of Over One Lakh Workers in Delhi",
+      caption: "Reporting the massive workers' march in Delhi and demands for the Indian Labour Conference.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-workers-flags.jpg",
+      category: "marches",
+      tag: "Rally · Facebook",
+      title: "Red Flag Solidarity Rally",
+      caption: "Wide view of workers and students rallying together in Delhi under red flags.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-public-meeting.jpg",
+      category: "events",
+      tag: "Public Meeting · 29 Nov",
+      title: "The Indian Working Class's Challenge to the Neoliberal State",
+      caption: "SFI JNU public meeting at Teflas with Com. Sudip Dutta, Prof. Jayati Ghosh & Com. Virender Gaur.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-meeting-teflas.jpg",
+      category: "events",
+      tag: "Meeting · Teflas",
+      title: "Study & Struggle Public Meeting",
+      caption: "Speakers addressing students and workers beneath the SFI Study & Struggle banner at Teflas.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-tdor-vigil.jpg",
+      category: "events",
+      tag: "Vigil · 20 Nov",
+      title: "Candlelight Vigil — Transgender Day of Remembrance",
+      caption: "Sabarmati Dhaba vigil honouring lives lost to anti-transgender violence.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-books-in-hand.jpg",
+      category: "marches",
+      tag: "Protest · 19 Nov",
+      title: "Books in Hand Protest — Sabarmati Dhaba",
+      caption: "SFI JNU protest against vandalism of SFI bookstalls in West Bengal.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-campus-rally.jpg",
+      category: "marches",
+      tag: "Campus Rally · Facebook",
+      title: "Campus Solidarity March",
+      caption: "Students marching along the JNU campus avenue with flags and placards.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-hunger-strike-night.jpg",
+      category: "marches",
+      tag: "Movement · Sabarmati T-Point",
+      title: "Indefinite Hunger Strike — Night Gathering",
+      caption: "Students gathered at Sabarmati T-Point in solidarity during the indefinite hunger strike.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-workers-solidarity.jpg",
+      category: "statements",
+      tag: "Solidarity · Facebook",
+      title: "Solidarity with Protesting Contract Workers of JNU",
+      caption: "Official SFI JNU flyer standing with contractual workers and worker-student unity.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-reservation-statement.jpg",
+      category: "statements",
+      tag: "Statement · PhD 2026–27",
+      title: "Reservation Violation in PhD Admissions",
+      caption: "SFI JNU analysis examining reservation roster compliance in the JNU PhD Prospectus 2026–27.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-sss3-memorandum.jpg",
+      category: "statements",
+      tag: "Memorandum · SSS-3",
+      title: "CHS Room 334 Mic & Smart Board Memorandum",
+      caption: "SFI JNU submitted a memorandum to the CHS Chairperson demanding classroom audio and smart board repairs.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-delhi-air-statement.jpg",
+      category: "statements",
+      tag: "Statement · Delhi AQI",
+      title: "Who Has the Right to Breathe Clean Air?",
+      caption: "Cover graphic for SFI JNU's note on Delhi's air quality crisis and public health accountability.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-phd-helpdesk-2026.jpg",
+      category: "posters",
+      tag: "Helpdesk · PhD 2026",
+      title: "SFI JNU 2026 PhD Admission Helpdesk",
+      caption: "Verified unit and JNUSU councillor contacts with WhatsApp group QR for PhD interview applicants.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      src: "assets/fb-mahaparinirvan.jpg",
+      category: "posters",
+      tag: "Poster · 06 Dec",
+      title: "Mahaparinirvan Diwas — Dr. B.R. Ambedkar",
+      caption: "Commemorative poster remembering Baba Saheb Ambedkar on December 6.",
+      url: "https://www.facebook.com/sfijnuunit/",
+      linkLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
       src: "assets/post-join.jpg",
+      category: "posters",
       tag: "Membership · 31 Oct 2026",
       title: "Join SFI JNU — Study & Struggle",
       caption: "Official membership poster with QR codes, student rally photo, and unit contacts.",
-      url: "https://x.com/sfijnuunit/status/2116445710501753095"
+      url: "https://x.com/sfijnuunit/status/2116445710501753095",
+      linkLabel: "Open original post on X ↗"
     },
     {
       src: "assets/post-lecture.jpg",
+      category: "events",
       tag: "Public Lecture · 18 Aug 2026",
       title: "Mapping Inclusion — SSS II",
       caption: "Public lecture on deprivation points, reservation, and SC/ST medical seats with Prof. N. Sukumar & Prof. Pradeep K. Shinde.",
-      url: "https://x.com/sfijnuunit/status/2089570779294044618"
+      url: "https://x.com/sfijnuunit/status/2089570779294044618",
+      linkLabel: "Open original post on X ↗"
     },
     {
       src: "assets/post-statement.jpg",
+      category: "statements",
       tag: "Statement · 14 Aug 2026",
       title: "Hindutva Intimidation Cannot Be the Measure of Democracy",
       caption: "Page 1 of the official SFI JNU Unit press statement on Prof. Zoya Hasan's cancelled lecture.",
-      url: "https://x.com/sfijnuunit/status/2088329169700897001"
+      url: "https://x.com/sfijnuunit/status/2088329169700897001",
+      linkLabel: "Open original post on X ↗"
     },
     {
       src: "assets/post-independence.jpg",
+      category: "posters",
       tag: "Poster · 15 Aug 2026",
       title: "Independence Day — Workers & Peasants",
       caption: "15th August poster quoting 'Kaun banaya Hindustan — Bharat ke mazdoor kisan'.",
-      url: "https://x.com/sfijnuunit/status/2088538807159406650"
+      url: "https://x.com/sfijnuunit/status/2088538807159406650",
+      linkLabel: "Open original post on X ↗"
     },
     {
       src: "assets/post-history-thread.jpg",
+      category: "statements",
       tag: "Thread · 15 Aug 2026",
       title: "Role of RSS in India's Freedom Struggle",
       caption: "Cover graphic for SFI JNU's 6-part historical thread published on X.",
-      url: "https://x.com/sfijnuunit/status/2088541283988226074"
+      url: "https://x.com/sfijnuunit/status/2088541283988226074",
+      linkLabel: "Open original post on X ↗"
     },
     {
       src: "assets/banner-march.jpg",
+      category: "marches",
       tag: "March · Official Banner",
       title: "Student-Teacher Solidarity March",
       caption: "Real photograph from @sfijnuunit banner showing SFI flags and JNUTA marchers demanding equal education.",
-      url: "https://x.com/sfijnuunit"
+      url: "https://x.com/sfijnuunit",
+      linkLabel: "Open @sfijnuunit on X ↗"
     }
   ];
 
   const PARCHAS = [
+    {
+      id: "st-phd-res",
+      date: "PhD 2026–27",
+      topic: "Statement",
+      title: "Reservation Violation in JNU PhD Admissions Prospectus 2026–27",
+      summary: "Official SFI JNU data analysis examining statutory reservation shortfalls and roster implementation in PhD admissions.",
+      imageSrc: "assets/fb-reservation-statement.jpg",
+      body: [
+        "Published on SFI JNU Unit's official Facebook page, this statement documents centre-wise discrepancies in SC/ST/OBC reservation compliance and calls for transparent roster implementation across PhD admissions.",
+        "Open the original graphic below to read the full published analysis."
+      ],
+      externalUrl: "https://www.facebook.com/sfijnuunit/",
+      externalLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      id: "st-workers",
+      date: "Campus",
+      topic: "Statement",
+      title: "SFI Stands in Solidarity with Protesting Contract Workers of JNU",
+      summary: "Official solidarity note affirming worker-student unity and demanding the protection of contractual workers' rights.",
+      imageSrc: "assets/fb-workers-solidarity.jpg",
+      body: [
+        "SFI JNU Unit affirmed full solidarity with protesting contractual workers demanding fair wages, timely payments, safe working conditions, and dignity on campus.",
+        "Inspect the original solidarity flyer directly in the gallery viewer."
+      ],
+      externalUrl: "https://www.facebook.com/sfijnuunit/",
+      externalLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      id: "st-delhi-air",
+      date: "Public Health",
+      topic: "Education",
+      title: "Who Has the Right to Breathe Clean Air? — Delhi AQI Note",
+      summary: "Explainer questioning air-quality monitoring gaps, industrial emissions, and working-class exposure across Delhi.",
+      imageSrc: "assets/fb-delhi-air-statement.jpg",
+      body: [
+        "Drawing on Delhi's recurring severe AQI spikes, this SFI JNU carousel highlights the unequal burden of pollution on workers, students, and informal settlements while calling for accountable public-health policy."
+      ],
+      externalUrl: "https://www.facebook.com/sfijnuunit/",
+      externalLabel: "Visit SFI JNU on Facebook ↗"
+    },
+    {
+      id: "st-sss3-memo",
+      date: "Memorandum",
+      topic: "Statement",
+      title: "CHS Room 334 — Microphone & Smart Board Repair Memorandum",
+      summary: "Formal student memorandum submitted to the Centre for Historical Studies (SSS-3) Chairperson for classroom infrastructure.",
+      imageSrc: "assets/fb-sss3-memorandum.jpg",
+      body: [
+        "SFI JNU submitted a written memorandum to the CHS Chairperson requesting a functional microphone and repair of the malfunctioning smart board in SSS-3 Room No. 334 to improve audibility and teaching accessibility."
+      ],
+      externalUrl: "https://www.facebook.com/sfijnuunit/",
+      externalLabel: "Visit SFI JNU on Facebook ↗"
+    },
     {
       id: "st-01",
       date: "14 Aug 2026",
       topic: "Statement",
       title: "Hindutva Intimidation Cannot Be the Measure of Democracy",
       summary: "Official SFI JNU Unit condemnation of the cancellation of Prof. Zoya Hasan's Independence Day address at Sardar Patel Vidyalaya.",
-      imageIndex: 2,
+      imageSrc: "assets/post-statement.jpg",
       body: [
         "The Students' Federation of India, JNU, unequivocally condemns the cancellation of Prof. Zoya Hasan's address at Sardar Patel Vidyalaya's Independence Day celebration following VHP protests outside the school and Delhi Police intervention.",
-        "Prof. Zoya Hasan, eminent political scientist, former JNU faculty member and Professor Emerita, had been invited to address school students on pluralism. Click 'View Original Letterhead' to read the scanned official statement published on @sfijnuunit."
+        "Prof. Zoya Hasan, eminent political scientist, former JNU faculty member and Professor Emerita, had been invited to address school students on pluralism. Click 'View Original Image' to read the scanned official statement published on @sfijnuunit."
       ],
-      externalUrl: "https://x.com/sfijnuunit/status/2088329169700897001"
+      externalUrl: "https://x.com/sfijnuunit/status/2088329169700897001",
+      externalLabel: "Open on X ↗"
     },
     {
       id: "p-01",
@@ -151,12 +362,13 @@
       topic: "Education",
       title: "Role of RSS in India's Freedom Struggle (6-Part Thread)",
       summary: "Historical explainer published by SFI JNU Unit on Independence Day via X.",
-      imageIndex: 4,
+      imageSrc: "assets/post-history-thread.jpg",
       body: [
         "Published on 15 August 2026 by @sfijnuunit on X as a six-part historical thread examining documents and positions during the Indian freedom movement.",
         "Follow the original link below to read the full published thread on X."
       ],
-      externalUrl: "https://x.com/sfijnuunit/status/2088541283988226074"
+      externalUrl: "https://x.com/sfijnuunit/status/2088541283988226074",
+      externalLabel: "Open on X ↗"
     },
     {
       id: "p-02",
@@ -176,12 +388,54 @@
       title: "Study & Struggle: Reading & Participation Guide",
       summary: "How incoming students can connect with SFI JNU helpdesks, lectures, and official channels.",
       body: [
-        "Reach out via our official WhatsApp Channel (whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x), email sfijnuunitofficial@gmail.com, or contact President Utsa (+91 89027 38022) and Secretary Sagar (+91 77770 65165)."
-      ]
+        "Join directly via the official membership Google Form (https://forms.gle/joGdgYzSRzpbCAcL7), follow our WhatsApp Channel (whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x), email sfijnuunitofficial@gmail.com, or contact President Utsa (+91 89027 38022) and Secretary Sagar (+91 77770 65165)."
+      ],
+      externalUrl: "https://forms.gle/joGdgYzSRzpbCAcL7",
+      externalLabel: "Open Membership Form ↗"
     }
   ];
 
   const EVENTS = [
+    {
+      id: "ev-save-democracy-dec",
+      day: "06",
+      month: "Dec",
+      type: "JNUSU · March",
+      title: "Save Democracy March — Mahaparinirvan Diwas",
+      venue: "Barak Hostel to JNU North Gate · 9:00 PM",
+      description: "March commemorating Dr. B.R. Ambedkar's Mahaparinirvan Diwas and pledging to protect constitutional values and campus democracy.",
+      baseCount: 72
+    },
+    {
+      id: "ev-working-class-nov",
+      day: "29",
+      month: "Nov",
+      type: "SFI JNU · Public Meeting",
+      title: "The Indian Working Class's Challenge to the Neoliberal State",
+      venue: "Teflas, JNU · 4:00 PM",
+      description: "In solidarity with the Workers' Parliament March — with Com. Sudip Dutta (All India President, CITU), Prof. Jayati Ghosh & Com. Virender Gaur.",
+      baseCount: 58
+    },
+    {
+      id: "ev-tdor-vigil-nov",
+      day: "20",
+      month: "Nov",
+      type: "SFI JNU · Vigil",
+      title: "Candlelight Vigil — Transgender Day of Remembrance",
+      venue: "Sabarmati Dhaba, JNU · 5:00 PM",
+      description: "Candlelight vigil honouring lives lost to anti-transgender violence and affirming dignity, equality, and self-identification.",
+      baseCount: 46
+    },
+    {
+      id: "ev-books-in-hand-nov",
+      day: "19",
+      month: "Nov",
+      type: "SFI JNU · Protest",
+      title: "Books in Hand Protest",
+      venue: "Sabarmati Dhaba, JNU · 5:30 PM",
+      description: "Campus demonstration protesting the vandalism of SFI bookstalls in West Bengal and defending democratic reading spaces.",
+      baseCount: 51
+    },
     {
       id: "ev-rosc-kollontai",
       day: "13",
@@ -494,22 +748,26 @@
 
   /* ---------------- Lightbox & Real Media Gallery ---------------- */
   const galleryGrid = $("#gallery-grid");
+  const galleryCount = $("#gallery-count");
   const lightboxBackdrop = $("#lightbox-backdrop");
   const lightboxImg = $("#lightbox-img");
   const lightboxTitle = $("#lightbox-title");
   const lightboxCaption = $("#lightbox-caption");
   const lightboxLink = $("#lightbox-link");
+  let activeGalleryItems = GALLERY;
   let lightboxIndex = 0;
 
-  function openLightbox(idx) {
-    lightboxIndex = (idx + GALLERY.length) % GALLERY.length;
-    const item = GALLERY[lightboxIndex];
+  function openLightbox(idx, items = activeGalleryItems) {
+    activeGalleryItems = items.length ? items : GALLERY;
+    lightboxIndex = (idx + activeGalleryItems.length) % activeGalleryItems.length;
+    const item = activeGalleryItems[lightboxIndex];
     lightboxImg.src = item.src;
     lightboxImg.alt = item.title;
     lightboxTitle.textContent = item.title;
     lightboxCaption.textContent = item.caption;
     if (item.url) {
       lightboxLink.href = item.url;
+      lightboxLink.textContent = item.linkLabel || "Open original source ↗";
       lightboxLink.hidden = false;
     } else {
       lightboxLink.hidden = true;
@@ -524,23 +782,40 @@
     document.body.style.overflow = "";
   }
 
-  GALLERY.forEach((item, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "poster-card";
-    btn.setAttribute("aria-label", `Inspect official post: ${item.title}`);
-    btn.innerHTML = `
-      <span class="poster-frame">
-        <img src="${item.src}" alt="${item.title}" />
-      </span>
-      <span class="poster-meta">
-        <span class="poster-tag">${item.tag}</span>
-        <h3>${item.title}</h3>
-        <p>${item.caption}</p>
-      </span>
-    `;
-    btn.addEventListener("click", () => openLightbox(idx));
-    galleryGrid.appendChild(btn);
+  function renderGallery(filter = "all") {
+    const items = filter === "all" ? GALLERY : GALLERY.filter((item) => item.category === filter);
+    activeGalleryItems = items;
+    galleryGrid.innerHTML = "";
+    if (galleryCount) {
+      galleryCount.textContent = `Showing ${items.length} of ${GALLERY.length} official posts`;
+    }
+    items.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "poster-card";
+      btn.setAttribute("aria-label", `Inspect official post: ${item.title}`);
+      btn.innerHTML = `
+        <span class="poster-frame">
+          <img src="${item.src}" alt="${item.title}" />
+        </span>
+        <span class="poster-meta">
+          <span class="poster-tag">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.caption}</p>
+        </span>
+      `;
+      btn.addEventListener("click", () => openLightbox(idx, items));
+      galleryGrid.appendChild(btn);
+    });
+  }
+  renderGallery();
+
+  $$("#gallery-filters .filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $$("#gallery-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      renderGallery(chip.dataset.gfilter);
+    });
   });
 
   $("#lightbox-close").addEventListener("click", closeLightbox);
@@ -566,16 +841,19 @@
       `;
       row.querySelector("button").addEventListener("click", () => {
         const actions = [];
-        if (typeof p.imageIndex === "number") {
-          actions.push({
-            label: "View Original Image",
-            className: "btn btn-primary",
-            onClick: () => { closeModal(); openLightbox(p.imageIndex); }
-          });
+        if (p.imageSrc) {
+          const gIdx = GALLERY.findIndex((g) => g.src === p.imageSrc);
+          if (gIdx !== -1) {
+            actions.push({
+              label: "View Original Image",
+              className: "btn btn-primary",
+              onClick: () => { closeModal(); openLightbox(gIdx, GALLERY); }
+            });
+          }
         }
         if (p.externalUrl) {
           actions.push({
-            label: "Open on X ↗",
+            label: p.externalLabel || "Open Source ↗",
             className: "btn btn-outline-dark",
             href: p.externalUrl
           });
@@ -670,7 +948,7 @@
     if (!valid) return;
 
     const list = interests.length ? interests.join(", ") : "General inquiry";
-    formStatus.textContent = `Thank you, ${name} (${programme}, ${school}). Your demo form for [${list}] was validated locally. To submit directly right now, scan the QR code on the official poster or email sfijnuunitofficial@gmail.com.`;
+    formStatus.textContent = `Thank you, ${name} (${programme}, ${school}). Your demo form for [${list}] was validated locally. To submit directly right now, use https://forms.gle/joGdgYzSRzpbCAcL7, scan the QR code on the official poster, or email sfijnuunitofficial@gmail.com.`;
     formStatus.hidden = false;
     joinForm.reset();
     showToast("Form validated (local preview mode).");

@@ -12,12 +12,29 @@ Responsive website built for the **Students' Federation of India (SFI) — Jawah
 - `post-statement.jpg` — Official statement letterhead: *Hindutva Intimidation Cannot Be the Measure of Democracy* (14 Aug 2026)
 - `post-independence.jpg` — 15th August Independence Day poster
 - `post-history-thread.jpg` — Cover graphic for the 15 Aug 2026 historical thread
+- `fb-bekhauf-azadi.jpg` — Bekhauf Azaadi March photograph (from official Facebook archive)
+- `fb-save-democracy-march.jpg` — Save Democracy March poster, 6 Dec (Barak Hostel to North Gate)
+- `fb-workers-march.jpg` — March of Over One Lakh Workers in Delhi poster
+- `fb-workers-flags.jpg` — Wide red-flag solidarity rally photograph
+- `fb-public-meeting.jpg` — Public Meeting poster: *The Indian Working Class's Challenge to the Neoliberal State* (29 Nov, Teflas)
+- `fb-meeting-teflas.jpg` — Study & Struggle public meeting photo at Teflas
+- `fb-tdor-vigil.jpg` — Candlelight Vigil poster — Transgender Day of Remembrance (20 Nov, Sabarmati Dhaba)
+- `fb-books-in-hand.jpg` — Books in Hand Protest poster (19 Nov, Sabarmati Dhaba)
+- `fb-campus-rally.jpg` — Campus solidarity march photograph
+- `fb-hunger-strike-night.jpg` — Indefinite hunger strike night gathering at Sabarmati T-Point
+- `fb-workers-solidarity.jpg` — Solidarity with protesting contract workers of JNU flyer
+- `fb-reservation-statement.jpg` — Official PhD Prospectus 2026–27 reservation analysis
+- `fb-sss3-memorandum.jpg` — Memorandum for microphone & smart board repair in SSS-3 Room 334
+- `fb-delhi-air-statement.jpg` — *Who Has the Right to Breathe Clean Air?* Delhi AQI statement cover
+- `fb-phd-helpdesk-2026.jpg` — Official SFI JNU 2026 PhD Admission Helpdesk poster
+- `fb-mahaparinirvan.jpg` — Mahaparinirvan Diwas poster (Dr. B.R. Ambedkar, 6 Dec)
 
-> **Note:** Instagram returned HTTP `429` and Facebook required login when checked unauthenticated, so additional photos from those pages could not be retrieved automatically. Drop your own JPG/PNG files into `assets/` and add entries to `GALLERY` in `app.js` to expand the gallery anytime.
+> **Note:** The 16 `fb-*.jpg` assets (3.08 MB total, web-optimized progressive JPEGs) were extracted from the uploaded official `facebook.com/sfijnuunit/` snapshot (`assets/(20+) Facebook.7z`). You can safely remove `assets/(20+) Facebook.7z` once you've verified everything if you want to reduce repository size. Instagram returned HTTP `429` when checked unauthenticated.
 
 ## Official Channels Wired In
+- Official Membership Form: https://forms.gle/joGdgYzSRzpbCAcL7
 - SFI JNU Instagram: https://www.instagram.com/sfijnuunit/
-- SFI JNU Facebook: https://www.facebook.com/sfijnuunit/
+- SFI JNU Facebook (99K+ followers): https://www.facebook.com/sfijnuunit/
 - SFI JNU WhatsApp Channel: https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x
 - SFI JNU X (Twitter): https://x.com/sfijnuunit
 - SFI JNU YouTube: https://youtube.com/@sfijnuunit2023
