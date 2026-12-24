@@ -1,0 +1,49 @@
+# Render Blueprint for SFI JNU Website (Full-Stack FastAPI + SQLite)
+# Spec reference: https://render.com/docs/blueprint-spec
+# NOTE: Creating this Blueprint provisions PAID resources (~$7.25/month on Hobby workspace):
+#   - Compute plan 0.5c-512mb (formerly "starter", 0.5 CPU / 512 MB RAM): $7.00/month
+#   - Persistent disk (1 GB SSD mounted at /var/data): $0.25/month
+#   - Hobby workspace: $0/month (5 GB bandwidth & 500 build minutes/month included; $0.15/GB overage)
+# Do NOT apply this Blueprint until you have approved the hosting cost.
+
+services:
+  - type: web
+    name: sfi-jnu-website
+    runtime: python
+    region: singapore
+    # Canonical plan ID introduced Aug 2026 (equivalent to legacy "starter": 0.5 CPU, 512 MB RAM).
+    # Paid plan is required because Render free web services cannot attach persistent disks.
+    plan: 0.5c-512mb
+    buildCommand: pip install -r backend/requirements.txt
+    # Run a single worker with SQLite on a persistent disk to avoid multi-process write lock contention.
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    # Manual deploys only (replaces deprecated autoDeploy: false). Quoted to stay string "off" in YAML 1.1.
+    autoDeployTrigger: "off"
+    disk:
+      name: sfi-jnu-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SFI_DATA_DIR
+        value: /var/data
+      - key: SFI_DB_PATH
+        value: /var/data/sfi_jnu.db
+      - key: SFI_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SESSION_TTL_HOURS
+        value: "12"
+      - key: LOGIN_RATE_LIMIT_MAX_ATTEMPTS
+        value: "5"
+      - key: LOGIN_RATE_LIMIT_WINDOW_SECONDS
+        value: "900"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: ENABLE_API_DOCS
+        value: "false"

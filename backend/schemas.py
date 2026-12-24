@@ -4,15 +4,50 @@ from __future__ import annotations
 
 import re
 from typing import Literal
+from urllib.parse import urlparse
 
 from pydantic import BaseModel, Field, field_validator
 
+from .config import ADMIN_PASSWORD_MIN_LENGTH
+
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
+ICS_DATE_RE = re.compile(r"^\d{8}T\d{6}Z?$")
+
 MembershipStatus = Literal["new", "contacted", "approved", "archived"]
 CampaignCategory = Literal["welfare", "academics", "justice", "culture"]
 GalleryCategory = Literal["marches", "events", "statements", "posters"]
 ParchaTopic = Literal["Statement", "Education", "Primer"]
+
+
+def _validate_safe_link(value: str | None, *, allow_hash: bool = True) -> str | None:
+    if value is None:
+        return None
+    s = value.strip()
+    if not s:
+        return None
+    if allow_hash and s.startswith("#"):
+        return s
+    if s.startswith(("assets/", "uploads/")) and ".." not in s and "\\" not in s:
+        return s
+    parsed = urlparse(s)
+    if parsed.scheme in {"http", "https"} and parsed.netloc:
+        return s
+    raise ValueError("URL must use http(s), an anchor (#...), or a safe relative assets/ or uploads/ path.")
+
+
+def _validate_media_path(value: str | None) -> str | None:
+    if value is None:
+        return None
+    s = value.strip()
+    if not s:
+        return None
+    if s.startswith(("assets/", "uploads/")) and ".." not in s and "\\" not in s:
+        return s
+    parsed = urlparse(s)
+    if parsed.scheme in {"http", "https"} and parsed.netloc:
+        return s
+    raise ValueError("Image path must start with assets/, uploads/, or https:// (no '..' traversal).")
 
 
 class MembershipCreate(BaseModel):
@@ -81,7 +116,7 @@ class LoginRequest(BaseModel):
 
 class PasswordChangeRequest(BaseModel):
     current_password: str = Field(..., min_length=1, max_length=200)
-    new_password: str = Field(..., min_length=8, max_length=200)
+    new_password: str = Field(..., min_length=ADMIN_PASSWORD_MIN_LENGTH, max_length=200)
 
 
 class CampaignPayload(BaseModel):
@@ -103,6 +138,11 @@ class CampaignPayload(BaseModel):
             raise ValueError("ID must be lowercase letters, numbers, hyphens, or underscores.")
         return val
 
+    @field_validator("thumb")
+    @classmethod
+    def check_thumb(cls, v: str) -> str:
+        return _validate_media_path(v) or ""
+
 
 class GalleryPayload(BaseModel):
     src: str = Field(..., min_length=1, max_length=300)
@@ -113,6 +153,16 @@ class GalleryPayload(BaseModel):
     url: str | None = Field(default=None, max_length=400)
     linkLabel: str | None = Field(default=None, max_length=80)
     sort_order: int = 0
+
+    @field_validator("src")
+    @classmethod
+    def check_src(cls, v: str) -> str:
+        return _validate_media_path(v) or ""
+
+    @field_validator("url")
+    @classmethod
+    def check_url(cls, v: str | None) -> str | None:
+        return _validate_safe_link(v, allow_hash=False)
 
 
 class ParchaPayload(BaseModel):
@@ -134,6 +184,16 @@ class ParchaPayload(BaseModel):
         if not SLUG_RE.match(val):
             raise ValueError("ID must be lowercase letters, numbers, hyphens, or underscores.")
         return val
+
+    @field_validator("imageSrc")
+    @classmethod
+    def check_img(cls, v: str | None) -> str | None:
+        return _validate_media_path(v)
+
+    @field_validator("externalUrl")
+    @classmethod
+    def check_ext_url(cls, v: str | None) -> str | None:
+        return _validate_safe_link(v, allow_hash=True)
 
 
 class EventPayload(BaseModel):
@@ -157,6 +217,14 @@ class EventPayload(BaseModel):
         val = v.strip().lower()
         if not SLUG_RE.match(val):
             raise ValueError("ID must be lowercase letters, numbers, hyphens, or underscores.")
+        return val
+
+    @field_validator("isoDate", "isoEnd")
+    @classmethod
+    def check_ics_date(cls, v: str) -> str:
+        val = v.strip()
+        if not ICS_DATE_RE.match(val):
+            raise ValueError("ICS timestamp must match YYYYMMDDTHHMMSS (optional trailing Z).")
         return val
 
 

@@ -7,8 +7,8 @@ import logging
 
 from .auth import hash_password
 from .config import (
-    ADMIN_DEFAULT_PASSWORD_FALLBACK,
     ADMIN_PASSWORD,
+    ADMIN_PASSWORD_MIN_LENGTH,
     ADMIN_USERNAME,
     SEED_FILE,
 )
@@ -24,22 +24,26 @@ def seed_database() -> None:
     data = json.loads(SEED_FILE.read_text(encoding="utf-8"))
 
     with db_session() as conn:
-        # 1. Seed default admin user if no admin exists yet
+        # 1. Require an explicitly configured strong ADMIN_PASSWORD on first bootstrap.
+        #    Never fall back to a hardcoded default password and never overwrite an existing admin.
         admin_count = conn.execute("SELECT COUNT(*) FROM admin_users").fetchone()[0]
         if admin_count == 0:
-            pw = ADMIN_PASSWORD or ADMIN_DEFAULT_PASSWORD_FALLBACK
+            if not ADMIN_PASSWORD:
+                raise RuntimeError(
+                    "No admin account exists yet and ADMIN_PASSWORD is not set. "
+                    f"Set ADMIN_PASSWORD (minimum {ADMIN_PASSWORD_MIN_LENGTH} characters) "
+                    "in your environment or .env file before starting the server."
+                )
+            if len(ADMIN_PASSWORD) < ADMIN_PASSWORD_MIN_LENGTH:
+                raise RuntimeError(
+                    f"ADMIN_PASSWORD must be at least {ADMIN_PASSWORD_MIN_LENGTH} characters "
+                    "long to initialize the admin account."
+                )
             conn.execute(
                 "INSERT INTO admin_users (username, password_hash, role) VALUES (?, ?, ?)",
-                (ADMIN_USERNAME, hash_password(pw), "admin"),
+                (ADMIN_USERNAME, hash_password(ADMIN_PASSWORD), "admin"),
             )
-            if not ADMIN_PASSWORD:
-                logger.warning(
-                    "No ADMIN_PASSWORD set; created local dev admin '%s' with default password. "
-                    "Set ADMIN_PASSWORD in .env or environment before exposing this server.",
-                    ADMIN_USERNAME,
-                )
-            else:
-                logger.info("Created admin user '%s' from environment.", ADMIN_USERNAME)
+            logger.info("Initialized admin user '%s' from environment.", ADMIN_USERNAME)
 
         # 2. Hero Dispatches
         if conn.execute("SELECT COUNT(*) FROM dispatches").fetchone()[0] == 0:

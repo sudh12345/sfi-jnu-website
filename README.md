@@ -43,17 +43,26 @@ Responsive website built for the **Students' Federation of India (SFI) — Jawah
 
 ## Run Locally
 
-### Full Stack (Website + Local FastAPI/SQLite Backend + Admin Console)
-```bash
-pip install -r backend/requirements.txt
-cp .env.example .env   # Optional: set your own ADMIN_PASSWORD
-uvicorn backend.main:app --reload --port 8000
-```
+### Full Stack (Website + FastAPI/SQLite Backend + Admin Console)
+1. Install backend dependencies:
+   ```bash
+   pip install -r backend/requirements.txt
+   ```
+2. Create a local `.env` file from the template and set a **strong `ADMIN_PASSWORD`** (minimum 12 characters). There is **no default password** — startup will fail on a fresh database if `ADMIN_PASSWORD` is missing or too short:
+   ```bash
+   cp .env.example .env
+   python3 -c "import secrets; print(secrets.token_urlsafe(24))"
+   # Paste the generated value into ADMIN_PASSWORD= in .env
+   ```
+3. Start the server:
+   ```bash
+   uvicorn backend.main:app --reload --port 8000
+   ```
 
 - **Main Website:** `http://localhost:8000/`
-- **Admin Console:** `http://localhost:8000/admin` (default local dev credentials: `admin` / `SfiJnu@1970` unless overridden by `ADMIN_PASSWORD` in `.env`)
-- **Interactive API Docs (Swagger):** `http://localhost:8000/docs`
-- **SQLite Database:** auto-created and seeded on first startup at `backend/data/sfi_jnu.db` (gitignored)
+- **Admin Console:** `http://localhost:8000/admin` (sign in with `ADMIN_USERNAME` and the `ADMIN_PASSWORD` you configured)
+- **Interactive API Docs (Swagger):** `http://localhost:8000/docs` (enabled in development, disabled when `ENABLE_API_DOCS=false`)
+- **SQLite Database & Uploads:** auto-created on first startup under `backend/data/sfi_jnu.db` and `backend/data/uploads/` (gitignored)
 
 ### Static-Only Preview (GitHub Pages Fallback)
 The frontend automatically falls back to its built-in static content and `localStorage` if `/api/bootstrap` is unavailable:
@@ -61,19 +70,75 @@ The frontend automatically falls back to its built-in static content and `localS
 python3 -m http.server 8080
 ```
 
+## Environment Variables
+
+| Variable | Default (Dev) | Production (Render) | Purpose |
+| --- | --- | --- | --- |
+| `APP_ENV` | `development` | `production` | Enables strict production CORS & security defaults |
+| `ADMIN_USERNAME` | `admin` | `admin` | Initial admin username (used only when DB has no admin yet) |
+| `ADMIN_PASSWORD` | *(required on fresh DB)* | `generateValue: true` | Initial admin password (**min 12 chars**; never overwritten on redeploy) |
+| `SESSION_TTL_HOURS` | `12` | `12` | Bearer session token lifetime in hours |
+| `LOGIN_RATE_LIMIT_MAX_ATTEMPTS` | `5` | `5` | Failed login limit per sliding window |
+| `LOGIN_RATE_LIMIT_WINDOW_SECONDS` | `900` | `900` | Rate-limit window length in seconds (15 min) |
+| `TRUST_PROXY_HEADERS` | `false` | `true` | Honor `X-Forwarded-For` from Render's reverse proxy for rate limiting |
+| `ENABLE_API_DOCS` | `true` | `false` | Expose `/docs`, `/redoc`, and `/openapi.json` |
+| `ALLOWED_ORIGINS` | local dev origins | *(empty = same-origin only)* | Comma-separated CORS origins (wildcards ignored in production) |
+| `SFI_DATA_DIR` | `backend/data` | `/var/data` | Root directory for persistent data |
+| `SFI_DB_PATH` | `backend/data/sfi_jnu.db` | `/var/data/sfi_jnu.db` | SQLite database file path |
+| `SFI_UPLOAD_DIR` | `backend/data/uploads` | `/var/data/uploads` | Uploaded images directory |
+
+## Secure Initial Admin Setup
+- On startup, the backend checks whether any row exists in `admin_users`.
+- **Fresh database:** It requires `ADMIN_PASSWORD` to be explicitly set and at least **12 characters** long. If missing or shorter, startup fails fast rather than creating a weak/default account.
+- **Existing database:** `seed.py` never overwrites existing admin accounts or passwords. To rotate your password after first login, use **Admin Console → Settings → Change Admin Password** (which also revokes all previous sessions).
+- **Secrets:** Passwords are hashed with `scrypt` (random 16-byte salt, constant-time comparison). Admin sessions use SHA-256-hashed opaque Bearer tokens stored in SQLite and kept in browser `sessionStorage` (no cookies, zero CSRF surface, `Cache-Control: no-store`).
+
+## Deploy on Render (Blueprint)
+
+> **Cost notice:** Free Render web services have ephemeral filesystems and **cannot** attach persistent disks, so SQLite data and uploaded images would be lost on restart/redeploy. The provided [`render.yaml`](render.yaml) uses a paid **0.5c-512mb** (legacy `starter`) web service with a **1 GB persistent disk** in the **Singapore** region:
+> - Hobby workspace: **$0/month** (5 GB bandwidth & 500 build minutes/month included; overage $0.15/GB)
+> - Web service (`0.5c-512mb` / Starter — 0.5 CPU, 512 MB RAM): **$7.00/month**
+> - Persistent disk (1 GB SSD at `/var/data`): **$0.25/month**
+> - **Estimated base cost:** **~$7.25/month** (plus bandwidth overages if exceeded)
+
+### Manual Setup Steps
+1. Merge the `deploy/render-full-stack` branch into `main` only when you are ready to deploy.
+2. Sign in to [Render](https://render.com/), click **New → Blueprint**, and connect `sudh12345/sfi-jnu-website`.
+3. Select the branch containing `render.yaml` and review the planned resources (`sfi-jnu-website`, region `singapore`, plan `0.5c-512mb`, disk `sfi-jnu-data` 1 GB at `/var/data`).
+4. Confirm billing and apply the Blueprint. Render runs `pip install -r backend/requirements.txt` and starts `uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1`, verifying readiness via `GET /api/health`.
+5. Note your generated free subdomain URL (`https://<service-name>.onrender.com`).
+
+### Persistence & Backups
+- SQLite DB lives at `/var/data/sfi_jnu.db` (with WAL mode and `schema_migrations` tracking applied schema versions safely across redeploys).
+- Uploaded images live at `/var/data/uploads/` and are served from `/uploads/` with `X-Content-Type-Options: nosniff` and a restrictive CSP sandbox header.
+- Existing database rows, admin credentials, and uploaded files are preserved across restarts and redeploys. Consider periodically downloading a backup of `/var/data/sfi_jnu.db` and `/var/data/uploads/` via Render Shell or disk snapshots.
+
+### Accessing the Admin Dashboard & Generated Password
+1. In the Render Dashboard, open the **sfi-jnu-website** service → **Environment**.
+2. Locate **`ADMIN_PASSWORD`** (generated automatically via `generateValue: true`) and click the reveal/copy icon.
+3. Visit `https://<your-service>.onrender.com/admin` and sign in with `ADMIN_USERNAME` (`admin`) and that password.
+4. Change your password inside **Settings → Change Admin Password** if desired; your new password is saved securely in `/var/data/sfi_jnu.db` and won't be overwritten on redeploy.
+
+### Updating & Redeploying
+Because `render.yaml` sets `autoDeployTrigger: off`, pushes to GitHub will **not** deploy automatically:
+1. Push your reviewed changes to the tracked branch (`main`).
+2. In the Render Dashboard, open **sfi-jnu-website** → **Manual Deploy → Deploy latest commit**.
+3. Render checks `/api/health` before completing the deploy. Note that services with an attached persistent disk experience a brief restart during cutover.
+
 ## Backend Overview (`backend/`)
 - **Public API (`/api/*`):**
-  - `GET /api/health` — liveness & database check
+  - `GET /api/health` — liveness check verifying SQLite connectivity and upload directory access
   - `GET /api/bootstrap` — full site payload (dispatches, campaigns, gallery, parchas, events, history, charter)
   - `GET /api/campaigns`, `GET /api/gallery`, `GET /api/parchas`, `GET /api/events`, `GET /api/history`, `GET /api/charter`
   - `POST /api/events/{event_id}/rsvp` — persistent RSVP toggle with server-side counts
   - `GET /api/events/{event_id}/ics` — downloadable `.ics` calendar export
   - `POST /api/memberships` — validates and persists membership/interest submissions with a unique reference code (`SFI-YYYY-NNNN`)
-- **Protected Admin API (`/api/admin/*`, Bearer session token):**
+- **Protected Admin API (`/api/admin/*`, Bearer session token, rate-limited login):**
   - `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/me`, `POST /api/admin/change-password`
   - `GET /api/admin/overview` — live counts, top events by RSVP, school breakdown, recent submissions
   - `GET/PATCH/DELETE /api/admin/memberships` & `GET /api/admin/memberships/export.csv`
   - Full CRUD for `/api/admin/events`, `/api/admin/parchas`, `/api/admin/campaigns`, `/api/admin/gallery`
   - `PUT /api/admin/history/{id}`, `PUT /api/admin/charter`
-  - `POST /api/admin/uploads` — validated image upload (JPG/PNG/WebP/GIF, max 5 MB) served from `/uploads/`
+  - `POST /api/admin/uploads` — validated image upload (JPG/PNG/WebP/GIF, magic-byte check, max 5 MB) served from `/uploads/`
+
 

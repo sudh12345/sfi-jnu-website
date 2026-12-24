@@ -1,4 +1,4 @@
-"""FastAPI entry point for the SFI JNU Unit website and local backend."""
+"""FastAPI entry point for the SFI JNU Unit website and backend."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from .config import ALLOWED_ORIGINS, BASE_DIR, UPLOAD_DIR
+from .config import ALLOWED_ORIGINS, BASE_DIR, ENABLE_API_DOCS, UPLOAD_DIR
 from .db import ensure_dirs, init_db
 from .routes.admin import router as admin_router
 from .routes.public import router as public_router
@@ -32,22 +32,26 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="SFI JNU Unit — Local Backend API",
+    title="SFI JNU Unit — Backend API",
     description=(
         "REST API and SQLite backend for the Students' Federation of India (SFI) "
         "Jawaharlal Nehru University Unit website."
     ),
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan,
+    docs_url="/docs" if ENABLE_API_DOCS else None,
+    redoc_url="/redoc" if ENABLE_API_DOCS else None,
+    openapi_url="/openapi.json" if ENABLE_API_DOCS else None,
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=False,
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
-)
+if ALLOWED_ORIGINS:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=ALLOWED_ORIGINS,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
 
 
 @app.middleware("http")
@@ -56,6 +60,18 @@ async def security_headers(request: Request, call_next) -> Response:
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+
+    path = request.url.path
+    if path.startswith("/api/admin"):
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Pragma"] = "no-cache"
+    elif path.startswith("/uploads/"):
+        response.headers["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; sandbox"
+
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",", 1)[0].strip().lower()
+    if proto == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return response
 
 

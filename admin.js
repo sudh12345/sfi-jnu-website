@@ -734,8 +734,8 @@
             <input id="cur-pw" name="current_password" type="password" required />
           </div>
           <div class="field">
-            <label for="new-pw">New Password (min 8 chars)</label>
-            <input id="new-pw" name="new_password" type="password" minlength="8" required />
+            <label for="new-pw">New Password (min 12 chars)</label>
+            <input id="new-pw" name="new_password" type="password" minlength="12" required />
           </div>
           <div class="error-banner" id="pw-err" hidden></div>
           <button class="btn btn-primary btn-sm" type="submit">Update Password</button>

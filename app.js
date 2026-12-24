@@ -1383,7 +1383,11 @@
     galleryCount.textContent = `Showing ${items.length} of ${GALLERY.length} plates`;
 
     if (!items.length) {
-      galleryGrid.innerHTML = `<div class="gallery-empty" style="column-span:all;">No official plates match "${q}". Clear your search or switch category.</div>`;
+      const empty = document.createElement("div");
+      empty.className = "gallery-empty";
+      empty.style.columnSpan = "all";
+      empty.textContent = `No official plates match "${q}". Clear your search or switch category.`;
+      galleryGrid.appendChild(empty);
       return;
     }
 
