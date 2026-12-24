@@ -1,4 +1,4 @@
-"""Password hashing (scrypt) and DB-backed Bearer session auth."""
+"""Password hashing (scrypt), DB-backed Bearer session auth, and login rate limiting."""
 
 from __future__ import annotations
 
@@ -6,13 +6,19 @@ import base64
 import hashlib
 import hmac
 import secrets
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from .config import SESSION_TTL_HOURS
+from .config import (
+    LOGIN_RATE_LIMIT_MAX_ATTEMPTS,
+    LOGIN_RATE_LIMIT_WINDOW_SECONDS,
+    SESSION_TTL_HOURS,
+    TRUST_PROXY_HEADERS,
+)
 from .db import db_session
 
 SCRYPT_N = 2**14
@@ -40,6 +46,10 @@ def hash_password(password: str) -> str:
     )
 
 
+# Precomputed dummy hash used when a username does not exist to equalize timing.
+_DUMMY_PASSWORD_HASH = hash_password(secrets.token_urlsafe(32))
+
+
 def verify_password(password: str, stored_hash: str) -> bool:
     try:
         algo, n_s, r_s, p_s, salt_b64, digest_b64 = stored_hash.split("$", 5)
@@ -60,6 +70,14 @@ def verify_password(password: str, stored_hash: str) -> bool:
         return False
 
 
+def verify_password_constant_time(password: str, stored_hash: str | None) -> bool:
+    """Verify a password even when no user row matched, preventing timing enumeration."""
+    if not stored_hash:
+        verify_password(password, _DUMMY_PASSWORD_HASH)
+        return False
+    return verify_password(password, stored_hash)
+
+
 def hash_token(raw_token: str) -> str:
     return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
@@ -71,7 +89,6 @@ def create_session(user_id: int) -> tuple[str, str]:
         datetime.now(timezone.utc) + timedelta(hours=SESSION_TTL_HOURS)
     ).strftime("%Y-%m-%dT%H:%M:%SZ")
     with db_session() as conn:
-        # Opportunistically prune expired sessions
         now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         conn.execute("DELETE FROM admin_sessions WHERE expires_at <= ?", (now_iso,))
         conn.execute(
@@ -90,6 +107,75 @@ def revoke_session(raw_token: str) -> None:
 def revoke_all_user_sessions(user_id: int) -> None:
     with db_session() as conn:
         conn.execute("DELETE FROM admin_sessions WHERE user_id = ?", (user_id,))
+
+
+def get_client_ip(request: Request) -> str:
+    """Extract client IP, honoring X-Forwarded-For only when behind a trusted proxy."""
+    if TRUST_PROXY_HEADERS:
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded:
+            # First IP is the originating client as appended by standard reverse proxies (Render).
+            first_ip = forwarded.split(",", 1)[0].strip()
+            if first_ip:
+                return first_ip[:64]
+    return (request.client.host if request.client else "unknown")[:64]
+
+
+def check_login_rate_limit(client_ip: str, username: str) -> None:
+    """Raise HTTP 429 if failed login attempts exceed the configured sliding window."""
+    now = int(time.time())
+    cutoff = now - LOGIN_RATE_LIMIT_WINDOW_SECONDS
+    user_key = username.strip().lower()[:80]
+    with db_session() as conn:
+        conn.execute("DELETE FROM login_attempts WHERE attempted_at <= ?", (cutoff,))
+        pair_row = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt, MIN(attempted_at) AS oldest
+            FROM login_attempts
+            WHERE client_ip = ? AND username = ? AND attempted_at > ?
+            """,
+            (client_ip, user_key, cutoff),
+        ).fetchone()
+        ip_row = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt, MIN(attempted_at) AS oldest
+            FROM login_attempts
+            WHERE client_ip = ? AND attempted_at > ?
+            """,
+            (client_ip, cutoff),
+        ).fetchone()
+
+    ip_limit = LOGIN_RATE_LIMIT_MAX_ATTEMPTS * 3
+    blocked_oldest: int | None = None
+    if int(pair_row["cnt"]) >= LOGIN_RATE_LIMIT_MAX_ATTEMPTS:
+        blocked_oldest = int(pair_row["oldest"])
+    elif int(ip_row["cnt"]) >= ip_limit:
+        blocked_oldest = int(ip_row["oldest"])
+
+    if blocked_oldest is not None:
+        retry_after = max(1, (blocked_oldest + LOGIN_RATE_LIMIT_WINDOW_SECONDS) - now)
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many failed login attempts. Please wait before trying again.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
+def record_failed_login(client_ip: str, username: str) -> None:
+    now = int(time.time())
+    with db_session() as conn:
+        conn.execute(
+            "INSERT INTO login_attempts (client_ip, username, attempted_at) VALUES (?, ?, ?)",
+            (client_ip, username.strip().lower()[:80], now),
+        )
+
+
+def clear_failed_logins(client_ip: str, username: str) -> None:
+    with db_session() as conn:
+        conn.execute(
+            "DELETE FROM login_attempts WHERE client_ip = ? AND username = ?",
+            (client_ip, username.strip().lower()[:80]),
+        )
 
 
 def require_admin(

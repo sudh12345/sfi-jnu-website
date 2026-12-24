@@ -11,15 +11,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Response, UploadFile, status
 
 from ..auth import (
+    check_login_rate_limit,
+    clear_failed_logins,
     create_session,
+    get_client_ip,
     hash_password,
+    record_failed_login,
     require_admin,
     revoke_all_user_sessions,
     revoke_session,
     verify_password,
+    verify_password_constant_time,
 )
 from ..config import ALLOWED_IMAGE_EXTENSIONS, MAX_UPLOAD_BYTES, UPLOAD_DIR
 from ..db import db_session
@@ -65,17 +70,24 @@ def _looks_like_image(head: bytes, ext: str) -> bool:
 
 # ---------------- Authentication ----------------
 @router.post("/login")
-def admin_login(payload: LoginRequest) -> dict[str, Any]:
+def admin_login(payload: LoginRequest, request: Request) -> dict[str, Any]:
+    client_ip = get_client_ip(request)
+    username = payload.username.strip()
+    check_login_rate_limit(client_ip, username)
+
     with db_session() as conn:
         user = conn.execute(
             "SELECT id, username, password_hash, role FROM admin_users WHERE username = ?",
-            (payload.username.strip(),),
+            (username,),
         ).fetchone()
-    if not user or not verify_password(payload.password, user["password_hash"]):
+    if not verify_password_constant_time(payload.password, user["password_hash"] if user else None):
+        record_failed_login(client_ip, username)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password.",
         )
+
+    clear_failed_logins(client_ip, username)
     token, expires_at = create_session(int(user["id"]))
     return {
         "token": token,

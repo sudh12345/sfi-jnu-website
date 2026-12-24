@@ -55,9 +55,20 @@ def _fetch_events(conn: Any, organiser: str | None, client_id: str | None) -> li
 
 
 @router.get("/health")
-def health_check() -> dict[str, Any]:
-    with db_session() as conn:
-        conn.execute("SELECT 1").fetchone()
+def health_check(response: Response) -> dict[str, Any]:
+    from ..config import UPLOAD_DIR
+
+    try:
+        UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+        with db_session() as conn:
+            conn.execute("SELECT 1").fetchone()
+    except Exception:
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+        return {
+            "status": "error",
+            "service": "sfi-jnu-backend",
+            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
     return {
         "status": "ok",
         "service": "sfi-jnu-backend",
@@ -92,7 +103,6 @@ def bootstrap(client_id: str | None = Query(default=None)) -> dict[str, Any]:
         ]
         charter_row = conn.execute("SELECT * FROM charter WHERE id = 1").fetchone()
         charter = serialize_charter(charter_row) if charter_row else None
-        member_count = conn.execute("SELECT COUNT(*) FROM memberships").fetchone()[0]
 
     return {
         "dispatches": dispatches,
@@ -107,7 +117,6 @@ def bootstrap(client_id: str | None = Query(default=None)) -> dict[str, Any]:
             "eventCount": len(events),
             "parchaCount": len(parchas),
             "campaignCount": len(campaigns),
-            "membershipSubmissions": member_count,
         },
     }
 
