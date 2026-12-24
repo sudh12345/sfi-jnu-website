@@ -42,6 +42,38 @@ Responsive website built for the **Students' Federation of India (SFI) — Jawah
 - Dastak JNU (Cultural Forum): https://www.instagram.com/dastakjnu/
 
 ## Run Locally
+
+### Full Stack (Website + Local FastAPI/SQLite Backend + Admin Console)
+```bash
+pip install -r backend/requirements.txt
+cp .env.example .env   # Optional: set your own ADMIN_PASSWORD
+uvicorn backend.main:app --reload --port 8000
+```
+
+- **Main Website:** `http://localhost:8000/`
+- **Admin Console:** `http://localhost:8000/admin` (default local dev credentials: `admin` / `SfiJnu@1970` unless overridden by `ADMIN_PASSWORD` in `.env`)
+- **Interactive API Docs (Swagger):** `http://localhost:8000/docs`
+- **SQLite Database:** auto-created and seeded on first startup at `backend/data/sfi_jnu.db` (gitignored)
+
+### Static-Only Preview (GitHub Pages Fallback)
+The frontend automatically falls back to its built-in static content and `localStorage` if `/api/bootstrap` is unavailable:
 ```bash
 python3 -m http.server 8080
 ```
+
+## Backend Overview (`backend/`)
+- **Public API (`/api/*`):**
+  - `GET /api/health` — liveness & database check
+  - `GET /api/bootstrap` — full site payload (dispatches, campaigns, gallery, parchas, events, history, charter)
+  - `GET /api/campaigns`, `GET /api/gallery`, `GET /api/parchas`, `GET /api/events`, `GET /api/history`, `GET /api/charter`
+  - `POST /api/events/{event_id}/rsvp` — persistent RSVP toggle with server-side counts
+  - `GET /api/events/{event_id}/ics` — downloadable `.ics` calendar export
+  - `POST /api/memberships` — validates and persists membership/interest submissions with a unique reference code (`SFI-YYYY-NNNN`)
+- **Protected Admin API (`/api/admin/*`, Bearer session token):**
+  - `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/me`, `POST /api/admin/change-password`
+  - `GET /api/admin/overview` — live counts, top events by RSVP, school breakdown, recent submissions
+  - `GET/PATCH/DELETE /api/admin/memberships` & `GET /api/admin/memberships/export.csv`
+  - Full CRUD for `/api/admin/events`, `/api/admin/parchas`, `/api/admin/campaigns`, `/api/admin/gallery`
+  - `PUT /api/admin/history/{id}`, `PUT /api/admin/charter`
+  - `POST /api/admin/uploads` — validated image upload (JPG/PNG/WebP/GIF, max 5 MB) served from `/uploads/`
+
