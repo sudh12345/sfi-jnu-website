@@ -340,6 +340,20 @@
 
   const PARCHAS = [
     {
+      id: "st-56-years",
+      date: "1966–2026",
+      topic: "Education",
+      title: "SFI JNU: 56 Years of Study, Struggle and Sacrifices",
+      summary: "Complete historical chronicle — autonomous JNUSU (1971), deprivation points, Emergency resistance, Hostel for All, GSCASH (1999), 2006 MCM survey, and 2019 Fees Must Fall.",
+      imageSrc: "assets/banner-march.jpg",
+      body: [
+        "Spanning 56 years from the JNU Bill (16 Nov 1966) and JNU Act (1969) through the formation of the autonomous JNUSU in 1971 and the historic 2019–20 Fees Must Fall movement, this chronicle documents the struggles that built JNU's inclusive public education model.",
+        "Scroll directly to Section 02 — Historical Chronicle (#history) to read all 8 chapters, filter by era, explore the 2006 MCM survey data bars, or copy the full text."
+      ],
+      externalUrl: "#history",
+      externalLabel: "Jump to Full Chronicle ↓"
+    },
+    {
       id: "st-phd-res",
       date: "PhD 2026–27",
       topic: "Statement",
@@ -558,6 +572,132 @@
       venue: "In front of SSS II, JNU · 4:00 PM (18 Aug 2026)",
       description: "With Prof. N. Sukumar (Pol. Sc., DU) and Prof. Pradeep K. Shinde (CISLS, JNU) — examining deprivation points and SC/ST reservation in UP medical colleges.",
       baseCount: 64
+    }
+  ];
+
+  const HISTORY_CHAPTERS = [
+    {
+      id: "autonomy",
+      num: "01",
+      year: "1971",
+      eraLabel: "Union Autonomy",
+      statValue: "31 AUG 1971",
+      statLabel: "Resolution moved in SIS Students' Association GBM; constitution ratified Sept 1971",
+      title: "A Union Set Up by Students Themselves",
+      paragraphs: [
+        "The JNU Students' Union was created by the students themselves, without any intervention by the University administration, which gave it a unique character of autonomy. It was for the first time in the history of the students' movement in India that the students set up their own Union, formulated the Union's constitution through widespread discussions, and forced the administration to recognise it.",
+        "SFI played a crucial role in shaping the JNU students' movement from its very beginning. Comrade Prakash Karat of SFI was one of the three students who moved the resolution calling for the formation of a JNU Students' Union, in a GBM of the SIS Students' Association on 31 August 1971. The JNUSU constitution, written by the students themselves, was ratified in September 1971."
+      ],
+      facts: ["Prakash Karat", "SIS Association GBM", "Student-Drafted Constitution", "Autonomous JNUSU"]
+    },
+    {
+      id: "admissions",
+      num: "02",
+      year: "1972–99",
+      eraLabel: "Admissions & Justice",
+      statValue: "20 PTS",
+      statLabel: "Max deprivation points under Old Admission Policy; 27% OBC proposed via PAP (1998–99)",
+      title: "A Path-Breaking Admission Policy",
+      paragraphs: [
+        "In 1972–73 itself, the SFI-led JNUSU (with V.C. Koshy as president) advocated an admission policy which would enable students from poorer backgrounds and backward regions to enter JNU. It was the first major struggle led by the SFI-led JNUSU, and it resulted in a path-breaking admission policy being adopted by the university, according to which weightages were given for students from deprived socio-economic backgrounds and those hailing from backward regions. The deprivation point system awarded a maximum of 20 deprivation points based on social, economic, and regional backwardness.",
+        "Student-Faculty Committees (SFCs) were also set up with elected students in each centre. During the term of the 1973–74 union led by SFI, the admission procedure was regularised with the students having a say through the SFCs, which would scrutinise the entrance tests and finalise the results. A very important upshot of this admission policy was that the representation of students from the deprived sections was more than the proportions mandated by the Constitution later on.",
+        "The alarm of the ruling classes at the increased empowerment of the deprived sections led to the scrapping of the Old Admission Policy in 1983, when there was a brutal police crackdown on student activists in an attempt to break the back of student militancy, and the university was closed down sine die. In 1983, no students were admitted into the University. The OAP was replaced by the New Admission Policy (introduced with effect from 1984), according to which the system of deprivation points was eliminated. The NAP eroded the national character of the University, and the students' movement suffered a serious setback. The infamous 'EC Norms' were introduced to restrict the rights of protest, and were repeatedly invoked in the 1980s to initiate disciplinary action against JNUSU office-bearers. After the sine die was lifted, SFI intensified the struggle on campus, returned to the union, and launched the fight to reinstate deprivation points. The deprivation point system was brought back in 1993–94, though only partially.",
+        "The Progressive Admission Policy (PAP) initiative by the SFI-led JNUSU (with Comrade Vijoo Krishnan as president) of 1998–99 was the first attempt by the Union to fully integrate the Mandal Commission recommendations with JNU's admission policy by introducing 27% OBC reservations. The ABVP denigrated PAP by terming it 'paap' (sin), and the reactionary sections led by ABVP joined hands to seek a secret ballot in a UGBM called to decide the fate of the Progressive Admission Policy. While the casteist, reactionary forces managed to stave off this momentous initiative, the larger agenda of the reactionary combine — that of changing the character of the university and the students' movement — could not be fulfilled."
+      ],
+      facts: ["V.C. Koshy (1972–73)", "Student-Faculty Committees", "1983 Sine Die", "Partial Restoration (1993–94)", "PAP & Vijoo Krishnan (1998–99)"]
+    },
+    {
+      id: "emergency",
+      num: "03",
+      year: "1975–77",
+      eraLabel: "Anti-Emergency Resistance",
+      statValue: "69 ARRESTED",
+      statLabel: "First police raid on 8 July 1975; Prabir Purkayastha case shortlisted by Shah Commission",
+      title: "Struggles for Democracy, and Against Authoritarianism",
+      paragraphs: [
+        "The Internal Emergency was declared in India on 25 June 1975, and there was a widespread crackdown on democratic rights. There were several police raids in JNU to pick up student activists; 69 students were arrested in the very first raid on 8 July 1975. On 25 September 1975, during a strike call given by the underground JNUSU — which had begun to function as the Resistance — police rushed into JNU in a black Ambassador and kidnapped SFI activist Comrade Prabir Purkayastha, mistaking him for JNUSU President D.P. Tripathi, who was also from SFI. This was among the six incidents shortlisted by the Shah Commission, which later looked into the charges of Emergency excesses. Comrade Prabir had to spend almost a year and a half as a MISA detainee. Comrade D.P. Tripathi was also arrested a few days later, and was only released on 25 January 1977.",
+        "The JNUSU acquired such a reputation during this time that despite the police clampdown, the meeting of the University Court, which was to be held in JNU, was shifted to Vigyan Bhavan so that Indira Gandhi, as the Chancellor of the University, would not have to face the protest.",
+        "Following the revocation of the Emergency and the defeat of the Congress in 1977, Indira Gandhi still held the post of JNU Chancellor. Hundreds of students under the leadership of Comrade Sitaram Yechury marched from the JNU campus to the residence of Indira Gandhi, began to sloganeer, and forced Indira Gandhi to come out and meet them. Then Comrade Sitaram Yechury read out in the most effective manner the demands of the Students' Union and demanded her resignation as JNU Chancellor. The memorandum was left there, and the very next day she resigned from the post of JNU Chancellor. Every single democratic right denied during the Emergency was restored through a series of struggles launched by the SFI-led JNUSU."
+      ],
+      facts: ["25 June 1975 Emergency", "Prabir Purkayastha (MISA)", "D.P. Tripathi", "Shah Commission", "Sitaram Yechury March (1977)"]
+    },
+    {
+      id: "hostels",
+      num: "04",
+      year: "1997–99",
+      eraLabel: "Hostel For All",
+      statValue: "4 HOSTELS + 1 WING",
+      statLabel: "Mahi-Mandavi, Lohit, Chandrabhaga, Yamuna & new Tapti wing won after 14-day strike",
+      title: "Struggles for Hostels",
+      paragraphs: [
+        "Just like today, there was a big hostel crisis in JNU during the second half of the 1990s. The SFI-led Union in 1997–98 led a powerful struggle which secured the provision of alternative accommodation outside the campus to students who did not have hostel rooms. The administration was forced to provide rented accommodation in Mahipalpur and to provide transportation facilities to the campus.",
+        "The struggle, however, did not stop there. The permanent solution to the hostel crisis, after all, is to build more hostels. The protracted struggles launched by the SFI-led JNUSU of 1998–99 under the leadership of Comrade Vijoo Krishnan culminated in a massive agitation during which, after 14 days of indefinite hunger strike, 63 students were arrested and 14 students — including three office-bearers of the JNUSU — were illegally detained in Tihar Jail for three days.",
+        "There was massive outrage at this authoritarian response of the administration, and all sections of the JNU community rose in unison against the administration, which was forced to back down and accept the demands of the students. Temporary accommodation was provided at Mahanadi Hostel, and four new hostels — Mahi-Mandavi, Lohit, Chandrabhaga, and Yamuna — apart from one more wing to Tapti Hostel, came up as a result of this historic struggle. As SFI has been pointing out consistently, alternative accommodation to students without hostels is very much a feasible option, and the Union must take up the demand with due seriousness and sincerity."
+      ],
+      facts: ["Mahipalpur Accommodation (1997–98)", "14-Day Hunger Strike", "63 Arrested · 14 in Tihar", "Mahanadi Temporary Hostel"]
+    },
+    {
+      id: "secularism",
+      num: "05",
+      year: "2000–01",
+      eraLabel: "Anti-Communal Defence",
+      statValue: "29 APR 2000",
+      statLabel: "Bahri Commission & X Plan saffronisation attempts defeated by SFI-led JNUSU",
+      title: "Firm Resistance Against Communalism",
+      paragraphs: [
+        "The communal-fascist forces which gained strength in the country during the 1990s and the early 2000s were resisted on campus by SFI-led Unions. Attempts to saffronise education, reflected in moves like the proposal to introduce courses such as 'Human Consciousness' as part of the X Plan Proposals in 2001, were defeated by the movement led by the SFI-led Union.",
+        "There was even an attempt by the RSS to target JNU and the SFI-led JNUSU as a den of 'ISI agents'. There was an incident of violence during an Indo-Pak Mushaira held in JNU on 29 April 2000, where three drunken disruptors (one of whom brandished a revolver) were beaten up, only to later reveal that two of them were Army officers. The Sangh Parivar then demanded that 'ISI activities' in JNU be investigated, and the 'Bahri Commission of Enquiry' was set up in response to this absurd demand. Such targeting, however, was defeated by the steadfast resistance of the students' movement led by the SFI-led JNUSU."
+      ],
+      facts: ["Indo-Pak Mushaira (29 Apr 2000)", "Bahri Commission Defeated", "X Plan Proposals (2001)"]
+    },
+    {
+      id: "gscash",
+      num: "06",
+      year: "1996–99",
+      eraLabel: "Gender Justice",
+      statValue: "8 MAR 1999",
+      statLabel: "GSCASH established following months of student agitation & state convention",
+      title: "Struggles for Gender Justice",
+      paragraphs: [
+        "The struggle for an institution to deal with cases of sexual harassment took off in JNU in 1996–97, as the ABVP winning a majority in the JNUSU Council that year had led to a steep rise in instances of violence and sexual harassment on campus. The entire gender-sensitive, secular, and democratic-minded student community rallied behind the SFI-led JNUSU in protests and a protracted fight for justice, and the Vishaka judgement of the Supreme Court in 1997 bolstered the struggle.",
+        "On the eve of International Women's Day in 1998, on behalf of the JNUSU, a state-level convention (inaugurated by Capt. Lakshmi Sehgal) was held, where the Union presented a students' draft for a Committee Against Sexual Harassment. After discussions and agitations that lasted for many months, the GSCASH was set up on March 8, 1999. Attempts by the ABVP to rewrite the history of GSCASH by claiming it as a result of their struggle also need to be thoroughly exposed."
+      ],
+      facts: ["Vishaka Judgement (1997)", "Capt. Lakshmi Sehgal (1998)", "GSCASH Established (8 Mar 1999)"]
+    },
+    {
+      id: "scholarships",
+      num: "07",
+      year: "2006",
+      eraLabel: "MCM Scholarships",
+      statValue: "9 DAYS",
+      statLabel: "Indefinite hunger strike backed by campus-wide financial hardship survey",
+      title: "Struggles for Scholarships",
+      paragraphs: [
+        "The Merit-Cum-Means (MCM) scholarships were increased in JNU as a result of an agitation in 2006. The famous MCM agitation of 2006 was envisaged and led by the JNUSU office-bearers from SFI. In the face of stiff opposition from the administration — which claimed that the students of JNU were all well-off — the office-bearers from SFI conducted a campus-wide survey among students to conclusively prove the need for enhancing financial assistance.",
+        "The survey showed that 59% of students faced financial problems, 65% of research scholars faced financial constraints, and 75% of SC/ST/VH/PH students faced financial problems. The agitation found massive support among students, who rallied behind the JNUSU office-bearers from SFI through university strikes, mass protest letters, massive demonstrations, relay hunger strikes, and finally an indefinite hunger strike that lasted for nine days. Following the agitation, the administration was forced to enhance the MCM scholarship amount."
+      ],
+      survey: [
+        { label: "SC / ST / VH / PH students facing financial hardship", pct: 75 },
+        { label: "Research scholars facing financial constraints", pct: 65 },
+        { label: "All students facing financial problems", pct: 59 }
+      ],
+      facts: ["Campus-Wide Survey (2006)", "Relay & Indefinite Strike", "MCM Amount Enhanced"]
+    },
+    {
+      id: "fees",
+      num: "08",
+      year: "2019–20",
+      eraLabel: "Fees Must Fall",
+      statValue: "3+ MONTHS",
+      statLabel: "Largest movement in JNU's history; Delhi High Court stayed proposed fee hike",
+      title: "Historic 2019 Fee Hike Movement",
+      paragraphs: [
+        "On 3rd October 2019, the JNU administration issued a circular proposing a new Inter Hall Administration Manual (IHA Manual) to govern the JNU hostels. The IHA proposed a revised fee structure with massive hikes, along with a dress code for women students, curfew timings, and many such regressive guidelines. SFI-led JNUSU, with Comrade Aishe Ghosh as President, launched the Fees Must Fall movement against the then Vice Chancellor Jagdish Kumar Mamidala and the Modi government that stood against JNU's affordable and accessible public education model.",
+        "Within two weeks of the release of the new IHA manual, the whole JNU campus was charged up against these anti-student policies. Spanning more than three months, this movement became the largest student movement in the history of JNU, with students assembling on calls of gheraos and marches while facing immense brutality at the hands of ABVP goons and Delhi Police alike. JNUSU called for a University Strike across all schools of JNU. As the Vice Chancellor refused to engage in dialogue with the elected Students' Union, JNUSU marched to Vasant Kunj where the JNU convocation was taking place in the presence of the then Education Minister Ramesh Pokhriyal. Breaking four layers of barricades on the way, thousands of students gheraoed the venue, where police unleashed lathi charges and water cannons, leaving many students with broken limbs.",
+        "Again on 18th November, JNUSU gave a call for a Parliament March. In response, the police detained all four office-bearers of JNUSU; despite that, thousands of students reached the Jor Bagh area and police unleashed brutal force on them. Following this historic march, MHRD announced a partial rollback of the fee hike for below-poverty-line households, though this did not change much. During the movement, ABVP acted against the student community, attempting to divide students and resorting to violence to weaken resolve. We must not forget the night of 5th January 2020, when goons of ABVP, aided by the RSS-backed administration, entered JNU campus and attacked students and faculty. JNUSU President Comrade Aishe Ghosh was severely injured on her forehead and rushed to the emergency ward.",
+        "After this months-long movement, the Delhi High Court stayed the proposed fee hike. JNU stood united against the attack on the very idea of JNU as a model for the country in public education. Withstanding all the brutality of police and ABVP goons, the students were able to win all their demands."
+      ],
+      facts: ["IHA Manual (3 Oct 2019)", "Aishe Ghosh (President)", "4 Barricades Broken", "Parliament March (18 Nov)", "5 Jan 2020 Attack", "Delhi HC Stay"]
     }
   ];
 
@@ -999,6 +1139,139 @@
   }
   renderCampaigns();
 
+  /* ---------------- 56 Years Historical Chronicle ---------------- */
+  const historyTimeline = $("#history-timeline");
+  const historyCount = $("#history-count");
+  const copyChronicleBtn = $("#copy-chronicle-btn");
+
+  function buildSurveyHTML(survey) {
+    if (!survey?.length) return "";
+    const rows = survey.map((item) => `
+      <div class="survey-row">
+        <div class="survey-row-meta">
+          <span>${item.label}</span>
+          <strong>${item.pct}%</strong>
+        </div>
+        <div class="survey-track" role="img" aria-label="${item.label}: ${item.pct} percent">
+          <div class="survey-fill" data-bar-pct="${item.pct}" style="width:${item.pct}%"></div>
+        </div>
+      </div>
+    `).join("");
+    return `
+      <div class="survey-panel">
+        <div class="survey-panel-head">
+          <span>2006 SFI-JNUSU Campus-Wide Financial Survey</span>
+          <span>Basis for MCM Agitation</span>
+        </div>
+        ${rows}
+      </div>
+    `;
+  }
+
+  function animateSurveyBars() {
+    if (prefersReduced) return;
+    const bars = $$(".survey-fill", historyTimeline);
+    bars.forEach((bar) => {
+      const target = bar.dataset.barPct;
+      bar.style.width = "0%";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bar.style.width = `${target}%`;
+        });
+      });
+    });
+  }
+
+  function renderHistory(era = "all") {
+    if (!historyTimeline) return;
+    const items = era === "all"
+      ? HISTORY_CHAPTERS
+      : HISTORY_CHAPTERS.filter((ch) => ch.id === era);
+
+    historyTimeline.innerHTML = "";
+    if (historyCount) {
+      historyCount.textContent = era === "all"
+        ? `Showing all ${items.length} historical chapters (1971–2020)`
+        : `Showing Chapter ${items[0].num} of ${HISTORY_CHAPTERS.length} · ${items[0].year}`;
+    }
+
+    items.forEach((ch) => {
+      const article = document.createElement("article");
+      article.className = "chronicle-card";
+      article.id = `history-${ch.id}`;
+
+      const paragraphsHTML = ch.paragraphs.map((p) => `<p>${p}</p>`).join("");
+      const factsHTML = ch.facts.map((f) => `<span class="chronicle-fact">${f}</span>`).join("");
+
+      article.innerHTML = `
+        <aside class="chronicle-aside">
+          <div>
+            <span class="chronicle-chapter-num">Chapter ${ch.num} / 0${HISTORY_CHAPTERS.length}</span>
+            <p class="chronicle-year">${ch.year}</p>
+            <span class="chronicle-era-tag">${ch.eraLabel}</span>
+          </div>
+          <div class="chronicle-stat-box">
+            <strong>${ch.statValue}</strong>
+            <span>${ch.statLabel}</span>
+          </div>
+        </aside>
+        <div class="chronicle-body">
+          <h3>${ch.title}</h3>
+          ${paragraphsHTML}
+          ${buildSurveyHTML(ch.survey)}
+          <div class="chronicle-highlights">${factsHTML}</div>
+          <div class="chronicle-card-footer">
+            <span class="mono" style="font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-ink-faint);">SFI JNU Chronicle &middot; ${ch.year}</span>
+            <button class="btn btn-outline-dark btn-sm copy-chapter-btn" type="button">Copy Chapter &#10697;</button>
+          </div>
+        </div>
+      `;
+
+      article.querySelector(".copy-chapter-btn").addEventListener("click", () => {
+        const text = `${ch.title} (${ch.year})\n\n${ch.paragraphs.join("\n\n")}`;
+        copyText(text, `Chapter ${ch.num} copied.`);
+      });
+
+      historyTimeline.appendChild(article);
+    });
+
+    if (era === "scholarships") animateSurveyBars();
+  }
+
+  renderHistory();
+
+  if (historyTimeline && !prefersReduced && "IntersectionObserver" in window) {
+    const surveyObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateSurveyBars();
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    const surveyTarget = $("#history-scholarships");
+    if (surveyTarget) surveyObs.observe(surveyTarget);
+  }
+
+  $$("#history-filters .era-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $$("#history-filters .era-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      renderHistory(chip.dataset.era);
+    });
+  });
+
+  if (copyChronicleBtn) {
+    copyChronicleBtn.addEventListener("click", () => {
+      const fullText = [
+        "SFI JNU: 56 YEARS OF STUDY, STRUGGLE AND SACRIFICES",
+        "",
+        ...HISTORY_CHAPTERS.map((ch) => `## ${ch.num}. ${ch.title} (${ch.year})\n\n${ch.paragraphs.join("\n\n")}`)
+      ].join("\n\n");
+      copyText(fullText, "Full 56-year chronicle copied.");
+    });
+  }
+
   $$("#campaign-filters .filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       $$("#campaign-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
@@ -1217,7 +1490,7 @@
       `;
       row.querySelector("button").addEventListener("click", () => {
         const actions = [];
-        if (p.imageSrc) {
+        if (p.imageSrc && p.id !== "st-56-years") {
           const gIdx = GALLERY.findIndex((g) => g.src === p.imageSrc);
           if (gIdx !== -1) {
             actions.push({
@@ -1233,11 +1506,22 @@
           onClick: () => copyText(`${p.title} — ${p.summary}`, "Statement summary copied.")
         });
         if (p.externalUrl) {
-          actions.push({
-            label: p.externalLabel || "Open Source ↗",
-            className: "btn btn-outline-dark",
-            href: p.externalUrl
-          });
+          if (p.externalUrl.startsWith("#")) {
+            actions.push({
+              label: p.externalLabel || "Jump to Section ↓",
+              className: "btn btn-outline-dark",
+              onClick: () => {
+                closeModal();
+                document.querySelector(p.externalUrl)?.scrollIntoView({ behavior: "smooth" });
+              }
+            });
+          } else {
+            actions.push({
+              label: p.externalLabel || "Open Source ↗",
+              className: "btn btn-outline-dark",
+              href: p.externalUrl
+            });
+          }
         }
         openModal({
           eyebrow: `${p.date} · ${p.topic}`,

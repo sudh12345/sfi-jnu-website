@@ -3252,6 +3252,473 @@ a.pulse-item:hover {
   display: none;
 }
 
+/* ---------------- 56 Years Historical Chronicle ---------------- */
+.history-band {
+  background: var(--paper-200);
+  color: var(--text-ink);
+  border-bottom: 1.5px solid var(--ink-950);
+  padding: clamp(4.2rem, 7.5vw, 6.8rem) 0;
+  position: relative;
+}
+
+.history-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 2px solid var(--ink-950);
+}
+
+@media (min-width: 960px) {
+  .history-hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    align-items: end;
+    gap: 3rem;
+  }
+}
+
+.history-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 6.4vw, 5.6rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ink-950);
+}
+
+.history-title .history-num {
+  color: var(--crimson);
+}
+
+.history-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.05em;
+  color: var(--crimson);
+}
+
+.history-lead-block {
+  border-left: 3px solid var(--crimson);
+  padding-left: 1.25rem;
+}
+
+.history-lead-block p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.64;
+  color: var(--text-ink-muted);
+}
+
+.history-lead-block p strong {
+  color: var(--ink-950);
+}
+
+/* Historical Anchor Ledger */
+.history-milestones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1.5px solid var(--ink-950);
+  background: var(--paper-0);
+  border-left: 1.5px solid var(--ink-950);
+  border-right: 1.5px solid var(--ink-950);
+}
+
+@media (min-width: 820px) {
+  .history-milestones {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.milestone-cell {
+  padding: 1.25rem 1.2rem;
+  border-right: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+@media (min-width: 820px) {
+  .milestone-cell {
+    border-bottom: none;
+  }
+  .milestone-cell:last-child {
+    border-right: none;
+  }
+}
+
+.milestone-cell strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 900;
+  line-height: 0.92;
+  color: var(--crimson);
+}
+
+.milestone-cell span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-950);
+}
+
+.milestone-cell small {
+  font-size: 0.8rem;
+  color: var(--text-ink-muted);
+  line-height: 1.35;
+}
+
+/* Opening Manifesto Card */
+.history-prelude {
+  margin-top: 2rem;
+  padding: clamp(1.4rem, 2.8vw, 2.1rem);
+  background: var(--ink-950);
+  color: var(--text-chalk);
+  border: 1.5px solid var(--ink-950);
+  box-shadow: var(--shadow-print-red);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 820px) {
+  .history-prelude {
+    grid-template-columns: 200px 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+}
+
+.prelude-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ochre-bright);
+  padding-top: 0.3rem;
+}
+
+.prelude-tag strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--text-chalk);
+}
+
+.history-prelude p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.52rem);
+  line-height: 1.48;
+  color: var(--text-chalk);
+}
+
+/* Interactive Era Filter Bar */
+.history-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 2.5rem 0 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1.5px solid var(--ink-950);
+}
+
+.history-controls-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.history-controls-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-ink-muted);
+}
+
+.history-era-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.era-chip {
+  padding: 0.46rem 0.62rem;
+  border: 1.5px solid var(--rule-light-strong);
+  background: var(--paper-100);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-950);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.era-chip:hover {
+  border-color: var(--ink-950);
+  background: var(--paper-0);
+}
+
+.era-chip.is-active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+/* Vertical Chronicle Timeline Spine */
+.history-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+@media (min-width: 900px) {
+  .history-timeline::before {
+    content: "";
+    position: absolute;
+    left: 256px;
+    top: 1.2rem;
+    bottom: 1.2rem;
+    width: 2px;
+    background: var(--crimson);
+  }
+}
+
+.chronicle-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--paper-0);
+  border: 1.5px solid var(--ink-950);
+  box-shadow: 6px 6px 0 rgba(18, 16, 16, 0.08);
+  transition: box-shadow 220ms var(--ease-press), transform 220ms var(--ease-press);
+}
+
+.chronicle-card:hover {
+  box-shadow: 8px 8px 0 rgba(200, 22, 29, 0.22);
+}
+
+@media (min-width: 900px) {
+  .chronicle-card {
+    grid-template-columns: 256px minmax(0, 1fr);
+  }
+}
+
+.chronicle-aside {
+  position: relative;
+  padding: 1.65rem 1.5rem;
+  background: var(--paper-100);
+  border-bottom: 1.5px solid var(--ink-950);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .chronicle-aside {
+    border-bottom: none;
+    border-right: 1.5px solid var(--ink-950);
+    padding: 2rem 1.75rem;
+  }
+  .chronicle-aside::after {
+    content: "";
+    position: absolute;
+    top: 2.3rem;
+    right: -7px;
+    width: 12px;
+    height: 12px;
+    background: var(--crimson);
+    border: 2px solid var(--paper-0);
+    z-index: 2;
+  }
+}
+
+.chronicle-chapter-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.chronicle-year {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.4vw, 3.85rem);
+  font-weight: 900;
+  line-height: 0.86;
+  color: var(--ink-950);
+}
+
+.chronicle-era-tag {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.22rem 0.5rem;
+  background: var(--ink-950);
+  color: var(--paper-0);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.chronicle-stat-box {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule-light-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: var(--text-ink-muted);
+}
+
+.chronicle-stat-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--crimson);
+  margin-bottom: 0.2rem;
+}
+
+.chronicle-body {
+  padding: clamp(1.6rem, 3vw, 2.35rem) clamp(1.5rem, 3.2vw, 2.6rem);
+}
+
+.chronicle-body h3 {
+  margin: 0 0 1.05rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink-950);
+}
+
+.chronicle-body p {
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-ink);
+  max-width: 72ch;
+}
+
+.chronicle-body p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 900;
+  line-height: 0.8;
+  padding-right: 0.45rem;
+  padding-top: 0.1rem;
+  color: var(--crimson);
+}
+
+.chronicle-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-light);
+}
+
+.chronicle-fact {
+  padding: 0.34rem 0.62rem;
+  border: 1px solid var(--rule-light-strong);
+  background: var(--paper-100);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-950);
+}
+
+/* 2006 MCM Survey Architectural Data Bars */
+.survey-panel {
+  margin: 1.35rem 0 1.15rem;
+  padding: 1.25rem 1.3rem;
+  background: var(--paper-100);
+  border: 1.5px solid var(--ink-950);
+}
+
+.survey-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-950);
+}
+
+.survey-row {
+  margin-bottom: 0.8rem;
+}
+
+.survey-row:last-child {
+  margin-bottom: 0;
+}
+
+.survey-row-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 0.3rem;
+  color: var(--ink-950);
+}
+
+.survey-row-meta strong {
+  color: var(--crimson);
+}
+
+.survey-track {
+  height: 12px;
+  background: var(--paper-200);
+  border: 1px solid var(--ink-950);
+  overflow: hidden;
+}
+
+.survey-fill {
+  height: 100%;
+  background: var(--crimson);
+  width: 0%;
+  transition: width 900ms var(--ease-press);
+}
+
+.chronicle-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule-light);
+}
+
 /* ---------------- Scroll Reveal Motion ---------------- */
 .reveal {
   opacity: 0;

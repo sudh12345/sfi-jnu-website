@@ -32,6 +32,7 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
         <a class="nav-link" href="#vision">Unit</a>
+        <a class="nav-link" href="#history">History</a>
         <a class="nav-link" href="#campaigns">Campaigns</a>
         <a class="nav-link" href="#collectives">Collectives</a>
         <a class="nav-link" href="#gallery">Archive</a>
@@ -55,13 +56,14 @@
     <div class="container drawer-grid">
       <nav class="drawer-links" aria-label="Site index navigation">
         <a href="#vision">The Unit &amp; Legacy <span>01</span></a>
-        <a href="#spotlight">Membership Drive <span>02</span></a>
-        <a href="#campaigns">Campaigns &amp; Demands <span>03</span></a>
-        <a href="#collectives">RoSC &amp; Dastak <span>04</span></a>
-        <a href="#gallery">Official Archive Wall <span>05</span></a>
-        <a href="#pamphlets">Statements &amp; Parchas <span>06</span></a>
-        <a href="#events">Campus Calendar <span>07</span></a>
-        <a href="#join">Contact Desk <span>08</span></a>
+        <a href="#history">56 Years of Struggle <span>02</span></a>
+        <a href="#spotlight">Membership Drive <span>03</span></a>
+        <a href="#campaigns">Campaigns &amp; Demands <span>04</span></a>
+        <a href="#collectives">RoSC &amp; Dastak <span>05</span></a>
+        <a href="#gallery">Official Archive Wall <span>06</span></a>
+        <a href="#pamphlets">Statements &amp; Parchas <span>07</span></a>
+        <a href="#events">Campus Calendar <span>08</span></a>
+        <a href="#join">Contact Desk <span>09</span></a>
       </nav>
 
       <div class="drawer-meta">
@@ -370,7 +372,77 @@
       </div>
     </section>
 
-    <!-- Chapter 02: Membership Drive Broadsheet Spread -->
+    <!-- Section 02: SFI JNU — 56 Years of Study, Struggle & Sacrifices -->
+    <section class="history-band" id="history" aria-label="SFI JNU 56 Years of Study, Struggle and Sacrifices">
+      <div class="container">
+        <div class="history-hero reveal">
+          <div>
+            <p class="eyebrow">Section 02 &middot; Historical Chronicle &middot; 1966&ndash;2026</p>
+            <h2 class="history-title">SFI JNU: <span class="history-num">56</span> Years of Study, Struggle &amp; <em>Sacrifices</em></h2>
+          </div>
+          <div class="history-lead-block">
+            <p>From the passing of the <strong>JNU Bill (16 Nov 1966)</strong> and the <strong>JNU Act (1969)</strong> to leading the student-created <strong>JNUSU</strong> for the maximum number of years since 1971 &mdash; the struggles that made JNU affordable, democratic, and inclusive.</p>
+          </div>
+        </div>
+
+        <!-- Historical Milestones Strip -->
+        <div class="history-milestones reveal" aria-label="Key historical milestones">
+          <div class="milestone-cell">
+            <strong>1971</strong>
+            <span>Autonomous JNUSU</span>
+            <small>Student-drafted constitution ratified Sept 1971</small>
+          </div>
+          <div class="milestone-cell">
+            <strong>20 PTS</strong>
+            <span>Deprivation Points</span>
+            <small>Old Admission Policy won in 1972&ndash;73</small>
+          </div>
+          <div class="milestone-cell">
+            <strong>1999</strong>
+            <span>GSCASH &amp; 4 Hostels</span>
+            <small>Established 8 March 1999 after mass struggles</small>
+          </div>
+          <div class="milestone-cell">
+            <strong>&#8377;268</strong>
+            <span>Public Fee Model</span>
+            <small>Defended through 2006 MCM &amp; 2019 Fees Must Fall</small>
+          </div>
+        </div>
+
+        <!-- Opening Historical Prelude -->
+        <div class="history-prelude reveal">
+          <div class="prelude-tag">
+            Opening Note
+            <strong>1966 &rarr; Today</strong>
+          </div>
+          <p>On 16th November 1966, the Lok Sabha passed the JNU Bill and the JNU Act came into force in 1969. SFI has been the organisation that has led the JNU Students&rsquo; Union (JNUSU) for the maximum number of years ever since the Union was formed in 1971. Whenever students speak of what sets JNU apart across India, the conversation is incomplete without the deprivation points system, GSCASH, Hostel for All, and the &#8377;268 fee structure. In every fight for gender justice and social justice, the Students&rsquo; Federation of India (SFI) has kept those struggles alive &mdash; undeterred and uncompromised.</p>
+        </div>
+
+        <!-- Era Filter Bar -->
+        <div class="history-controls reveal">
+          <div class="history-controls-top">
+            <span class="history-controls-label" id="history-count" aria-live="polite">Showing all 8 historical chapters (1971&ndash;2020)</span>
+            <button class="btn btn-outline-dark btn-sm" type="button" id="copy-chronicle-btn">Copy Full Chronicle &#10697;</button>
+          </div>
+          <div class="history-era-bar" role="group" aria-label="Filter historical chapters by era" id="history-filters">
+            <button class="era-chip is-active" type="button" data-era="all">All Chapters (8)</button>
+            <button class="era-chip" type="button" data-era="autonomy">1971 &middot; Union</button>
+            <button class="era-chip" type="button" data-era="admissions">1972&ndash;99 &middot; Admissions</button>
+            <button class="era-chip" type="button" data-era="emergency">1975&ndash;77 &middot; Emergency</button>
+            <button class="era-chip" type="button" data-era="hostels">1997&ndash;99 &middot; Hostels</button>
+            <button class="era-chip" type="button" data-era="secularism">2000&ndash;01 &middot; Communalism</button>
+            <button class="era-chip" type="button" data-era="gscash">1996&ndash;99 &middot; GSCASH</button>
+            <button class="era-chip" type="button" data-era="scholarships">2006 &middot; Scholarships</button>
+            <button class="era-chip" type="button" data-era="fees">2019&ndash;20 &middot; Fee Hike</button>
+          </div>
+        </div>
+
+        <!-- Vertical Timeline Spine (rendered by app.js) -->
+        <div class="history-timeline" id="history-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Section 03: Membership Drive Broadsheet Spread -->
     <section class="section section-dark" id="spotlight">
       <div class="container">
         <div class="spotlight-spread reveal">
@@ -382,7 +454,7 @@
           </div>
 
           <div class="spotlight-body">
-            <p class="eyebrow eyebrow-dark">Section 02 &middot; Membership Drive</p>
+            <p class="eyebrow eyebrow-dark">Section 03 &middot; Membership Drive</p>
             <h2 class="section-title title-on-dark">Join SFI JNU &mdash; <em>Study &amp; Struggle</em></h2>
             <p class="spotlight-text">Scan either QR code directly on our official membership poster (published on X, October 31, 2026), fill out the official Google Form, or call the elected unit office-bearers below.</p>
 
@@ -419,7 +491,7 @@
       <div class="container">
         <div class="section-header split reveal">
           <div>
-            <p class="eyebrow">Section 03 &middot; Active Agenda</p>
+            <p class="eyebrow">Section 04 &middot; Active Agenda</p>
             <h2 class="section-title">Campaigns &amp; <em>demands</em></h2>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter campaigns by topic" id="campaign-filters">
@@ -441,7 +513,7 @@
         <div class="container">
           <div class="section-header split" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">
             <div>
-              <p class="eyebrow">Section 04 &middot; Affiliated Collectives</p>
+              <p class="eyebrow">Section 05 &middot; Affiliated Collectives</p>
               <h2 class="section-title">Theory meets <em>culture</em>.</h2>
             </div>
             <p class="section-intro">Two active SFI JNU collectives shaping reading, film, theatre, calligraphy, and songs of resistance across Teflas and the wider campus.</p>
@@ -511,7 +583,7 @@
       <div class="container">
         <div class="section-header split reveal">
           <div>
-            <p class="eyebrow eyebrow-dark">Section 05 &middot; Official Media Archive</p>
+            <p class="eyebrow eyebrow-dark">Section 06 &middot; Official Media Archive</p>
             <h2 class="section-title title-on-dark">The poster <em>wall</em></h2>
           </div>
           <p class="section-intro intro-on-dark">22 uncropped photographs, posters, memorandums, and press statements directly from <code>facebook.com/sfijnuunit</code> and <code>@sfijnuunit</code>. Click any plate to zoom, inspect fine print, or download.</p>
@@ -552,7 +624,7 @@
       <div class="container">
         <div class="section-header split reveal">
           <div>
-            <p class="eyebrow">Section 06 &middot; Reading Room</p>
+            <p class="eyebrow">Section 07 &middot; Reading Room</p>
             <h2 class="section-title">Statements &amp; <em>Parchas</em></h2>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter statements and pamphlets" id="pamphlet-filters">
@@ -572,7 +644,7 @@
       <div class="container">
         <div class="section-header split reveal">
           <div>
-            <p class="eyebrow">Section 07 &middot; Campus Calendar</p>
+            <p class="eyebrow">Section 08 &middot; Campus Calendar</p>
             <h2 class="section-title">Lectures &amp; <em>gatherings</em></h2>
           </div>
           <p class="section-intro">Documented marches, vigils, public meetings, and study circles from SFI JNU Unit, RoSC, and Dastak. Save locally or export any event as an <code>.ics</code> calendar file.</p>
@@ -597,7 +669,7 @@
     <section class="section section-dark" id="join">
       <div class="container join-grid">
         <div class="reveal">
-          <p class="eyebrow eyebrow-dark">Section 08 &middot; Contact Desk</p>
+          <p class="eyebrow eyebrow-dark">Section 09 &middot; Contact Desk</p>
           <h2 class="section-title title-on-dark">Stand up. Study deep. <em>Join the unit.</em></h2>
           <p class="spotlight-text">Follow our verified handles for real-time updates, protest calls, public lectures, and official statements, or submit your details through the campus interest form.</p>
 
@@ -741,6 +813,7 @@
       <div class="footer-col">
         <h4>Sections</h4>
         <a href="#vision">The Unit &amp; Legacy</a>
+        <a href="#history">56 Years of Struggle</a>
         <a href="#spotlight">Membership Drive</a>
         <a href="#campaigns">Campus Campaigns</a>
         <a href="#gallery">Official Poster Wall</a>
