@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SFI JNU Unit — Study &amp; Struggle | Students' Federation of India</title>
   <meta name="description" content="Official digital broadsheet and archive of the Students' Federation of India (SFI), Jawaharlal Nehru University (JNU) Unit, New Delhi. Campaigns, RoSC study circle, Dastak cultural forum, official statements, real marches, and membership drive." />
+  <link rel="canonical" href="https://sudh12345.github.io/sfi-jnu-website/" />
   <meta name="theme-color" content="#0c0a0a" />
   <meta property="og:title" content="SFI JNU Unit — Study &amp; Struggle" />
   <meta property="og:description" content="Independence, Democracy, Socialism. Official broadsheet &amp; media archive of the Students' Federation of India at Jawaharlal Nehru University, New Delhi." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sudh12345.github.io/sfi-jnu-website/" />
+  <meta property="og:image" content="https://sudh12345.github.io/sfi-jnu-website/assets/banner-march.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c8161d'/%3E%3Cpolygon points='32,11 38.4,25.5 54,26.8 42.1,37.2 45.7,52.5 32,44.4 18.3,52.5 21.9,37.2 10,26.8 25.6,25.5' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,9 +27,9 @@
   <header class="site-header" id="site-header">
     <div class="nav-shell">
       <a class="brand" href="#top" aria-label="SFI JNU Unit Home">
-        <img class="brand-logo" src="assets/logo-sfijnu.jpg" alt="SFI JNU official emblem" width="40" height="40" />
+        <img class="brand-logo" data-setting-src="emblemSrc" src="assets/logo-sfijnu.jpg" alt="SFI JNU official emblem" width="40" height="40" />
         <span class="brand-text">
-          <strong>SFI &middot; JNU UNIT</strong>
+          <strong data-setting-text="unitName">SFI &middot; JNU UNIT</strong>
           <span>New Delhi &middot; Est. 1970</span>
         </span>
       </a>
@@ -69,9 +73,9 @@
       <div class="drawer-meta">
         <h3>Students' Federation of India &mdash; JNU Unit</h3>
         <p>Official broadsheet and real media archive curated directly from <strong>@sfijnuunit</strong> public handles on X, Facebook, Instagram, YouTube, and WhatsApp Channel.</p>
-        <p><strong>President (Utsa):</strong> <a class="inline-link-light" href="tel:+918902738022">+91 89027 38022</a><br />
-           <strong>Secretary (Sagar):</strong> <a class="inline-link-light" href="tel:+917777065165">+91 77770 65165</a><br />
-           <strong>Email:</strong> <a class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></p>
+        <p><strong>President (<span data-setting-text="presidentName">Utsa</span>):</strong> <a data-setting-phone="presidentPhone" data-setting-phone-display="presidentPhone" class="inline-link-light" href="tel:+918902738022">+91 89027 38022</a><br />
+           <strong>Secretary (<span data-setting-text="secretaryName">Sagar</span>):</strong> <a data-setting-phone="secretaryPhone" data-setting-phone-display="secretaryPhone" class="inline-link-light" href="tel:+917777065165">+91 77770 65165</a><br />
+           <strong>Email:</strong> <a data-setting-email="email" data-setting-email-display="email" class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></p>
         <p style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ochre-bright);">28.5402&deg; N, 77.1667&deg; E &middot; New Mehrauli Rd, New Delhi 110067</p>
         <div class="drawer-socials">
           <a href="https://forms.gle/joGdgYzSRzpbCAcL7" target="_blank" rel="noopener noreferrer">Join Form &nearr;</a>
@@ -152,7 +156,7 @@
           </figure>
 
           <figure class="hero-slide hero-slide--panoramic" data-slide="1" style="margin:0;">
-            <img src="assets/banner-march.jpg" alt="SFI JNU and JNUTA united student-teacher march with white SFI flags" />
+            <img data-setting-src="bannerSrc" src="assets/banner-march.jpg" alt="SFI JNU and JNUTA united student-teacher march with white SFI flags" />
             <figcaption class="hero-photo-caption">
               <div>
                 <span class="cap-label">Plate 02 &middot; @sfijnuunit Official Banner</span>
@@ -277,7 +281,7 @@
         <!-- Full-Width Uncropped Panoramic Archival Plate -->
         <figure class="panoramic-plate reveal">
           <div class="panoramic-plate-wrap" data-inspect-src="assets/banner-march.jpg" role="button" tabindex="0" aria-label="Zoom into official student-teacher solidarity march banner">
-            <img src="assets/banner-march.jpg" alt="Real march photograph with white SFI flags and JNUTA banner reading VC Hatao JNU Bachao" />
+            <img data-setting-src="bannerSrc" src="assets/banner-march.jpg" alt="Real march photograph with white SFI flags and JNUTA banner reading VC Hatao JNU Bachao" />
           </div>
           <figcaption>
             <span><strong>PLATE A / 1500&times;500</strong> &mdash; Official <code>@sfijnuunit</code> banner on X: united student&ndash;teacher march</span>
@@ -527,7 +531,7 @@
           <div>
             <div class="collective-top">
               <div class="collective-logo-blend">
-                <img src="assets/logo-rosc.jpg" alt="Red October Study Circle (RoSC) official emblem" width="160" height="160" />
+                <img data-setting-src="roscLogoSrc" src="assets/logo-rosc.jpg" alt="Red October Study Circle (RoSC) official emblem" width="160" height="160" />
               </div>
               <div class="collective-badge-col">
                 <span class="collective-role">Official Study Circle</span>
@@ -544,7 +548,7 @@
             </ul>
           </div>
           <div class="collective-actions">
-            <a class="btn btn-ink" href="https://www.instagram.com/roscjnu/" target="_blank" rel="noopener noreferrer">Follow @roscjnu &nearr;</a>
+            <a class="btn btn-ink" data-setting-link="roscUrl" href="https://www.instagram.com/roscjnu/" target="_blank" rel="noopener noreferrer">Follow @roscjnu &nearr;</a>
             <a class="btn btn-outline-dark" href="#events" data-jump-event-filter="RoSC">See Sessions &darr;</a>
           </div>
         </article>
@@ -554,7 +558,7 @@
           <div>
             <div class="collective-top">
               <div class="collective-logo-blend">
-                <img src="assets/logo-dastak.jpg" alt="DASTAK JNU official cultural forum logo" width="160" height="160" />
+                <img data-setting-src="dastakLogoSrc" src="assets/logo-dastak.jpg" alt="DASTAK JNU official cultural forum logo" width="160" height="160" />
               </div>
               <div class="collective-badge-col">
                 <span class="collective-role">Official Cultural Forum</span>
@@ -571,7 +575,7 @@
             </ul>
           </div>
           <div class="collective-actions">
-            <a class="btn btn-primary" href="https://www.instagram.com/dastakjnu/" target="_blank" rel="noopener noreferrer">Follow @dastakjnu &nearr;</a>
+            <a class="btn btn-primary" data-setting-link="dastakUrl" href="https://www.instagram.com/dastakjnu/" target="_blank" rel="noopener noreferrer">Follow @dastakjnu &nearr;</a>
             <a class="btn btn-ghost" href="#events" data-jump-event-filter="Dastak">See Shows &darr;</a>
           </div>
         </article>
@@ -699,20 +703,20 @@
           <div class="desk-grid">
             <div class="desk-cell">
               <span class="desk-label">President</span>
-              <strong>Utsa</strong>
-              <a class="inline-link-light mono" style="font-size:0.84rem;" href="tel:+918902738022">+91 89027 38022</a>
-              <button class="copy-mini" type="button" data-copy="+918902738022" data-copy-label="Utsa's number">Copy &#10697;</button>
+              <strong data-setting-text="presidentName">Utsa</strong>
+              <a data-setting-phone="presidentPhone" data-setting-phone-display="presidentPhone" class="inline-link-light mono" style="font-size:0.84rem;" href="tel:+918902738022">+91 89027 38022</a>
+              <button class="copy-mini" type="button" data-setting-copy="presidentPhone" data-copy="+918902738022" data-copy-label="Utsa's number">Copy &#10697;</button>
             </div>
             <div class="desk-cell">
               <span class="desk-label">Secretary</span>
-              <strong>Sagar</strong>
-              <a class="inline-link-light mono" style="font-size:0.84rem;" href="tel:+917777065165">+91 77770 65165</a>
-              <button class="copy-mini" type="button" data-copy="+917777065165" data-copy-label="Sagar's number">Copy &#10697;</button>
+              <strong data-setting-text="secretaryName">Sagar</strong>
+              <a data-setting-phone="secretaryPhone" data-setting-phone-display="secretaryPhone" class="inline-link-light mono" style="font-size:0.84rem;" href="tel:+917777065165">+91 77770 65165</a>
+              <button class="copy-mini" type="button" data-setting-copy="secretaryPhone" data-copy="+917777065165" data-copy-label="Sagar's number">Copy &#10697;</button>
             </div>
             <div class="desk-cell desk-cell--full">
               <span class="desk-label">Official Email &amp; Campus Address</span>
-              <strong><a class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></strong>
-              <span class="desk-meta">New Mehrauli Road, JNU Ring Rd, New Delhi, 110067</span>
+              <strong><a data-setting-email="email" data-setting-email-display="email" class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></strong>
+              <span class="desk-meta" data-setting-text="address">New Mehrauli Road, JNU Ring Rd, New Delhi, 110067</span>
             </div>
             <div class="desk-cell desk-cell--full">
               <span class="desk-label">National Organisation</span>
@@ -799,15 +803,16 @@
     <div class="container footer-grid">
       <div>
         <div class="footer-logo-row">
-          <img class="footer-logo" src="assets/logo-sfijnu.jpg" alt="SFI JNU Unit official emblem" width="48" height="48" />
+          <img class="footer-logo" data-setting-src="emblemSrc" src="assets/logo-sfijnu.jpg" alt="SFI JNU Unit official emblem" width="48" height="48" />
           <div>
-            <span class="footer-sfi">SFI JNU</span>
+            <span class="footer-sfi" data-setting-text="unitName">SFI JNU</span>
             <span class="footer-unit">Students' Federation of India</span>
           </div>
         </div>
         <p class="footer-motto">Independence &middot; Democracy &middot; Socialism</p>
         <p class="footer-hindi">अध्ययन और संघर्ष</p>
-        <p class="footer-copy">New Mehrauli Road, JNU Ring Rd, New Delhi, 110067<br /><a class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></p>
+        <p class="footer-copy"><span data-setting-text="address">New Mehrauli Road, JNU Ring Rd, New Delhi, 110067</span><br /><a data-setting-email="email" data-setting-email-display="email" class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></p>
+        <p class="footer-copy"><a class="inline-link-light" href="privacy.html">Privacy &amp; data policy</a></p>
       </div>
 
       <div class="footer-col">

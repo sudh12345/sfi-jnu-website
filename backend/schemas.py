@@ -245,3 +245,60 @@ class CharterUpdate(BaseModel):
     meta: str = Field(..., min_length=2, max_length=200)
     paragraphs: list[str] = Field(..., min_length=1, max_length=20)
     bullets: list[str] = Field(..., min_length=1, max_length=30)
+
+
+class SiteSettingsUpdate(BaseModel):
+    unitName: str = Field(..., min_length=2, max_length=120)
+    presidentName: str = Field(..., min_length=1, max_length=80)
+    presidentPhone: str = Field(..., min_length=6, max_length=30)
+    secretaryName: str = Field(..., min_length=1, max_length=80)
+    secretaryPhone: str = Field(..., min_length=6, max_length=30)
+    email: str = Field(..., min_length=5, max_length=160)
+    address: str = Field(..., min_length=5, max_length=240)
+    membershipUrl: str = Field(..., min_length=1, max_length=400)
+    instagramUrl: str = Field(..., min_length=1, max_length=400)
+    facebookUrl: str = Field(..., min_length=1, max_length=400)
+    xUrl: str = Field(..., min_length=1, max_length=400)
+    youtubeUrl: str = Field(..., min_length=1, max_length=400)
+    whatsappUrl: str = Field(..., min_length=1, max_length=400)
+    roscUrl: str = Field(..., min_length=1, max_length=400)
+    dastakUrl: str = Field(..., min_length=1, max_length=400)
+    nationalUrl: str = Field(..., min_length=1, max_length=400)
+    emblemSrc: str = Field(..., min_length=1, max_length=300)
+    roscLogoSrc: str = Field(..., min_length=1, max_length=300)
+    dastakLogoSrc: str = Field(..., min_length=1, max_length=300)
+    bannerSrc: str = Field(..., min_length=1, max_length=300)
+
+    @field_validator(
+        "membershipUrl",
+        "instagramUrl",
+        "facebookUrl",
+        "xUrl",
+        "youtubeUrl",
+        "whatsappUrl",
+        "roscUrl",
+        "dastakUrl",
+        "nationalUrl",
+    )
+    @classmethod
+    def validate_public_url(cls, value: str) -> str:
+        result = _validate_safe_link(value, allow_hash=False)
+        if not result or not result.startswith(("http://", "https://")):
+            raise ValueError("Public links must use http:// or https://.")
+        return result
+
+    @field_validator("emblemSrc", "roscLogoSrc", "dastakLogoSrc", "bannerSrc")
+    @classmethod
+    def validate_media_src(cls, value: str) -> str:
+        result = _validate_media_path(value)
+        if not result:
+            raise ValueError("Media path is required.")
+        return result
+
+    @field_validator("email")
+    @classmethod
+    def validate_settings_email(cls, value: str) -> str:
+        result = value.strip().lower()
+        if not EMAIL_RE.match(result):
+            raise ValueError("Please enter a valid email address.")
+        return result

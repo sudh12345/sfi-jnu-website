@@ -121,3 +121,18 @@ def serve_admin_css() -> FileResponse:
 @app.get("/admin.js", include_in_schema=False)
 def serve_admin_js() -> FileResponse:
     return FileResponse(BASE_DIR / "admin.js", media_type="application/javascript")
+
+
+@app.get("/privacy.html", include_in_schema=False)
+def serve_privacy() -> FileResponse:
+    return FileResponse(BASE_DIR / "privacy.html")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def serve_robots() -> FileResponse:
+    return FileResponse(BASE_DIR / "robots.txt", media_type="text/plain")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def serve_sitemap() -> FileResponse:
+    return FileResponse(BASE_DIR / "sitemap.xml", media_type="application/xml")

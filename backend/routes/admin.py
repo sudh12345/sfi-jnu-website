@@ -38,6 +38,7 @@ from ..schemas import (
     MembershipUpdate,
     ParchaPayload,
     PasswordChangeRequest,
+    SiteSettingsUpdate,
 )
 from ..serializers import (
     serialize_campaign,
@@ -136,6 +137,33 @@ def change_password(
 
 
 # ---------------- Overview Metrics ----------------
+@router.get("/settings")
+def get_site_settings(_: dict[str, Any] = Depends(require_admin)) -> dict[str, Any]:
+    with db_session() as conn:
+        row = conn.execute("SELECT settings_json FROM site_settings WHERE id = 1").fetchone()
+    return json.loads(row["settings_json"]) if row else {}
+
+
+@router.put("/settings")
+def update_site_settings(
+    payload: SiteSettingsUpdate,
+    _: dict[str, Any] = Depends(require_admin),
+) -> dict[str, Any]:
+    settings = payload.model_dump()
+    with db_session() as conn:
+        conn.execute(
+            """
+            INSERT INTO site_settings (id, settings_json, updated_at)
+            VALUES (1, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                settings_json = excluded.settings_json,
+                updated_at = excluded.updated_at
+            """,
+            (json.dumps(settings, ensure_ascii=False), _now_iso()),
+        )
+    return settings
+
+
 @router.get("/overview")
 def admin_overview(_: dict[str, Any] = Depends(require_admin)) -> dict[str, Any]:
     with db_session() as conn:

@@ -460,120 +460,7 @@
     }
   ];
 
-  let EVENTS = [
-    {
-      id: "ev-save-democracy-dec",
-      organiser: "JNUSU",
-      day: "06",
-      month: "Dec",
-      year: 2026,
-      isoDate: "20261206T210000",
-      isoEnd: "20261206T230000",
-      type: "JNUSU · March",
-      title: "Save Democracy March — Mahaparinirvan Diwas",
-      venue: "Barak Hostel to JNU North Gate · 9:00 PM",
-      description: "March commemorating Dr. B.R. Ambedkar's Mahaparinirvan Diwas and pledging to protect constitutional values and campus democracy.",
-      baseCount: 72
-    },
-    {
-      id: "ev-working-class-nov",
-      organiser: "SFI",
-      day: "29",
-      month: "Nov",
-      year: 2026,
-      isoDate: "20261129T160000",
-      isoEnd: "20261129T180000",
-      type: "SFI JNU · Public Meeting",
-      title: "The Indian Working Class's Challenge to the Neoliberal State",
-      venue: "Teflas, JNU · 4:00 PM",
-      description: "In solidarity with the Workers' Parliament March — with Com. Sudip Dutta (All India President, CITU), Prof. Jayati Ghosh & Com. Virender Gaur.",
-      baseCount: 58
-    },
-    {
-      id: "ev-tdor-vigil-nov",
-      organiser: "SFI",
-      day: "20",
-      month: "Nov",
-      year: 2026,
-      isoDate: "20261120T170000",
-      isoEnd: "20261120T190000",
-      type: "SFI JNU · Vigil",
-      title: "Candlelight Vigil — Transgender Day of Remembrance",
-      venue: "Sabarmati Dhaba, JNU · 5:00 PM",
-      description: "Candlelight vigil honouring lives lost to anti-transgender violence and affirming dignity, equality, and self-identification.",
-      baseCount: 46
-    },
-    {
-      id: "ev-books-in-hand-nov",
-      organiser: "SFI",
-      day: "19",
-      month: "Nov",
-      year: 2026,
-      isoDate: "20261119T173000",
-      isoEnd: "20261119T193000",
-      type: "SFI JNU · Protest",
-      title: "Books in Hand Protest",
-      venue: "Sabarmati Dhaba, JNU · 5:30 PM",
-      description: "Campus demonstration protesting the vandalism of SFI bookstalls in West Bengal and defending democratic reading spaces.",
-      baseCount: 51
-    },
-    {
-      id: "ev-rosc-kollontai",
-      organiser: "RoSC",
-      day: "13",
-      month: "Nov",
-      year: 2026,
-      isoDate: "20261113T170000",
-      isoEnd: "20261113T190000",
-      type: "RoSC · Study Circle",
-      title: "The Social Basis of the Women Question — Alexandra Kollontai",
-      venue: "Teflas, JNU · 5:00 PM (13 Nov 2026)",
-      description: "Reading and discussion session organised by Red October Study Circle (@roscjnu) exploring Kollontai's writing on women's liberation.",
-      baseCount: 38
-    },
-    {
-      id: "ev-rosc-marx-film",
-      organiser: "RoSC",
-      day: "26",
-      month: "Oct",
-      year: 2026,
-      isoDate: "20261026T210000",
-      isoEnd: "20261026T233000",
-      type: "RoSC · Film Screening",
-      title: "The Young Karl Marx (dir. Raoul Peck)",
-      venue: "Teflas, JNU · 9:00 PM (26 Oct 2026)",
-      description: "Screening and open discussion hosted by Red October Study Circle (@roscjnu) on the early formation of Marx and Engels' ideas.",
-      baseCount: 44
-    },
-    {
-      id: "ev-dastak-storytelling",
-      organiser: "Dastak",
-      day: "23",
-      month: "Sep",
-      year: 2026,
-      isoDate: "20260923T210000",
-      isoEnd: "20260923T223000",
-      type: "Dastak · Cultural Show",
-      title: "A Storytelling Show: Circle of Life — Ijaz Ahmed",
-      venue: "Teflas, JNU · 9:00 PM (23 Sept)",
-      description: "Live storytelling evening presented by Dastak JNU (@dastakjnu), the progressive student cultural forum.",
-      baseCount: 49
-    },
-    {
-      id: "ev-lecture-aug26",
-      organiser: "SFI",
-      day: "18",
-      month: "Aug",
-      year: 2026,
-      isoDate: "20260818T160000",
-      isoEnd: "20260818T180000",
-      type: "Public Lecture",
-      title: "Mapping Inclusion: Deprivation Points & Reservation",
-      venue: "In front of SSS II, JNU · 4:00 PM (18 Aug 2026)",
-      description: "With Prof. N. Sukumar (Pol. Sc., DU) and Prof. Pradeep K. Shinde (CISLS, JNU) — examining deprivation points and SC/ST reservation in UP medical colleges.",
-      baseCount: 64
-    }
-  ];
+  let EVENTS = [];
 
   let HISTORY_CHAPTERS = [
     {
@@ -1629,7 +1516,7 @@
 
     eventList.innerHTML = "";
     if (!items.length) {
-      eventList.innerHTML = `<div style="padding:2.5rem 0;font-family:var(--font-mono);font-size:0.84rem;color:var(--text-ink-muted);">No saved events yet. Click "Save Event" on any gathering to bookmark it.</div>`;
+      eventList.innerHTML = `<div style="padding:2.5rem 0;font-family:var(--font-mono);font-size:0.84rem;color:var(--text-ink-muted);">${activeEventFilter === "saved" ? 'No saved events yet. Click "Save Event" on any upcoming gathering to bookmark it.' : "No upcoming campus events are published yet. Check the official channels for announcements."}</div>`;
       return;
     }
 
@@ -1805,6 +1692,60 @@
   });
 
   /* ---------------- Hydrate Live Content from Local Backend ---------------- */
+  function applySiteSettings(settings) {
+    if (!settings) return;
+
+    document.querySelectorAll("[data-setting-text]").forEach((el) => {
+      const key = el.dataset.settingText;
+      if (settings[key]) el.textContent = settings[key];
+    });
+    document.querySelectorAll("[data-setting-src]").forEach((el) => {
+      const key = el.dataset.settingSrc;
+      if (settings[key]) el.src = settings[key];
+    });
+    document.querySelectorAll("[data-setting-link]").forEach((el) => {
+      const key = el.dataset.settingLink;
+      if (settings[key]) el.href = settings[key];
+    });
+    document.querySelectorAll("[data-setting-phone]").forEach((el) => {
+      const key = el.dataset.settingPhone;
+      if (!settings[key]) return;
+      el.href = `tel:${settings[key].replace(/\s/g, "")}`;
+    });
+    document.querySelectorAll("[data-setting-phone-display]").forEach((el) => {
+      const key = el.dataset.settingPhoneDisplay;
+      if (settings[key]) el.textContent = settings[key];
+    });
+    document.querySelectorAll("[data-setting-email]").forEach((el) => {
+      if (settings.email) el.href = `mailto:${settings.email}`;
+    });
+    document.querySelectorAll("[data-setting-email-display]").forEach((el) => {
+      if (settings.email) el.textContent = settings.email;
+    });
+    document.querySelectorAll("[data-setting-copy]").forEach((el) => {
+      const key = el.dataset.settingCopy;
+      if (settings[key]) el.dataset.copy = settings[key];
+    });
+
+    const linkMap = {
+      membershipUrl: ["forms.gle"],
+      instagramUrl: ["instagram.com/sfijnuunit"],
+      facebookUrl: ["facebook.com/sfijnuunit"],
+      xUrl: ["x.com/sfijnuunit"],
+      youtubeUrl: ["youtube.com/@sfijnuunit2023"],
+      whatsappUrl: ["whatsapp.com/channel"],
+      roscUrl: ["instagram.com/roscjnu"],
+      dastakUrl: ["instagram.com/dastakjnu"],
+      nationalUrl: ["sficec.in"]
+    };
+    Object.entries(linkMap).forEach(([key, markers]) => {
+      if (!settings[key]) return;
+      document.querySelectorAll("a[href]").forEach((el) => {
+        if (markers.some((marker) => el.href.includes(marker))) el.href = settings[key];
+      });
+    });
+  }
+
   async function bootstrapFromBackend() {
     try {
       const res = await fetch(`/api/bootstrap?client_id=${encodeURIComponent(clientId)}`, {
@@ -1829,6 +1770,7 @@
       }
       if (data.history?.length) HISTORY_CHAPTERS = data.history;
       if (data.charter) CHARTER_CONTENT = data.charter;
+      if (data.settings) applySiteSettings(data.settings);
 
       // Update dynamic gallery counts in chips & CTA
       const allChip = $('#gallery-filters .filter-chip[data-gfilter="all"]');

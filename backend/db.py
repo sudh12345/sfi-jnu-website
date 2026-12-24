@@ -200,9 +200,18 @@ CREATE INDEX IF NOT EXISTS idx_admin_sessions_expires
     ON admin_sessions(expires_at);
 """
 
+SCHEMA_V3_SQL = """
+CREATE TABLE IF NOT EXISTS site_settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    settings_json TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+"""
+
 MIGRATIONS: list[tuple[int, str, str]] = [
     (1, "initial_schema", SCHEMA_V1_SQL),
     (2, "login_rate_limits_and_session_index", SCHEMA_V2_SQL),
+    (3, "editable_site_settings", SCHEMA_V3_SQL),
 ]
 
 

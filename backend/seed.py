@@ -208,3 +208,10 @@ def seed_database() -> None:
                     json.dumps(ch["bullets"], ensure_ascii=False),
                 ),
             )
+
+        # 9. Editable public site settings
+        if conn.execute("SELECT COUNT(*) FROM site_settings").fetchone()[0] == 0:
+            conn.execute(
+                "INSERT INTO site_settings (id, settings_json) VALUES (1, ?)",
+                (json.dumps(data.get("SITE_SETTINGS", {}), ensure_ascii=False),),
+            )

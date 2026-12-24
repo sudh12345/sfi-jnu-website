@@ -723,25 +723,74 @@
   }
 
   /* ---------------- Tab: Settings ---------------- */
-  function renderSettingsTab() {
+  async function renderSettingsTab() {
     setHeader("Section 07 · Administration", "Security &amp; <em>Settings</em>");
+    const settings = await (await api("/api/admin/settings")).json();
+    const field = (key, label, type = "text", full = false) =>
+      `<div class="field" ${full ? 'style="grid-column:1/-1"' : ""}><label for="site-${key}">${esc(label)}</label><input id="site-${key}" name="${key}" type="${type}" value="${esc(settings[key] || "")}" required /></div>`;
+
     $("#workspace-body").innerHTML = `
-      <div class="panel" style="max-width:520px;">
-        <h3>Change Admin Password</h3>
-        <form id="pw-form">
-          <div class="field">
-            <label for="cur-pw">Current Password</label>
-            <input id="cur-pw" name="current_password" type="password" required />
-          </div>
-          <div class="field">
-            <label for="new-pw">New Password (min 12 chars)</label>
-            <input id="new-pw" name="new_password" type="password" minlength="12" required />
-          </div>
-          <div class="error-banner" id="pw-err" hidden></div>
-          <button class="btn btn-primary btn-sm" type="submit">Update Password</button>
-        </form>
+      <div class="panel-grid">
+        <div class="panel">
+          <h3>Public Unit Details</h3>
+          <p class="muted">These values update the website contact desk, footer, and membership links.</p>
+          <form id="site-settings-form" class="editor-grid">
+            ${field("unitName", "Unit Name", "text", true)}
+            ${field("presidentName", "President Name")}
+            ${field("presidentPhone", "President Phone")}
+            ${field("secretaryName", "Secretary Name")}
+            ${field("secretaryPhone", "Secretary Phone")}
+            ${field("email", "Official Email", "email", true)}
+            ${field("address", "Campus Address", "text", true)}
+            ${field("membershipUrl", "Membership Form URL", "url", true)}
+            ${field("instagramUrl", "SFI Instagram URL", "url", true)}
+            ${field("facebookUrl", "SFI Facebook URL", "url", true)}
+            ${field("xUrl", "SFI X URL", "url", true)}
+            ${field("youtubeUrl", "SFI YouTube URL", "url", true)}
+            ${field("whatsappUrl", "SFI WhatsApp URL", "url", true)}
+            ${field("roscUrl", "RoSC URL", "url", true)}
+            ${field("dastakUrl", "Dastak URL", "url", true)}
+            ${field("nationalUrl", "SFI National URL", "url", true)}
+            ${field("emblemSrc", "SFI Emblem Image Path", "text", true)}
+            ${field("roscLogoSrc", "RoSC Logo Path", "text", true)}
+            ${field("dastakLogoSrc", "Dastak Logo Path", "text", true)}
+            ${field("bannerSrc", "Banner/Shared Media Path", "text", true)}
+            <div class="error-banner" id="site-settings-err" style="grid-column:1/-1" hidden></div>
+            <button class="btn btn-primary btn-sm" type="submit" style="grid-column:1/-1">Save Public Details</button>
+          </form>
+        </div>
+        <div class="panel" style="max-width:520px;">
+          <h3>Change Admin Password</h3>
+          <form id="pw-form">
+            <div class="field">
+              <label for="cur-pw">Current Password</label>
+              <input id="cur-pw" name="current_password" type="password" required />
+            </div>
+            <div class="field">
+              <label for="new-pw">New Password (min 12 chars)</label>
+              <input id="new-pw" name="new_password" type="password" minlength="12" required />
+            </div>
+            <div class="error-banner" id="pw-err" hidden></div>
+            <button class="btn btn-primary btn-sm" type="submit">Update Password</button>
+          </form>
+        </div>
       </div>
     `;
+    $("#site-settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = $("#site-settings-err");
+      errEl.hidden = true;
+      const fd = new FormData(e.target);
+      const payload = {};
+      fd.forEach((value, key) => { payload[key] = String(value).trim(); });
+      try {
+        await api("/api/admin/settings", { method: "PUT", body: JSON.stringify(payload) });
+        showToast("Public unit details updated.");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.hidden = false;
+      }
+    });
     $("#pw-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = $("#pw-err");

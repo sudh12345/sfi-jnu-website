@@ -278,6 +278,23 @@ button, input, select, textarea { font: inherit; color: inherit; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.7fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+}
+.muted { color: var(--text-muted); font-size: 0.82rem; }
+@media (max-width: 900px) {
+  .panel-grid,
+  .editor-grid { grid-template-columns: 1fr; }
+  .editor-grid .field { grid-column: 1 !important; }
+}
 
 .toolbar {
   display: flex;

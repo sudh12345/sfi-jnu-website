@@ -44,10 +44,11 @@ def _fetch_events(conn: Any, organiser: str | None, client_id: str | None) -> li
         LEFT JOIN (
             SELECT event_id, COUNT(*) AS cnt FROM event_rsvps GROUP BY event_id
         ) r ON r.event_id = e.id
+        WHERE e.iso_end >= strftime('%Y%m%dT%H%M%S', 'now')
     """
     params: list[Any] = []
     if organiser and organiser.lower() != "all":
-        base_query += " WHERE e.organiser = ?"
+        base_query += " AND e.organiser = ?"
         params.append(organiser)
     base_query += " ORDER BY e.sort_order ASC, e.iso_date DESC"
     rows = conn.execute(base_query, params).fetchall()
@@ -103,6 +104,8 @@ def bootstrap(client_id: str | None = Query(default=None)) -> dict[str, Any]:
         ]
         charter_row = conn.execute("SELECT * FROM charter WHERE id = 1").fetchone()
         charter = serialize_charter(charter_row) if charter_row else None
+        settings_row = conn.execute("SELECT settings_json FROM site_settings WHERE id = 1").fetchone()
+        settings = json.loads(settings_row["settings_json"]) if settings_row else {}
 
     return {
         "dispatches": dispatches,
@@ -112,6 +115,7 @@ def bootstrap(client_id: str | None = Query(default=None)) -> dict[str, Any]:
         "events": events,
         "history": history,
         "charter": charter,
+        "settings": settings,
         "meta": {
             "galleryCount": len(gallery),
             "eventCount": len(events),
