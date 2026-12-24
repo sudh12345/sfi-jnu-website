@@ -6,7 +6,7 @@
 (() => {
   "use strict";
 
-  const HERO_DISPATCHES = [
+  let HERO_DISPATCHES = [
     {
       kicker: "Dispatch 01 / 04 · Independence",
       titleHTML: 'STUDY <span class="hero-amp">&amp;</span><br />STRUGGLE',
@@ -50,7 +50,7 @@
     }
   ];
 
-  const CAMPAIGNS = [
+  let CAMPAIGNS = [
     {
       id: "fee-hike",
       index: "01",
@@ -137,7 +137,7 @@
     }
   ];
 
-  const GALLERY = [
+  let GALLERY = [
     {
       src: "assets/fb-bekhauf-azadi.jpg",
       category: "marches",
@@ -338,7 +338,7 @@
     }
   ];
 
-  const PARCHAS = [
+  let PARCHAS = [
     {
       id: "st-56-years",
       date: "1966–2026",
@@ -460,7 +460,7 @@
     }
   ];
 
-  const EVENTS = [
+  let EVENTS = [
     {
       id: "ev-save-democracy-dec",
       organiser: "JNUSU",
@@ -575,7 +575,7 @@
     }
   ];
 
-  const HISTORY_CHAPTERS = [
+  let HISTORY_CHAPTERS = [
     {
       id: "autonomy",
       num: "01",
@@ -701,7 +701,7 @@
     }
   ];
 
-  const CHARTER_CONTENT = {
+  let CHARTER_CONTENT = {
     eyebrow: "SFI JNU Unit · Core Demands",
     title: "Independence, Democracy, Socialism",
     meta: "Students' Federation of India — Jawaharlal Nehru University Unit",
@@ -1544,6 +1544,27 @@
     });
   });
 
+  /* ---------------- Backend Client Helpers ---------------- */
+  const CLIENT_ID_KEY = "sfi_jnu_client_id_v1";
+  let apiAvailable = false;
+
+  function getClientId() {
+    try {
+      let cid = localStorage.getItem(CLIENT_ID_KEY);
+      if (cid && /^[a-zA-Z0-9_-]{8,128}$/.test(cid)) return cid;
+      if (window.crypto?.randomUUID) {
+        cid = `c_${window.crypto.randomUUID().replace(/-/g, "")}`;
+      } else {
+        cid = `c_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+      }
+      localStorage.setItem(CLIENT_ID_KEY, cid);
+      return cid;
+    } catch {
+      return `c_${Date.now().toString(36)}_temp`;
+    }
+  }
+  const clientId = getClientId();
+
   /* ---------------- Campus Dispatch Calendar + .ics Export ---------------- */
   const STORAGE_KEY = "sfi_jnu_rsvps_v2";
   let rsvps = {};
@@ -1551,6 +1572,16 @@
   let activeEventFilter = "all";
 
   function downloadICS(ev) {
+    if (apiAvailable) {
+      const a = document.createElement("a");
+      a.href = `/api/events/${encodeURIComponent(ev.id)}/ics`;
+      a.download = `${ev.id}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Downloaded ${ev.id}.ics`);
+      return;
+    }
     const clean = (s) => (s || "").replace(/[,;]/g, "\\$&").replace(/\n/g, " ");
     const ics = [
       "BEGIN:VCALENDAR",
@@ -1594,13 +1625,13 @@
 
     eventList.innerHTML = "";
     if (!items.length) {
-      eventList.innerHTML = `<div style="padding:2.5rem 0;font-family:var(--font-mono);font-size:0.84rem;color:var(--text-ink-muted);">No saved events yet. Click "Save Event" on any gathering to bookmark it locally.</div>`;
+      eventList.innerHTML = `<div style="padding:2.5rem 0;font-family:var(--font-mono);font-size:0.84rem;color:var(--text-ink-muted);">No saved events yet. Click "Save Event" on any gathering to bookmark it.</div>`;
       return;
     }
 
     items.forEach((ev) => {
       const going = Boolean(rsvps[ev.id]);
-      const total = ev.baseCount + (going ? 1 : 0);
+      const total = typeof ev.totalCount === "number" ? ev.totalCount : ev.baseCount + (going ? 1 : 0);
       const row = document.createElement("article");
       row.className = "event-row";
       row.innerHTML = `
@@ -1624,8 +1655,35 @@
           </div>
         </div>
       `;
-      row.querySelector(".rsvp-btn").addEventListener("click", () => {
+      const rsvpBtn = row.querySelector(".rsvp-btn");
+      rsvpBtn.addEventListener("click", async () => {
+        if (apiAvailable) {
+          rsvpBtn.disabled = true;
+          try {
+            const res = await fetch(`/api/events/${encodeURIComponent(ev.id)}/rsvp`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ client_id: clientId, action: "toggle" })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            rsvps[ev.id] = Boolean(data.saved);
+            ev.saved = Boolean(data.saved);
+            ev.rsvpCount = data.rsvpCount;
+            ev.totalCount = data.totalCount;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvps)); } catch {}
+            renderEvents();
+            showToast(data.saved ? `Saved "${ev.title}" (${data.totalCount} interested).` : "Removed from saved events.");
+            return;
+          } catch {
+            rsvpBtn.disabled = false;
+            showToast("Could not reach backend — saved locally instead.");
+          }
+        }
         rsvps[ev.id] = !rsvps[ev.id];
+        if (typeof ev.totalCount === "number") {
+          ev.totalCount += rsvps[ev.id] ? 1 : -1;
+        }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvps)); } catch {}
         renderEvents();
         showToast(rsvps[ev.id] ? `Saved "${ev.title}".` : "Removed from saved events.");
@@ -1645,10 +1703,11 @@
     });
   });
 
-  /* ---------------- Form Validation ---------------- */
+  /* ---------------- Form Validation & Submission ---------------- */
   const joinForm = $("#join-form");
   const formStatus = $("#form-status");
-  joinForm.addEventListener("submit", (e) => {
+  const submitBtn = joinForm.querySelector('button[type="submit"]');
+  joinForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     formStatus.hidden = true;
 
@@ -1656,6 +1715,7 @@
     const email = $("#email").value.trim();
     const programme = $("#programme").value;
     const school = $("#school").value;
+    const message = ($("#message")?.value || "").trim();
     const interests = $$('input[name="interest"]:checked', joinForm).map((el) => el.value);
 
     let valid = true;
@@ -1671,6 +1731,62 @@
     if (!valid) return;
 
     const list = interests.length ? interests.join(", ") : "General inquiry";
+
+    if (apiAvailable) {
+      const origLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
+      try {
+        const res = await fetch("/api/memberships", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fullName: name,
+            email,
+            programme,
+            school,
+            interests,
+            message
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const detail = Array.isArray(data.detail)
+            ? data.detail.map((d) => d.msg).join(" ")
+            : (data.detail || "Submission failed. Please check your details.");
+          throw new Error(detail);
+        }
+
+        formStatus.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = `Submitted! Reference ID: ${data.refCode}`;
+        const p = document.createElement("p");
+        p.style.margin = "0.4rem 0 0";
+        p.textContent = `Saved for ${name} (${programme}, ${school}) · Interests: ${list}. You can also complete the official Google Form (forms.gle/joGdgYzSRzpbCAcL7) or email sfijnuunitofficial@gmail.com.`;
+        formStatus.appendChild(strong);
+        formStatus.appendChild(p);
+        formStatus.hidden = false;
+        joinForm.reset();
+        showToast(`Membership interest saved (${data.refCode}).`);
+        return;
+      } catch (err) {
+        formStatus.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = "Could not save submission.";
+        const p = document.createElement("p");
+        p.style.margin = "0.4rem 0 0";
+        p.textContent = err?.message || "Please try again or use the official Google Form.";
+        formStatus.appendChild(strong);
+        formStatus.appendChild(p);
+        formStatus.hidden = false;
+        showToast("Submission failed.");
+        return;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origLabel;
+      }
+    }
+
     formStatus.innerHTML = "";
     const strong = document.createElement("strong");
     strong.textContent = `Receipt validated locally for ${name} (${programme}, ${school}).`;
@@ -1683,6 +1799,52 @@
     joinForm.reset();
     showToast("Form validated (local preview mode).");
   });
+
+  /* ---------------- Hydrate Live Content from Local Backend ---------------- */
+  async function bootstrapFromBackend() {
+    try {
+      const res = await fetch(`/api/bootstrap?client_id=${encodeURIComponent(clientId)}`, {
+        headers: { Accept: "application/json" }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.events)) return;
+
+      apiAvailable = true;
+      if (data.dispatches?.length) HERO_DISPATCHES = data.dispatches;
+      if (data.campaigns?.length) CAMPAIGNS = data.campaigns;
+      if (data.gallery?.length) GALLERY = data.gallery;
+      if (data.parchas?.length) PARCHAS = data.parchas;
+      if (data.events?.length) {
+        EVENTS = data.events;
+        rsvps = {};
+        EVENTS.forEach((ev) => {
+          if (ev.saved) rsvps[ev.id] = true;
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvps)); } catch {}
+      }
+      if (data.history?.length) HISTORY_CHAPTERS = data.history;
+      if (data.charter) CHARTER_CONTENT = data.charter;
+
+      // Update dynamic gallery counts in chips & CTA
+      const allChip = $('#gallery-filters .filter-chip[data-gfilter="all"]');
+      if (allChip) allChip.textContent = `All (${GALLERY.length})`;
+
+      const activeCampaign = $("#campaign-filters .filter-chip.is-active")?.dataset.filter || "all";
+      const activeParcha = $("#pamphlet-filters .filter-chip.is-active")?.dataset.pfilter || "all";
+      const activeEra = $("#history-filters .era-chip.is-active")?.dataset.era || "all";
+
+      renderCampaigns(activeCampaign);
+      renderGallery();
+      renderParchas(activeParcha);
+      renderEvents();
+      renderHistory(activeEra);
+      setSlide(activeSlide);
+    } catch {
+      // Static hosting fallback: silently continue with built-in data
+    }
+  }
+  bootstrapFromBackend();
 
   /* ---------------- Global Keyboard Controls ---------------- */
   document.addEventListener("keydown", (e) => {
