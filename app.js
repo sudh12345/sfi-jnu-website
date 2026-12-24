@@ -1,0 +1,692 @@
+/* ==========================================================================
+   SFI JNU Unit — Client Interactivity (Real Assets Edition)
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const CAMPAIGNS = [
+    {
+      id: "fee-hike",
+      index: "01",
+      category: "welfare",
+      categoryLabel: "Welfare & Hostels",
+      title: "Affordable Hostels & Fee Rollback",
+      summary: "Keeping JNU's hostel charges, mess bills, and academic fees within reach of every student family.",
+      details: [
+        "Rollback arbitrary service and utility charges imposed on residential hostel rooms.",
+        "Ensure transparent, student-represented mess committees and affordable nutrition.",
+        "Expand residential hostel capacity so newly admitted scholars are not pushed into expensive private PGs."
+      ]
+    },
+    {
+      id: "fellowships",
+      index: "02",
+      category: "academics",
+      categoryLabel: "Academics",
+      title: "Protect Research Fellowships",
+      summary: "Defending timely disbursal of MCM, non-NET, JRF/SRF, and minority/SC/ST scholarships.",
+      details: [
+        "Release pending fellowship and contingency disbursements on a predictable monthly schedule.",
+        "Increase non-NET fellowship amounts to reflect current living costs in New Delhi.",
+        "Protect independent, curiosity-driven and interdisciplinary research across all centres."
+      ]
+    },
+    {
+      id: "social-justice",
+      index: "03",
+      category: "justice",
+      categoryLabel: "Social Justice",
+      title: "Deprivation Points & Reservation",
+      summary: "Safeguarding JNU's inclusive admission architecture, SC/ST/OBC reservation mandates, and regional diversity.",
+      details: [
+        "Preserve deprivation points for rural, first-generation, and women applicants across programmes.",
+        "Defend full implementation of SC/ST/OBC reservations in universities and medical colleges.",
+        "Strengthen zero-tolerance grievance cells and accessible support for students with disabilities."
+      ]
+    },
+    {
+      id: "library",
+      index: "04",
+      category: "academics",
+      categoryLabel: "Academics",
+      title: "24x7 Reading Rooms & Labs",
+      summary: "Restoring uninterrupted library access, updated journals, and modern laboratory equipment.",
+      details: [
+        "Keep central library reading rooms open round the clock with adequate ventilation and seating.",
+        "Restore subscriptions to essential international journals, archives, and open-access databases.",
+        "Upgrade science school lab consumables and computing clusters for equitable thesis work."
+      ]
+    },
+    {
+      id: "gender-justice",
+      index: "05",
+      category: "justice",
+      categoryLabel: "Social Justice",
+      title: "Safe, Gender-Just Campus",
+      summary: "Advocating democratic anti-harassment mechanisms, well-lit pathways, and equal hostel freedoms.",
+      details: [
+        "Restore democratically elected, student-represented gender sensitisation mechanisms.",
+        "Maintain reliable night lighting, campus shuttle frequency, and accessible emergency help points.",
+        "Ensure menstrual hygiene vending access and supportive health-centre services."
+      ]
+    },
+    {
+      id: "pluralism",
+      index: "06",
+      category: "culture",
+      categoryLabel: "Culture",
+      title: "Academic Freedom & Pluralism",
+      summary: "Opposing intimidation against scholars, books, screenings, and democratic campus spaces.",
+      details: [
+        "Stand against censorship and mob intimidation targeting lectures, films, and book discussions.",
+        "Celebrate India's freedom struggle, workers and peasants, and multilingual progressive art.",
+        "Host regular open-air public lectures, documentary screenings, and cultural resistance nights."
+      ]
+    }
+  ];
+
+  const GALLERY = [
+    {
+      src: "assets/post-join.jpg",
+      tag: "Membership · 31 Oct 2026",
+      title: "Join SFI JNU — Study & Struggle",
+      caption: "Official membership poster with QR codes, student rally photo, and unit contacts.",
+      url: "https://x.com/sfijnuunit/status/2116445710501753095"
+    },
+    {
+      src: "assets/post-lecture.jpg",
+      tag: "Public Lecture · 18 Aug 2026",
+      title: "Mapping Inclusion — SSS II",
+      caption: "Public lecture on deprivation points, reservation, and SC/ST medical seats with Prof. N. Sukumar & Prof. Pradeep K. Shinde.",
+      url: "https://x.com/sfijnuunit/status/2089570779294044618"
+    },
+    {
+      src: "assets/post-statement.jpg",
+      tag: "Statement · 14 Aug 2026",
+      title: "Hindutva Intimidation Cannot Be the Measure of Democracy",
+      caption: "Page 1 of the official SFI JNU Unit press statement on Prof. Zoya Hasan's cancelled lecture.",
+      url: "https://x.com/sfijnuunit/status/2088329169700897001"
+    },
+    {
+      src: "assets/post-independence.jpg",
+      tag: "Poster · 15 Aug 2026",
+      title: "Independence Day — Workers & Peasants",
+      caption: "15th August poster quoting 'Kaun banaya Hindustan — Bharat ke mazdoor kisan'.",
+      url: "https://x.com/sfijnuunit/status/2088538807159406650"
+    },
+    {
+      src: "assets/post-history-thread.jpg",
+      tag: "Thread · 15 Aug 2026",
+      title: "Role of RSS in India's Freedom Struggle",
+      caption: "Cover graphic for SFI JNU's 6-part historical thread published on X.",
+      url: "https://x.com/sfijnuunit/status/2088541283988226074"
+    },
+    {
+      src: "assets/banner-march.jpg",
+      tag: "March · Official Banner",
+      title: "Student-Teacher Solidarity March",
+      caption: "Real photograph from @sfijnuunit banner showing SFI flags and JNUTA marchers demanding equal education.",
+      url: "https://x.com/sfijnuunit"
+    }
+  ];
+
+  const PARCHAS = [
+    {
+      id: "st-01",
+      date: "14 Aug 2026",
+      topic: "Statement",
+      title: "Hindutva Intimidation Cannot Be the Measure of Democracy",
+      summary: "Official SFI JNU Unit condemnation of the cancellation of Prof. Zoya Hasan's Independence Day address at Sardar Patel Vidyalaya.",
+      imageIndex: 2,
+      body: [
+        "The Students' Federation of India, JNU, unequivocally condemns the cancellation of Prof. Zoya Hasan's address at Sardar Patel Vidyalaya's Independence Day celebration following VHP protests outside the school and Delhi Police intervention.",
+        "Prof. Zoya Hasan, eminent political scientist, former JNU faculty member and Professor Emerita, had been invited to address school students on pluralism. Click 'View Original Letterhead' to read the scanned official statement published on @sfijnuunit."
+      ],
+      externalUrl: "https://x.com/sfijnuunit/status/2088329169700897001"
+    },
+    {
+      id: "p-01",
+      date: "Thread · Aug 26",
+      topic: "Education",
+      title: "Role of RSS in India's Freedom Struggle (6-Part Thread)",
+      summary: "Historical explainer published by SFI JNU Unit on Independence Day via X.",
+      imageIndex: 4,
+      body: [
+        "Published on 15 August 2026 by @sfijnuunit on X as a six-part historical thread examining documents and positions during the Indian freedom movement.",
+        "Follow the original link below to read the full published thread on X."
+      ],
+      externalUrl: "https://x.com/sfijnuunit/status/2088541283988226074"
+    },
+    {
+      id: "p-02",
+      date: "Charter",
+      topic: "Education",
+      title: "Why Public Universities Must Stay Affordable",
+      summary: "Core SFI JNU perspective on public funding, social mobility, deprivation points, and inclusive education.",
+      body: [
+        "Public higher education is a democratic investment in society's shared future. When fees rise or scholarships stall, classrooms narrow to only those who can pay private alternatives.",
+        "SFI JNU stands for expanding public allocations, protecting scholarships, upholding deprivation points, and keeping campuses democratically governed."
+      ]
+    },
+    {
+      id: "p-03",
+      date: "Starter Guide",
+      topic: "Primer",
+      title: "Study & Struggle: Reading & Participation Guide",
+      summary: "How incoming students can connect with SFI JNU helpdesks, lectures, and official channels.",
+      body: [
+        "Reach out via our official WhatsApp Channel (whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x), email sfijnuunitofficial@gmail.com, or contact President Utsa (+91 89027 38022) and Secretary Sagar (+91 77770 65165)."
+      ]
+    }
+  ];
+
+  const EVENTS = [
+    {
+      id: "ev-lecture-aug26",
+      day: "18",
+      month: "Aug",
+      type: "Public Lecture (Held)",
+      title: "Mapping Inclusion: Deprivation Points & Reservation",
+      venue: "In front of SSS II, JNU · 4:00 PM (18 Aug 2026)",
+      description: "With Prof. N. Sukumar (Pol. Sc., DU) and Prof. Pradeep K. Shinde (CISLS, JNU) — examining deprivation points and SC/ST reservation in UP medical colleges.",
+      baseCount: 64
+    },
+    {
+      id: "ev-membership-oct26",
+      day: "31",
+      month: "Oct",
+      type: "Membership Drive",
+      title: "Join SFI JNU — Study & Struggle",
+      venue: "Online QR & Campus Desks · Ongoing",
+      description: "Open membership drive across all JNU schools and centres. Scan the official QR poster in the spotlight above or follow the WhatsApp channel.",
+      baseCount: 52
+    },
+    {
+      id: "ev-next-circle",
+      day: "TBA",
+      month: "Next",
+      type: "Study Circle",
+      title: "Weekly Reading Circle (Update Date in app.js)",
+      venue: "Check WhatsApp Channel for confirmed time & venue",
+      description: "Placeholder slot for the unit's next open-air study circle. Subscribe on WhatsApp for live campus announcements.",
+      baseCount: 24
+    },
+    {
+      id: "ev-next-forum",
+      day: "TBA",
+      month: "Next",
+      type: "Open Forum",
+      title: "Student Welfare & Fellowships Helpdesk",
+      venue: "Check @sfijnuunit on X / Instagram for updates",
+      description: "Placeholder slot for fellowship tracking, hostel grievance collection, and school-level solidarity meetings.",
+      baseCount: 31
+    }
+  ];
+
+  const CHARTER_CONTENT = {
+    eyebrow: "SFI JNU Unit · Core Demands",
+    title: "Independence, Democracy, Socialism",
+    meta: "Students' Federation of India — Jawaharlal Nehru University Unit",
+    paragraphs: [
+      "Working to defend JNU as a vibrant, affordable, secular, scientific, and democratically governed public university welcoming learners from every region and social background."
+    ],
+    bullets: [
+      "Affordable Education: Reject arbitrary tuition, registration, and hostel fee hikes.",
+      "Scholarships & Research: Ensure timely fellowship disbursals and adequate contingency grants.",
+      "Social Justice: Uphold deprivation points, constitutional reservations, and accessible infrastructure.",
+      "24x7 Campus Life: Maintain round-the-clock library rooms, health services, and safe lighting.",
+      "Democratic Spaces: Defend free enquiry, pluralism, and elected student representation."
+    ]
+  };
+
+  /* ---------------- Helpers ---------------- */
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = $("#toast");
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 3000);
+  }
+
+  /* ---------------- Header Scroll ---------------- */
+  const header = $("#site-header");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 36);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- Dropdown Menus ---------------- */
+  const dropdownTriggers = $$(".nav-trigger");
+  function closeAllDropdowns() {
+    dropdownTriggers.forEach((btn) => {
+      btn.setAttribute("aria-expanded", "false");
+      document.getElementById(btn.getAttribute("aria-controls"))?.classList.remove("is-open");
+    });
+  }
+
+  dropdownTriggers.forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = btn.getAttribute("aria-expanded") !== "true";
+      closeAllDropdowns();
+      if (willOpen) {
+        btn.setAttribute("aria-expanded", "true");
+        panel.classList.add("is-open");
+      }
+    });
+    panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeAllDropdowns));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".has-dropdown")) closeAllDropdowns();
+  });
+
+  /* ---------------- Mobile Drawer ---------------- */
+  const mobileToggle = $("#mobile-toggle");
+  const mobileDrawer = $("#mobile-drawer");
+  mobileToggle.addEventListener("click", () => {
+    const isOpen = mobileToggle.getAttribute("aria-expanded") === "true";
+    mobileToggle.setAttribute("aria-expanded", String(!isOpen));
+    mobileDrawer.hidden = isOpen;
+  });
+  mobileDrawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileToggle.setAttribute("aria-expanded", "false");
+      mobileDrawer.hidden = true;
+    });
+  });
+
+  /* ---------------- Hero Carousel ---------------- */
+  const slides = $$(".hero-slide");
+  const heroTabs = $$(".hero-tab");
+  const heroToggle = $("#hero-toggle");
+  let activeSlide = 0;
+  let heroPaused = false;
+  let heroInterval = null;
+
+  function setSlide(index) {
+    activeSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === activeSlide));
+    heroTabs.forEach((tab, i) => {
+      const current = i === activeSlide;
+      tab.classList.toggle("is-active", current);
+      tab.setAttribute("aria-selected", String(current));
+    });
+  }
+
+  function startHeroAuto() {
+    clearInterval(heroInterval);
+    if (heroPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    heroInterval = setInterval(() => setSlide(activeSlide + 1), 6500);
+  }
+
+  heroTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      setSlide(Number(tab.dataset.slideTarget));
+      startHeroAuto();
+    });
+  });
+  $("#hero-prev").addEventListener("click", () => { setSlide(activeSlide - 1); startHeroAuto(); });
+  $("#hero-next").addEventListener("click", () => { setSlide(activeSlide + 1); startHeroAuto(); });
+  heroToggle.addEventListener("click", () => {
+    heroPaused = !heroPaused;
+    heroToggle.setAttribute("aria-pressed", String(heroPaused));
+    heroToggle.setAttribute("aria-label", heroPaused ? "Play slideshow" : "Pause slideshow");
+    heroToggle.innerHTML = heroPaused ? "&#9654;" : "&#10074;&#10074;";
+    if (heroPaused) clearInterval(heroInterval);
+    else startHeroAuto();
+  });
+  startHeroAuto();
+
+  /* ---------------- Vision Tabs ---------------- */
+  const edTabs = $$(".ed-tab");
+  const edPanels = $$(".ed-panel");
+  edTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetId = tab.getAttribute("aria-controls");
+      edTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      edPanels.forEach((panel) => {
+        const show = panel.id === targetId;
+        panel.hidden = !show;
+        panel.classList.toggle("is-active", show);
+      });
+    });
+  });
+
+  /* ---------------- Modal ---------------- */
+  const modalBackdrop = $("#modal-backdrop");
+  const modalClose = $("#modal-close");
+  const modalEyebrow = $("#modal-eyebrow");
+  const modalTitle = $("#modal-title");
+  const modalMeta = $("#modal-meta");
+  const modalBody = $("#modal-body");
+  const modalActions = $("#modal-actions");
+  let lastFocused = null;
+
+  function openModal({ eyebrow, title, meta, paragraphs = [], bullets = [], actions = [] }) {
+    lastFocused = document.activeElement;
+    modalEyebrow.textContent = eyebrow || "";
+    modalTitle.textContent = title || "";
+    modalMeta.textContent = meta || "";
+    modalBody.innerHTML = "";
+    paragraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      modalBody.appendChild(p);
+    });
+    if (bullets.length) {
+      const ul = document.createElement("ul");
+      bullets.forEach((b) => {
+        const li = document.createElement("li");
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+      modalBody.appendChild(ul);
+    }
+    modalActions.innerHTML = "";
+    actions.forEach((act) => {
+      if (act.href) {
+        const a = document.createElement("a");
+        a.href = act.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = act.className || "btn btn-outline-dark";
+        a.textContent = act.label;
+        modalActions.appendChild(a);
+      } else {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = act.className || "btn btn-outline-dark";
+        btn.textContent = act.label;
+        btn.addEventListener("click", act.onClick);
+        modalActions.appendChild(btn);
+      }
+    });
+    modalBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
+
+  function closeModal() {
+    if (modalBackdrop.hidden) return;
+    modalBackdrop.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocused) lastFocused.focus();
+  }
+
+  modalClose.addEventListener("click", closeModal);
+  modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+  $("#open-charter-btn").addEventListener("click", () => {
+    openModal({
+      ...CHARTER_CONTENT,
+      actions: [
+        {
+          label: "Join SFI JNU",
+          className: "btn btn-primary",
+          onClick: () => {
+            closeModal();
+            document.getElementById("join").scrollIntoView({ behavior: "smooth" });
+          }
+        },
+        {
+          label: "Copy Charter",
+          className: "btn btn-outline-dark",
+          onClick: () => {
+            navigator.clipboard?.writeText(CHARTER_CONTENT.bullets.map((b, i) => `${i + 1}. ${b}`).join("\n")).catch(() => {});
+            showToast("Charter points copied.");
+          }
+        }
+      ]
+    });
+  });
+
+  /* ---------------- Campaigns ---------------- */
+  const campaignGrid = $("#campaign-grid");
+  function renderCampaigns(filter = "all") {
+    const items = filter === "all" ? CAMPAIGNS : CAMPAIGNS.filter((c) => c.category === filter);
+    campaignGrid.innerHTML = "";
+    items.forEach((c) => {
+      const card = document.createElement("article");
+      card.className = "campaign-card";
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="card-index">${c.index}</span>
+            <span class="card-category">${c.categoryLabel}</span>
+          </div>
+          <h3>${c.title}</h3>
+          <p>${c.summary}</p>
+        </div>
+        <button class="card-action" type="button">Read demands <span aria-hidden="true">&rarr;</span></button>
+      `;
+      card.querySelector(".card-action").addEventListener("click", () => {
+        openModal({
+          eyebrow: `Campaign ${c.index} · ${c.categoryLabel}`,
+          title: c.title,
+          meta: "SFI JNU Unit — Active Demand Charter",
+          paragraphs: [c.summary],
+          bullets: c.details,
+          actions: [{ label: "Follow on WhatsApp ↗", className: "btn btn-primary", href: "https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x" }]
+        });
+      });
+      campaignGrid.appendChild(card);
+    });
+  }
+  renderCampaigns();
+
+  $$("#campaign-filters .filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $$("#campaign-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      renderCampaigns(chip.dataset.filter);
+    });
+  });
+
+  /* ---------------- Lightbox & Real Media Gallery ---------------- */
+  const galleryGrid = $("#gallery-grid");
+  const lightboxBackdrop = $("#lightbox-backdrop");
+  const lightboxImg = $("#lightbox-img");
+  const lightboxTitle = $("#lightbox-title");
+  const lightboxCaption = $("#lightbox-caption");
+  const lightboxLink = $("#lightbox-link");
+  let lightboxIndex = 0;
+
+  function openLightbox(idx) {
+    lightboxIndex = (idx + GALLERY.length) % GALLERY.length;
+    const item = GALLERY[lightboxIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    lightboxTitle.textContent = item.title;
+    lightboxCaption.textContent = item.caption;
+    if (item.url) {
+      lightboxLink.href = item.url;
+      lightboxLink.hidden = false;
+    } else {
+      lightboxLink.hidden = true;
+    }
+    lightboxBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (lightboxBackdrop.hidden) return;
+    lightboxBackdrop.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  GALLERY.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "poster-card";
+    btn.setAttribute("aria-label", `Inspect official post: ${item.title}`);
+    btn.innerHTML = `
+      <span class="poster-frame">
+        <img src="${item.src}" alt="${item.title}" />
+      </span>
+      <span class="poster-meta">
+        <span class="poster-tag">${item.tag}</span>
+        <h3>${item.title}</h3>
+        <p>${item.caption}</p>
+      </span>
+    `;
+    btn.addEventListener("click", () => openLightbox(idx));
+    galleryGrid.appendChild(btn);
+  });
+
+  $("#lightbox-close").addEventListener("click", closeLightbox);
+  $("#lightbox-prev").addEventListener("click", () => openLightbox(lightboxIndex - 1));
+  $("#lightbox-next").addEventListener("click", () => openLightbox(lightboxIndex + 1));
+  lightboxBackdrop.addEventListener("click", (e) => { if (e.target === lightboxBackdrop) closeLightbox(); });
+
+  /* ---------------- Statements & Parcha Archive ---------------- */
+  const parchaList = $("#parcha-list");
+  function renderParchas(filter = "all") {
+    const items = filter === "all" ? PARCHAS : PARCHAS.filter((p) => p.topic === filter);
+    parchaList.innerHTML = "";
+    items.forEach((p) => {
+      const row = document.createElement("article");
+      row.className = "parcha-row";
+      row.innerHTML = `
+        <div class="parcha-date">${p.date}<br /><small>${p.topic}</small></div>
+        <div class="parcha-content">
+          <h3>${p.title}</h3>
+          <p>${p.summary}</p>
+        </div>
+        <button class="btn btn-outline-dark" type="button">Read</button>
+      `;
+      row.querySelector("button").addEventListener("click", () => {
+        const actions = [];
+        if (typeof p.imageIndex === "number") {
+          actions.push({
+            label: "View Original Image",
+            className: "btn btn-primary",
+            onClick: () => { closeModal(); openLightbox(p.imageIndex); }
+          });
+        }
+        if (p.externalUrl) {
+          actions.push({
+            label: "Open on X ↗",
+            className: "btn btn-outline-dark",
+            href: p.externalUrl
+          });
+        }
+        openModal({
+          eyebrow: `${p.date} · ${p.topic}`,
+          title: p.title,
+          meta: "SFI JNU Unit — Official Archive",
+          paragraphs: p.body,
+          actions
+        });
+      });
+      parchaList.appendChild(row);
+    });
+  }
+  renderParchas();
+
+  $$("#pamphlet-filters .filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $$("#pamphlet-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      renderParchas(chip.dataset.pfilter);
+    });
+  });
+
+  /* ---------------- Events ---------------- */
+  const STORAGE_KEY = "sfi_jnu_rsvps_v2";
+  let rsvps = {};
+  try { rsvps = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { rsvps = {}; }
+
+  const eventList = $("#event-list");
+  function renderEvents() {
+    eventList.innerHTML = "";
+    EVENTS.forEach((ev) => {
+      const going = Boolean(rsvps[ev.id]);
+      const total = ev.baseCount + (going ? 1 : 0);
+      const card = document.createElement("article");
+      card.className = "event-card";
+      card.innerHTML = `
+        <div>
+          <div class="event-header">
+            <div class="event-date-box"><strong>${ev.day}</strong><span>${ev.month}</span></div>
+            <div class="event-meta-wrap">
+              <span class="event-tag">${ev.type}</span>
+              <h3>${ev.title}</h3>
+              <p class="event-venue">${ev.venue}</p>
+            </div>
+          </div>
+          <p class="event-desc" style="margin-top:0.85rem;">${ev.description}</p>
+        </div>
+        <div class="event-footer">
+          <span class="rsvp-count">${total} interested</span>
+          <button class="rsvp-btn ${going ? "is-going" : ""}" type="button" aria-pressed="${going}">
+            ${going ? "✓ Saved (local)" : "I'm interested"}
+          </button>
+        </div>
+      `;
+      card.querySelector(".rsvp-btn").addEventListener("click", () => {
+        rsvps[ev.id] = !rsvps[ev.id];
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvps)); } catch {}
+        renderEvents();
+        showToast(rsvps[ev.id] ? `Saved "${ev.title}".` : "Removed from saved events.");
+      });
+      eventList.appendChild(card);
+    });
+  }
+  renderEvents();
+
+  /* ---------------- Form Validation ---------------- */
+  const joinForm = $("#join-form");
+  const formStatus = $("#form-status");
+  joinForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    formStatus.hidden = true;
+
+    const name = $("#full-name").value.trim();
+    const email = $("#email").value.trim();
+    const programme = $("#programme").value;
+    const school = $("#school").value;
+    const interests = $$('input[name="interest"]:checked', joinForm).map((el) => el.value);
+
+    let valid = true;
+    const setErr = (id, msg) => {
+      document.getElementById(id).textContent = msg;
+      if (msg) valid = false;
+    };
+
+    setErr("err-name", name.length >= 2 ? "" : "Please enter your full name.");
+    setErr("err-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Please enter a valid email address.");
+    setErr("err-programme", programme ? "" : "Please select your programme.");
+    setErr("err-school", school ? "" : "Please select your school or centre.");
+    if (!valid) return;
+
+    const list = interests.length ? interests.join(", ") : "General inquiry";
+    formStatus.textContent = `Thank you, ${name} (${programme}, ${school}). Your demo form for [${list}] was validated locally. To submit directly right now, scan the QR code on the official poster or email sfijnuunitofficial@gmail.com.`;
+    formStatus.hidden = false;
+    joinForm.reset();
+    showToast("Form validated (local preview mode).");
+  });
+
+  /* ---------------- Keyboard ---------------- */
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllDropdowns();
+      closeModal();
+      closeLightbox();
+      mobileToggle.setAttribute("aria-expanded", "false");
+      mobileDrawer.hidden = true;
+    } else if (!lightboxBackdrop.hidden) {
+      if (e.key === "ArrowLeft") openLightbox(lightboxIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(lightboxIndex + 1);
+    }
+  });
+})();
