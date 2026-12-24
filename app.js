@@ -183,44 +183,44 @@
 
   const EVENTS = [
     {
+      id: "ev-rosc-kollontai",
+      day: "13",
+      month: "Nov",
+      type: "RoSC · Study Circle",
+      title: "The Social Basis of the Women Question — Alexandra Kollontai",
+      venue: "Teflas, JNU · 5:00 PM (13 Nov 2026)",
+      description: "Reading and discussion session organised by Red October Study Circle (@roscjnu) exploring Kollontai's writing on women's liberation.",
+      baseCount: 38
+    },
+    {
+      id: "ev-rosc-marx-film",
+      day: "26",
+      month: "Oct",
+      type: "RoSC · Film Screening",
+      title: "The Young Karl Marx (dir. Raoul Peck)",
+      venue: "Teflas, JNU · 9:00 PM (26 Oct 2026)",
+      description: "Screening and open discussion hosted by Red October Study Circle (@roscjnu) on the early formation of Marx and Engels' ideas.",
+      baseCount: 44
+    },
+    {
+      id: "ev-dastak-storytelling",
+      day: "23",
+      month: "Sep",
+      type: "Dastak · Cultural Show",
+      title: "A Storytelling Show: Circle of Life — Ijaz Ahmed",
+      venue: "Teflas, JNU · 9:00 PM (23 Sept)",
+      description: "Live storytelling evening presented by Dastak JNU (@dastakjnu), the progressive student cultural forum.",
+      baseCount: 49
+    },
+    {
       id: "ev-lecture-aug26",
       day: "18",
       month: "Aug",
-      type: "Public Lecture (Held)",
+      type: "Public Lecture",
       title: "Mapping Inclusion: Deprivation Points & Reservation",
       venue: "In front of SSS II, JNU · 4:00 PM (18 Aug 2026)",
       description: "With Prof. N. Sukumar (Pol. Sc., DU) and Prof. Pradeep K. Shinde (CISLS, JNU) — examining deprivation points and SC/ST reservation in UP medical colleges.",
       baseCount: 64
-    },
-    {
-      id: "ev-membership-oct26",
-      day: "31",
-      month: "Oct",
-      type: "Membership Drive",
-      title: "Join SFI JNU — Study & Struggle",
-      venue: "Online QR & Campus Desks · Ongoing",
-      description: "Open membership drive across all JNU schools and centres. Scan the official QR poster in the spotlight above or follow the WhatsApp channel.",
-      baseCount: 52
-    },
-    {
-      id: "ev-next-circle",
-      day: "TBA",
-      month: "Next",
-      type: "Study Circle",
-      title: "Weekly Reading Circle (Update Date in app.js)",
-      venue: "Check WhatsApp Channel for confirmed time & venue",
-      description: "Placeholder slot for the unit's next open-air study circle. Subscribe on WhatsApp for live campus announcements.",
-      baseCount: 24
-    },
-    {
-      id: "ev-next-forum",
-      day: "TBA",
-      month: "Next",
-      type: "Open Forum",
-      title: "Student Welfare & Fellowships Helpdesk",
-      venue: "Check @sfijnuunit on X / Instagram for updates",
-      description: "Placeholder slot for fellowship tracking, hostel grievance collection, and school-level solidarity meetings.",
-      baseCount: 31
     }
   ];
 
