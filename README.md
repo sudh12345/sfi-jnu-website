@@ -32,7 +32,7 @@ Responsive website built for the **Students' Federation of India (SFI) — Jawah
 > **Note:** The 16 `fb-*.jpg` assets (3.08 MB total, web-optimized progressive JPEGs) were extracted from the uploaded official `facebook.com/sfijnuunit/` snapshot (`assets/(20+) Facebook.7z`). You can safely remove `assets/(20+) Facebook.7z` once you've verified everything if you want to reduce repository size. Instagram returned HTTP `429` when checked unauthenticated.
 
 ## Official Channels Wired In
-- Official Membership Form: https://forms.gle/joGdgYzSRzpbCAcL7
+- Official Membership Form: https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform
 - SFI JNU Instagram: https://www.instagram.com/sfijnuunit/
 - SFI JNU Facebook (99K+ followers): https://www.facebook.com/sfijnuunit/
 - SFI JNU WhatsApp Channel: https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x
@@ -64,11 +64,23 @@ Responsive website built for the **Students' Federation of India (SFI) — Jawah
 - **Interactive API Docs (Swagger):** `http://localhost:8000/docs` (enabled in development, disabled when `ENABLE_API_DOCS=false`)
 - **SQLite Database & Uploads:** auto-created on first startup under `backend/data/sfi_jnu.db` and `backend/data/uploads/` (gitignored)
 
-### Static-Only Preview (GitHub Pages Fallback)
-The frontend automatically falls back to its built-in static content and `localStorage` if `/api/bootstrap` is unavailable:
+### Static-Only Hosting (GitHub Pages)
+The public membership form uses the embedded Google Form directly, and `app.js` skips `/api/bootstrap` outside `localhost` / `127.0.0.1` / `[::1]` so GitHub Pages runs purely statically with zero failed API requests. To preview static files locally:
 ```bash
 python3 -m http.server 8080
 ```
+
+### Export Local Admin Edits to Static Files (GitHub Pages)
+After updating Office Bearers (OBs) or gallery items in the local Admin Console (`http://localhost:8000/admin`), export the changes from your local SQLite database into `app.js`, `index.html`, and `backend/seed_data.json` (and copy any uploaded images from `backend/data/uploads/` into `assets/uploads/`):
+```bash
+python3 scripts/export_static.py
+```
+Optional flags:
+- `--dry-run` — preview what would change without modifying any files
+- `--db /path/to/sfi_jnu.db` — specify a custom SQLite database path
+- `--uploads /path/to/uploads` — specify a custom local uploads directory
+
+Then review `git diff`, commit, and push to GitHub so GitHub Pages publishes the updated static data and images.
 
 ## Environment Variables
 

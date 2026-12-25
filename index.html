@@ -78,7 +78,7 @@
            <strong>Email:</strong> <a data-setting-email="email" data-setting-email-display="email" class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></p>
         <p style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ochre-bright);">28.5402&deg; N, 77.1667&deg; E &middot; New Mehrauli Rd, New Delhi 110067</p>
         <div class="drawer-socials">
-          <a href="https://forms.gle/joGdgYzSRzpbCAcL7" target="_blank" rel="noopener noreferrer">Join Form &nearr;</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform" target="_blank" rel="noopener noreferrer">Join Form &nearr;</a>
           <a href="https://www.instagram.com/sfijnuunit/" target="_blank" rel="noopener noreferrer">Instagram &nearr;</a>
           <a href="https://www.facebook.com/sfijnuunit/" target="_blank" rel="noopener noreferrer">Facebook &nearr;</a>
           <a href="https://x.com/sfijnuunit" target="_blank" rel="noopener noreferrer">X &nearr;</a>
@@ -361,8 +361,8 @@
                 <h3>Be a complete student &mdash; study &amp; struggle</h3>
                 <p>Whether you want to join SFI JNU as a member, attend reading circles, support campus helpdesks, or follow unit updates on WhatsApp, the official membership poster includes live scannable QR codes.</p>
                 <ul class="clean-list">
-                  <li>President: Utsa &mdash; <a class="inline-link-dark" href="tel:+918902738022">+91 89027 38022</a></li>
-                  <li>Secretary: Sagar &mdash; <a class="inline-link-dark" href="tel:+917777065165">+91 77770 65165</a></li>
+                  <li>President: <span data-setting-text="presidentName">Utsa</span> &mdash; <a data-setting-phone="presidentPhone" data-setting-phone-display="presidentPhone" class="inline-link-dark" href="tel:+918902738022">+91 89027 38022</a></li>
+                  <li>Secretary: <span data-setting-text="secretaryName">Sagar</span> &mdash; <a data-setting-phone="secretaryPhone" data-setting-phone-display="secretaryPhone" class="inline-link-dark" href="tel:+917777065165">+91 77770 65165</a></li>
                   <li>Direct WhatsApp Channel updates with 2.2K+ subscribers</li>
                 </ul>
               </div>
@@ -465,23 +465,23 @@
             <dl class="contact-ledger">
               <div class="contact-ledger-cell">
                 <dt>President</dt>
-                <dd>Utsa<br /><a class="inline-link-light" href="tel:+918902738022">+91 89027 38022</a></dd>
-                <button class="copy-mini" type="button" data-copy="+918902738022" data-copy-label="Utsa's number">Copy number &#10697;</button>
+                <dd><span data-setting-text="presidentName">Utsa</span><br /><a data-setting-phone="presidentPhone" data-setting-phone-display="presidentPhone" class="inline-link-light" href="tel:+918902738022">+91 89027 38022</a></dd>
+                <button class="copy-mini" type="button" data-setting-copy="presidentPhone" data-copy="+918902738022" data-copy-label="Utsa's number">Copy number &#10697;</button>
               </div>
               <div class="contact-ledger-cell">
                 <dt>Secretary</dt>
-                <dd>Sagar<br /><a class="inline-link-light" href="tel:+917777065165">+91 77770 65165</a></dd>
-                <button class="copy-mini" type="button" data-copy="+917777065165" data-copy-label="Sagar's number">Copy number &#10697;</button>
+                <dd><span data-setting-text="secretaryName">Sagar</span><br /><a data-setting-phone="secretaryPhone" data-setting-phone-display="secretaryPhone" class="inline-link-light" href="tel:+917777065165">+91 77770 65165</a></dd>
+                <button class="copy-mini" type="button" data-setting-copy="secretaryPhone" data-copy="+917777065165" data-copy-label="Sagar's number">Copy number &#10697;</button>
               </div>
               <div class="contact-ledger-cell">
                 <dt>Official Email</dt>
-                <dd><a class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></dd>
-                <button class="copy-mini" type="button" data-copy="sfijnuunitofficial@gmail.com" data-copy-label="Official email">Copy email &#10697;</button>
+                <dd><a data-setting-email="email" data-setting-email-display="email" class="inline-link-light" href="mailto:sfijnuunitofficial@gmail.com">sfijnuunitofficial@gmail.com</a></dd>
+                <button class="copy-mini" type="button" data-setting-copy="email" data-copy="sfijnuunitofficial@gmail.com" data-copy-label="Official email">Copy email &#10697;</button>
               </div>
             </dl>
 
             <div class="btn-group">
-              <a class="btn btn-primary" href="https://forms.gle/joGdgYzSRzpbCAcL7" target="_blank" rel="noopener noreferrer">Official Membership Form &nearr;</a>
+              <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform" target="_blank" rel="noopener noreferrer">Official Membership Form &nearr;</a>
               <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x" target="_blank" rel="noopener noreferrer">WhatsApp Channel &nearr;</a>
               <button class="btn btn-ghost" type="button" id="open-charter-btn">Read Unit Charter</button>
             </div>
@@ -726,74 +726,29 @@
           </div>
         </div>
 
-        <form class="join-form reveal" id="join-form" novalidate>
-          <h3 class="form-title">Membership &amp; Interest Form</h3>
-          <p class="form-note">Submissions are saved to the local unit backend &mdash; or join directly via the <a class="inline-link-dark" href="https://forms.gle/joGdgYzSRzpbCAcL7" target="_blank" rel="noopener noreferrer"><strong>official SFI Google Form &nearr;</strong></a> or the poster QR codes above.</p>
-
-          <div class="form-row">
-            <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
-            <input id="full-name" name="fullName" type="text" placeholder="Your name" required autocomplete="name" />
-            <small class="field-error" id="err-name" aria-live="polite"></small>
+        <div class="join-form join-embed reveal" id="join-form-embed">
+          <div class="form-head">
+            <h3 class="form-title">Membership &amp; Interest Form</h3>
+            <p class="form-note">Complete the official Google Form below to join SFI JNU, volunteer with RoSC or Dastak, or share a campus concern.</p>
           </div>
 
-          <div class="form-row-2">
-            <div class="form-row">
-              <label for="email">Email <span aria-hidden="true">*</span></label>
-              <input id="email" name="email" type="email" placeholder="you@jnu.ac.in" required autocomplete="email" />
-              <small class="field-error" id="err-email" aria-live="polite"></small>
-            </div>
-            <div class="form-row">
-              <label for="programme">Programme <span aria-hidden="true">*</span></label>
-              <select id="programme" name="programme" required>
-                <option value="">Select programme</option>
-                <option value="BA">BA (Hons)</option>
-                <option value="MA / MSc / MCA">MA / MSc / MCA</option>
-                <option value="MTech / MPH">MTech / MPH</option>
-                <option value="PhD">PhD / Research Scholar</option>
-                <option value="Other">Other / Alumni / Well-wisher</option>
-              </select>
-              <small class="field-error" id="err-programme" aria-live="polite"></small>
-            </div>
+          <div class="google-form-frame">
+            <iframe
+              class="google-form-iframe"
+              src="https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform?embedded=true"
+              title="SFI JNU Unit Membership and Interest Form"
+              loading="lazy"
+              frameborder="0"
+              marginheight="0"
+              marginwidth="0"
+            >Loading&hellip;</iframe>
           </div>
 
-          <div class="form-row">
-            <label for="school">School / Centre <span aria-hidden="true">*</span></label>
-            <select id="school" name="school" required>
-              <option value="">Select JNU School or Centre</option>
-              <option value="SSS">School of Social Sciences (SSS)</option>
-              <option value="SIS">School of International Studies (SIS)</option>
-              <option value="SLL&CS">School of Language, Literature &amp; Culture Studies (SLL&amp;CS)</option>
-              <option value="SCSS">School of Computer &amp; Systems Sciences (SC&amp;SS)</option>
-              <option value="SoE">School of Engineering (SoE)</option>
-              <option value="SLS">School of Life Sciences (SLS)</option>
-              <option value="SPS">School of Physical Sciences (SPS)</option>
-              <option value="SES">School of Environmental Sciences (SES)</option>
-              <option value="SA&A">School of Arts &amp; Aesthetics (SA&amp;A)</option>
-              <option value="SCIS">School of Computational &amp; Integrative Sciences (SC&amp;IS)</option>
-              <option value="CSLG">Centre for the Study of Law &amp; Governance (CSLG)</option>
-              <option value="Other">Other Centre / Special Centre</option>
-            </select>
-            <small class="field-error" id="err-school" aria-live="polite"></small>
+          <div class="google-form-fallback">
+            <span>Trouble scrolling or blocked in your browser?</span>
+            <a class="btn btn-ink btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform" target="_blank" rel="noopener noreferrer">Open form in a new tab &nearr;</a>
           </div>
-
-          <fieldset class="form-row interests-group">
-            <legend>How would you like to participate?</legend>
-            <div class="check-grid">
-              <label class="check-pill"><input type="checkbox" name="interest" value="Membership" checked /><span>Become a member</span></label>
-              <label class="check-pill"><input type="checkbox" name="interest" value="Study Circles" /><span>Study circles (RoSC)</span></label>
-              <label class="check-pill"><input type="checkbox" name="interest" value="Poster & Culture" /><span>Culture (Dastak)</span></label>
-              <label class="check-pill"><input type="checkbox" name="interest" value="Student Helpdesk" /><span>Helpdesk &amp; welfare</span></label>
-            </div>
-          </fieldset>
-
-          <div class="form-row">
-            <label for="message">Message / Campus Issue (optional)</label>
-            <textarea id="message" name="message" rows="3" placeholder="Share a campus concern, reading circle idea, or note..."></textarea>
-          </div>
-
-          <button class="btn btn-primary btn-block" type="submit">Submit Interest</button>
-          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
-        </form>
+        </div>
       </div>
     </section>
   </main>

@@ -453,9 +453,9 @@
       title: "Study & Struggle: Reading & Participation Guide",
       summary: "How incoming students can connect with SFI JNU helpdesks, lectures, and official channels.",
       body: [
-        "Join directly via the official membership Google Form (https://forms.gle/joGdgYzSRzpbCAcL7), follow our WhatsApp Channel (whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x), email sfijnuunitofficial@gmail.com, or contact President Utsa (+91 89027 38022) and Secretary Sagar (+91 77770 65165)."
+        "Join directly via the official membership Google Form (https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform), follow our WhatsApp Channel (whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x), email sfijnuunitofficial@gmail.com, or contact President Utsa (+91 89027 38022) and Secretary Sagar (+91 77770 65165)."
       ],
-      externalUrl: "https://forms.gle/joGdgYzSRzpbCAcL7",
+      externalUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform",
       externalLabel: "Open Membership Form ↗"
     }
   ];
@@ -1594,104 +1594,18 @@
     });
   });
 
-  /* ---------------- Form Validation & Submission ---------------- */
-  const joinForm = $("#join-form");
-  const formStatus = $("#form-status");
-  const submitBtn = joinForm.querySelector('button[type="submit"]');
-  joinForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    formStatus.hidden = true;
-
-    const name = $("#full-name").value.trim();
-    const email = $("#email").value.trim();
-    const programme = $("#programme").value;
-    const school = $("#school").value;
-    const message = ($("#message")?.value || "").trim();
-    const interests = $$('input[name="interest"]:checked', joinForm).map((el) => el.value);
-
-    let valid = true;
-    const setErr = (id, msg) => {
-      document.getElementById(id).textContent = msg;
-      if (msg) valid = false;
-    };
-
-    setErr("err-name", name.length >= 2 ? "" : "Please enter your full name.");
-    setErr("err-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Please enter a valid email address.");
-    setErr("err-programme", programme ? "" : "Please select your programme.");
-    setErr("err-school", school ? "" : "Please select your school or centre.");
-    if (!valid) return;
-
-    const list = interests.length ? interests.join(", ") : "General inquiry";
-
-    if (apiAvailable) {
-      const origLabel = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting…";
-      try {
-        const res = await fetch("/api/memberships", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fullName: name,
-            email,
-            programme,
-            school,
-            interests,
-            message
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const detail = Array.isArray(data.detail)
-            ? data.detail.map((d) => d.msg).join(" ")
-            : (data.detail || "Submission failed. Please check your details.");
-          throw new Error(detail);
-        }
-
-        formStatus.innerHTML = "";
-        const strong = document.createElement("strong");
-        strong.textContent = `Submitted! Reference ID: ${data.refCode}`;
-        const p = document.createElement("p");
-        p.style.margin = "0.4rem 0 0";
-        p.textContent = `Saved for ${name} (${programme}, ${school}) · Interests: ${list}. You can also complete the official Google Form (forms.gle/joGdgYzSRzpbCAcL7) or email sfijnuunitofficial@gmail.com.`;
-        formStatus.appendChild(strong);
-        formStatus.appendChild(p);
-        formStatus.hidden = false;
-        joinForm.reset();
-        showToast(`Membership interest saved (${data.refCode}).`);
-        return;
-      } catch (err) {
-        formStatus.innerHTML = "";
-        const strong = document.createElement("strong");
-        strong.textContent = "Could not save submission.";
-        const p = document.createElement("p");
-        p.style.margin = "0.4rem 0 0";
-        p.textContent = err?.message || "Please try again or use the official Google Form.";
-        formStatus.appendChild(strong);
-        formStatus.appendChild(p);
-        formStatus.hidden = false;
-        showToast("Submission failed.");
-        return;
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = origLabel;
-      }
-    }
-
-    formStatus.innerHTML = "";
-    const strong = document.createElement("strong");
-    strong.textContent = `Receipt validated locally for ${name} (${programme}, ${school}).`;
-    const p = document.createElement("p");
-    p.style.margin = "0.4rem 0 0";
-    p.textContent = `Selected: ${list}. To submit your membership directly right now, use the official Google Form (forms.gle/joGdgYzSRzpbCAcL7), scan the poster QR codes, or email sfijnuunitofficial@gmail.com.`;
-    formStatus.appendChild(strong);
-    formStatus.appendChild(p);
-    formStatus.hidden = false;
-    joinForm.reset();
-    showToast("Form validated (local preview mode).");
-  });
+  /* ---------------- Membership Form ----------------
+     Public membership submissions now go directly through the embedded
+     Google Form in index.html (#join-form-embed). No POST /api/memberships
+     request is sent from the static frontend. */
 
   /* ---------------- Hydrate Live Content from Local Backend ---------------- */
+  function shouldTryLocalBackend() {
+    const { protocol, hostname } = window.location;
+    if (protocol !== "http:" && protocol !== "https:") return false;
+    return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+  }
+
   function applySiteSettings(settings) {
     if (!settings) return;
 
@@ -1728,7 +1642,7 @@
     });
 
     const linkMap = {
-      membershipUrl: ["forms.gle"],
+      membershipUrl: ["forms.gle", "docs.google.com/forms"],
       instagramUrl: ["instagram.com/sfijnuunit"],
       facebookUrl: ["facebook.com/sfijnuunit"],
       xUrl: ["x.com/sfijnuunit"],
@@ -1747,6 +1661,7 @@
   }
 
   async function bootstrapFromBackend() {
+    if (!shouldTryLocalBackend()) return;
     try {
       const res = await fetch(`/api/bootstrap?client_id=${encodeURIComponent(clientId)}`, {
         headers: { Accept: "application/json" }
