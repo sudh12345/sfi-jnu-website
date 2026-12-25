@@ -1,5 +1,5 @@
 {% set visibleCats = campaigns.categories | visibleItems -%}
-{% set visibleItems = campaigns.items | visibleItems -%}
+{% set visibleItems = campaigns.items | visibleItems | ensureIds("campaign") -%}
 <section class="section section-paper" id="{{ sec.anchor or 'campaigns' }}">
   <div class="container">
     <div class="section-header split reveal">

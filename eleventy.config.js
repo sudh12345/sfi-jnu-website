@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { normalizeEvent, ensureSlugIds } = require("./src/lib/normalize");
 
 module.exports = function (eleventyConfig) {
   // Static asset passthrough
@@ -7,8 +8,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "styles.css": "styles.css" });
   eleventyConfig.addPassthroughCopy({ "src/js/app.js": "app.js" });
 
-  // Also keep legacy admin files accessible in _site during Phase 1
-  // (removed in Phase 2 once Pages CMS is verified)
+  // Keep legacy admin files accessible in _site until Phase 2 test passes
   if (fs.existsSync(path.join(__dirname, "admin.html"))) {
     eleventyConfig.addPassthroughCopy({ "admin.html": "admin.html" });
     eleventyConfig.addPassthroughCopy({ "admin.css": "admin.css" });
@@ -24,6 +24,15 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("visibleItems", (arr) => {
     if (!Array.isArray(arr)) return [];
     return arr.filter((item) => item && item.visible !== false);
+  });
+
+  eleventyConfig.addFilter("normalizeEvents", (arr) => {
+    if (!Array.isArray(arr)) return [];
+    return arr.map((ev, i) => normalizeEvent(ev, i));
+  });
+
+  eleventyConfig.addFilter("ensureIds", (arr, prefix) => {
+    return ensureSlugIds(arr, prefix || "item");
   });
 
   eleventyConfig.addFilter("pad2", (num) => {

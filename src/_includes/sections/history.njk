@@ -1,5 +1,5 @@
 {% set visibleMilestones = history.milestones | visibleItems -%}
-{% set visibleChapters = history.chapters | visibleItems -%}
+{% set visibleChapters = history.chapters | visibleItems | ensureIds("chapter") -%}
 <section class="history-band" id="{{ sec.anchor or 'history' }}" aria-label="{{ sec.ariaLabel }}">
   <div class="container">
     <div class="history-hero reveal">

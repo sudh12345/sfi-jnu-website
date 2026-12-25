@@ -1,4 +1,4 @@
-{% set visibleTabs = about.tabs | visibleItems -%}
+{% set visibleTabs = about.tabs | visibleItems | ensureIds("tab") -%}
 {% set plate = about.panoramicPlate -%}
 {% set plateImg = site.bannerSrc if plate.useBannerSetting and site.bannerSrc else plate.image -%}
 <section class="section section-paper" id="{{ sec.anchor or 'vision' }}">

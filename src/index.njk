@@ -39,10 +39,10 @@ permalink: /index.html
   {% include "partials/overlays.njk" %}
 
   {%- set visibleGallery = gallery.items | visibleItems -%}
-  {%- set visibleCampaigns = campaigns.items | visibleItems -%}
-  {%- set visibleStatements = statements.items | visibleItems -%}
-  {%- set visibleEvents = events.items | visibleItems -%}
-  {%- set visibleChapters = history.chapters | visibleItems -%}
+  {%- set visibleCampaigns = campaigns.items | visibleItems | ensureIds("campaign") -%}
+  {%- set visibleStatements = statements.items | visibleItems | ensureIds("statement") -%}
+  {%- set visibleEvents = events.items | visibleItems | normalizeEvents -%}
+  {%- set visibleChapters = history.chapters | visibleItems | ensureIds("chapter") -%}
   {%- set visibleSlides = hero.slides | visibleItems -%}
   {%- set whatsappChannel = contacts.socialChannels | findById("whatsapp") -%}
   <script id="site-data" type="application/json">{{ {

@@ -1,0 +1,1267 @@
+media:
+  input: assets/uploads
+  output: assets/uploads
+  categories: [image]
+
+settings:
+  content:
+    merge: true
+
+content:
+  # ========================================================================
+  # CONTENT — Day-to-day updates (events, statements, photos, campaigns)
+  # ========================================================================
+  - name: events
+    label: "Content — Events calendar"
+    type: file
+    path: content/events.json
+    format: json
+    fields:
+      - name: items
+        label: "Upcoming & past events"
+        description: "Add, edit, drag to reorder, or hide events. Leave 'Show on website' off to save as a draft."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title} — {fields.date}"
+        fields:
+          - name: visible
+            label: "Show on website"
+            description: "Turn off to keep as a hidden draft."
+            type: boolean
+            default: true
+          - name: title
+            label: "Event title"
+            type: string
+            required: true
+          - name: date
+            label: "Event date"
+            description: "Pick the date. Calendar files and display dates are created automatically."
+            type: date
+            required: true
+          - name: startTime
+            label: "Start time (optional)"
+            description: "24-hour IST format, e.g. 17:00 for 5:00 PM."
+            type: string
+            pattern:
+              regex: "^(|\\d{2}:\\d{2})$"
+              message: "Use HH:MM in 24-hour format, e.g. 17:00"
+          - name: endTime
+            label: "End time (optional)"
+            description: "24-hour IST format, e.g. 19:00. Leave blank to assume 2 hours."
+            type: string
+            pattern:
+              regex: "^(|\\d{2}:\\d{2})$"
+              message: "Use HH:MM in 24-hour format, e.g. 19:00"
+          - name: venue
+            label: "Venue"
+            description: "Example: Teflas, Sabarmati Dhaba, SSS II lawn"
+            type: string
+            required: true
+          - name: organiser
+            label: "Organised by"
+            type: select
+            required: true
+            default: SFI
+            options:
+              values:
+                - name: SFI
+                  label: SFI JNU
+                - name: JNUSU
+                  label: JNUSU
+                - name: RoSC
+                  label: RoSC Study Circle
+                - name: Dastak
+                  label: Dastak Cultural Forum
+          - name: type
+            label: "Event type"
+            description: "Example: Public Lecture, March, Film Screening, Vigil"
+            type: string
+          - name: description
+            label: "Short description"
+            type: text
+      - name: organisers
+        label: "Organiser filter tabs"
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: label
+            label: "Tab name"
+            type: string
+          - name: visible
+            label: "Show tab"
+            type: boolean
+            default: true
+      - name: allFilterLabel
+        label: "'All' tab label"
+        type: string
+      - name: savedFilterLabel
+        label: "'Saved' tab label"
+        type: string
+      - name: emptyAll
+        label: "Message when no events are listed"
+        type: text
+      - name: emptySaved
+        label: "Message when no events are saved"
+        type: text
+
+  - name: statements
+    label: "Content — Statements & flyers"
+    type: file
+    path: content/statements.json
+    format: json
+    fields:
+      - name: items
+        label: "Statements, pamphlets & notes"
+        description: "Add, edit, reorder, or save drafts by turning off 'Show on website'."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title} ({fields.date})"
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: date
+            label: "Date or label"
+            description: "Example: 14 Aug 2026"
+            type: string
+          - name: topic
+            label: "Category"
+            type: select
+            default: Statement
+            options:
+              values: [Statement, Education, Primer]
+          - name: title
+            label: "Headline"
+            type: string
+            required: true
+          - name: summary
+            label: "Short summary"
+            type: text
+          - name: imageSrc
+            label: "Poster or scan (optional)"
+            description: "Large phone photos are resized automatically when the site builds."
+            type: image
+          - name: body
+            label: "Full text paragraphs"
+            type: text
+            list: true
+          - name: externalUrl
+            label: "Link to original post (optional)"
+            type: string
+          - name: externalLabel
+            label: "Link button text (optional)"
+            type: string
+          - name: includeContactNote
+            type: boolean
+            hidden: true
+      - name: topics
+        label: "Category filter tabs"
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: label
+            label: "Tab name"
+            type: string
+          - name: visible
+            label: "Show tab"
+            type: boolean
+            default: true
+
+  - name: gallery
+    label: "Content — Photos & posters"
+    type: file
+    path: content/gallery.json
+    format: json
+    fields:
+      - name: items
+        label: "Gallery items"
+        description: "Drag to reorder. Uploaded photos are resized, compressed, and stripped of GPS data at build time."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title} ({fields.category})"
+        fields:
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: src
+            label: "Photo or poster"
+            type: image
+            required: true
+          - name: category
+            label: "Category"
+            type: select
+            default: marches
+            options:
+              values:
+                - name: marches
+                  label: Marches
+                - name: events
+                  label: Events
+                - name: statements
+                  label: Statements
+                - name: posters
+                  label: Posters
+          - name: tag
+            label: "Short tag (date or place)"
+            description: "Example: March · 06 Dec"
+            type: string
+          - name: title
+            label: "Title"
+            type: string
+            required: true
+          - name: caption
+            label: "Caption"
+            type: text
+          - name: url
+            label: "Original post link (optional)"
+            type: string
+          - name: linkLabel
+            label: "Link button text (optional)"
+            type: string
+      - name: categories
+        label: "Gallery filter tabs"
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: label
+            label: "Tab name"
+            type: string
+          - name: visible
+            label: "Show tab"
+            type: boolean
+            default: true
+
+  - name: campaigns
+    label: "Content — Campaigns & demands"
+    type: file
+    path: content/campaigns.json
+    format: json
+    fields:
+      - name: items
+        label: "Campaigns"
+        description: "Add, edit, drag to reorder, or hide campaigns."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: category
+            label: "Topic"
+            type: select
+            default: welfare
+            options:
+              values:
+                - name: welfare
+                  label: Welfare
+                - name: academics
+                  label: Academics
+                - name: justice
+                  label: Social Justice
+                - name: culture
+                  label: Culture
+          - name: thumb
+            label: "Thumbnail photo"
+            type: image
+          - name: title
+            label: "Campaign title"
+            type: string
+            required: true
+          - name: summary
+            label: "Short summary"
+            type: text
+          - name: details
+            label: "List of demands"
+            type: text
+            list: true
+      - name: categories
+        label: "Topic filter tabs"
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: label
+            label: "Short tab name"
+            type: string
+          - name: fullLabel
+            label: "Full label on card"
+            type: string
+          - name: visible
+            label: "Show tab"
+            type: boolean
+            default: true
+
+  - name: collectives
+    label: "Content — Collectives (RoSC & Dastak)"
+    type: file
+    path: content/collectives.json
+    format: json
+    fields:
+      - name: items
+        label: "Collectives"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: theme
+            type: string
+            hidden: true
+          - name: eventsFilter
+            type: string
+            hidden: true
+          - name: eventsHref
+            type: string
+            hidden: true
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: name
+            label: "Collective name"
+            type: string
+            required: true
+          - name: role
+            label: "Type"
+            type: string
+          - name: handle
+            label: "Social handle"
+            type: string
+          - name: stat
+            label: "Follower note (include date if known)"
+            type: string
+          - name: logoSrc
+            label: "Logo"
+            type: image
+          - name: logoAlt
+            label: "Logo description"
+            type: string
+          - name: bio
+            label: "Short description"
+            type: text
+          - name: highlights
+            label: "Highlights"
+            type: object
+            list: true
+            fields:
+              - name: lead
+                label: "Bold label"
+                type: string
+              - name: text
+                label: "Details"
+                type: text
+          - name: followLabel
+            label: "Follow button label"
+            type: string
+          - name: followUrl
+            label: "Follow link"
+            type: string
+          - name: eventsLabel
+            label: "Events button label"
+            type: string
+
+  - name: history
+    label: "Content — History timeline"
+    type: file
+    path: content/history.json
+    format: json
+    fields:
+      - name: eyebrow
+        label: "Small heading above title"
+        type: string
+      - name: titlePrefix
+        label: "Title (part 1)"
+        type: string
+      - name: highlightNum
+        label: "Highlighted number"
+        type: string
+      - name: titleMid
+        label: "Title (part 2)"
+        type: string
+      - name: titleEmphasis
+        label: "Title (accent word)"
+        type: string
+      - name: lead
+        label: "Intro paragraph"
+        type: text
+      - name: preludeTag
+        label: "Opening note label"
+        type: string
+      - name: preludeRange
+        label: "Opening note years"
+        type: string
+      - name: preludeText
+        label: "Opening note text"
+        type: text
+      - name: milestones
+        label: "Key milestones"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: value
+            label: "Highlight (year or number)"
+            type: string
+          - name: label
+            label: "Title"
+            type: string
+          - name: detail
+            label: "Short note"
+            type: string
+      - name: chapters
+        label: "History chapters"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.year} — {fields.title}"
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: year
+            label: "Year(s)"
+            type: string
+          - name: eraLabel
+            label: "Theme label"
+            type: string
+          - name: filterLabel
+            label: "Filter button label"
+            type: string
+          - name: statValue
+            label: "Sidebar highlight"
+            type: string
+          - name: statLabel
+            label: "Sidebar note"
+            type: string
+          - name: title
+            label: "Chapter title"
+            type: string
+            required: true
+          - name: paragraphs
+            label: "Paragraphs"
+            type: text
+            list: true
+          - name: facts
+            label: "Key tags"
+            type: string
+            list: true
+          - name: survey
+            label: "Survey bars (optional)"
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: "Label"
+                type: string
+              - name: pct
+                label: "Percent (0–100)"
+                type: number
+
+  # ========================================================================
+  # HOME — Hero, strips, about tabs & charter popup
+  # ========================================================================
+  - name: hero
+    label: "Home — Hero banner"
+    type: file
+    path: content/hero.json
+    format: json
+    fields:
+      - name: slides
+        label: "Hero slides"
+        description: "Drag to reorder. Turn off 'Show on website' to hide a slide."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.titleLine1} {fields.titleLine2}"
+        fields:
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: panoramic
+            type: boolean
+            hidden: true
+          - name: useBannerSetting
+            type: boolean
+            hidden: true
+          - name: kicker
+            label: "Small line above headline"
+            type: string
+          - name: titleLine1
+            label: "Headline line 1"
+            type: string
+            required: true
+          - name: titleAccent
+            label: "Connector word (e.g. &)"
+            type: string
+          - name: titleLine2
+            label: "Headline line 2"
+            type: string
+          - name: subline
+            label: "Subtitle"
+            type: string
+          - name: lead
+            label: "Short paragraph"
+            type: text
+          - name: primaryLabel
+            label: "Main button text"
+            type: string
+          - name: primaryHref
+            label: "Main button link"
+            type: string
+          - name: primaryExternal
+            label: "Open main button in new tab"
+            type: boolean
+          - name: secondaryLabel
+            label: "Second button text"
+            type: string
+          - name: secondaryHref
+            label: "Second button link"
+            type: string
+          - name: secondaryExternal
+            label: "Open second button in new tab"
+            type: boolean
+          - name: image
+            label: "Hero photo"
+            type: image
+            required: true
+          - name: imageAlt
+            label: "Photo description (accessibility)"
+            type: string
+          - name: plateLabel
+            label: "Photo caption label"
+            type: string
+          - name: plateTitle
+            label: "Photo caption title"
+            type: string
+          - name: tabNum
+            label: "Tab small label"
+            type: string
+          - name: tabLabel
+            label: "Tab title"
+            type: string
+          - name: tabSub
+            label: "Tab subtitle"
+            type: string
+
+  - name: about
+    label: "Home — About tabs"
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - name: panoramicPlate
+        label: "Wide banner photo"
+        type: object
+        fields:
+          - name: visible
+            label: "Show wide banner"
+            type: boolean
+            default: true
+          - name: useBannerSetting
+            type: boolean
+            hidden: true
+          - name: image
+            label: "Banner image"
+            type: image
+          - name: alt
+            label: "Image description"
+            type: string
+          - name: label
+            label: "Caption bold label"
+            type: string
+          - name: caption
+            label: "Caption text"
+            type: string
+          - name: hint
+            label: "Click hint text"
+            type: string
+      - name: tabs
+        label: "Tabs"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.label} — {fields.title}"
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: includeOfficeBearers
+            type: boolean
+            hidden: true
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: label
+            label: "Tab button name"
+            type: string
+            required: true
+          - name: docket
+            label: "Small label above title"
+            type: string
+          - name: title
+            label: "Heading"
+            type: string
+            required: true
+          - name: description
+            label: "Paragraph"
+            type: text
+          - name: bullets
+            label: "Bullet points"
+            type: string
+            list: true
+          - name: image
+            label: "Side photo"
+            type: image
+          - name: imageAlt
+            label: "Photo description"
+            type: string
+          - name: caption
+            label: "Photo caption"
+            type: string
+          - name: zoomLabel
+            label: "Zoom button label"
+            type: string
+
+  - name: charter
+    label: "Home — Unit charter popup"
+    type: file
+    path: content/charter.json
+    format: json
+    fields:
+      - name: eyebrow
+        label: "Small label above title"
+        type: string
+      - name: title
+        label: "Heading"
+        type: string
+      - name: meta
+        label: "Subtitle"
+        type: string
+      - name: paragraphs
+        label: "Intro paragraphs"
+        type: text
+        list: true
+      - name: bullets
+        label: "Charter points"
+        type: text
+        list: true
+      - name: joinLabel
+        label: "Join button text"
+        type: string
+      - name: copyLabel
+        label: "Copy button text"
+        type: string
+
+  - name: stats
+    label: "Home — Follower numbers"
+    type: file
+    path: content/stats.json
+    format: json
+    fields:
+      - name: visible
+        label: "Show stats strip"
+        type: boolean
+        default: true
+      - name: items
+        label: "Numbers"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: "Show item"
+            type: boolean
+            default: true
+          - name: value
+            label: "Displayed value (e.g. 99K+)"
+            type: string
+          - name: label
+            label: "Label"
+            type: string
+          - name: url
+            label: "Link (optional)"
+            type: string
+          - name: countTarget
+            type: number
+            hidden: true
+          - name: decimals
+            type: number
+            hidden: true
+          - name: suffix
+            type: string
+            hidden: true
+          - name: plain
+            type: boolean
+            hidden: true
+
+  - name: ticker
+    label: "Home — Scrolling slogan strip"
+    type: file
+    path: content/ticker.json
+    format: json
+    fields:
+      - name: visible
+        label: "Show scrolling strip"
+        type: boolean
+        default: true
+      - name: items
+        label: "Slogans"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: "Show item"
+            type: boolean
+            default: true
+          - name: text
+            label: "Slogan text"
+            type: string
+          - name: script
+            label: "Font style"
+            type: select
+            default: latin
+            options:
+              values:
+                - name: latin
+                  label: Normal
+                - name: devanagari
+                  label: Hindi / Devanagari
+
+  # ========================================================================
+  # SITE — Unit info, contacts, navigation, layout, footer & legal
+  # ========================================================================
+  - name: site
+    label: "Site — Unit info & main images"
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: unitName
+        label: "Header unit name"
+        type: string
+        required: true
+      - name: unitShortName
+        label: "Short unit name"
+        type: string
+      - name: organizationName
+        label: "Full organisation name"
+        type: string
+        required: true
+      - name: establishedLabel
+        label: "Header subtitle"
+        type: string
+      - name: motto
+        label: "Main motto"
+        type: string
+      - name: hindiMotto
+        label: "Hindi motto"
+        type: string
+      - name: coordinatesFull
+        label: "Campus address line"
+        type: string
+      - name: emblemSrc
+        label: "Unit logo"
+        type: image
+      - name: emblemAlt
+        label: "Logo description"
+        type: string
+      - name: bannerSrc
+        label: "Main banner photo"
+        type: image
+      - name: bannerAlt
+        label: "Banner description"
+        type: string
+      - name: membershipPosterSrc
+        label: "Membership poster"
+        type: image
+      - name: membershipPosterAlt
+        label: "Membership poster description"
+        type: string
+      - name: membershipUrl
+        label: "Membership Google Form link"
+        type: string
+      - name: membershipEmbedUrl
+        label: "Membership Google Form embed link"
+        type: string
+      - name: nationalUrl
+        label: "National SFI website link"
+        type: string
+      - name: nationalLinkLabel
+        label: "National link text"
+        type: string
+      - name: mastheadItems
+        label: "Top bar text"
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: "Text"
+            type: string
+          - name: accent
+            label: "Highlight in gold"
+            type: boolean
+      - name: faviconSvg
+        type: string
+        hidden: true
+
+  - name: contacts
+    label: "Site — Contacts & social links"
+    type: file
+    path: content/contacts.json
+    format: json
+    fields:
+      - name: email
+        label: "Official email"
+        type: string
+        required: true
+      - name: address
+        label: "Campus address"
+        type: string
+      - name: officeBearers
+        label: "Office bearers"
+        description: "Updates everywhere automatically (header menu, membership section, contact desk)."
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: role
+            label: "Role (e.g. President, Secretary)"
+            type: string
+          - name: name
+            label: "Name"
+            type: string
+          - name: phone
+            label: "Phone number (display)"
+            type: string
+          - name: phoneHref
+            label: "Phone number (for tap-to-call, no spaces)"
+            type: string
+      - name: socialChannels
+        label: "Social media channels"
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: icon
+            type: string
+            hidden: true
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: name
+            label: "Platform name"
+            type: string
+          - name: handle
+            label: "Handle"
+            type: string
+          - name: directoryMeta
+            label: "Short line under platform name"
+            type: string
+          - name: footerLabel
+            label: "Footer link text"
+            type: string
+          - name: url
+            label: "Profile or channel link"
+            type: string
+
+  - name: sections
+    label: "Site — Section order & headings"
+    type: file
+    path: content/sections.json
+    format: json
+    fields:
+      - name: order
+        label: "Page sections"
+        description: "Drag to reorder sections on the home page, or turn off 'Show on website' to hide a section."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.label}"
+        fields:
+          - name: id
+            type: string
+            hidden: true
+          - name: anchor
+            type: string
+            hidden: true
+          - name: label
+            label: "Section name (for editors)"
+            type: string
+          - name: visible
+            label: "Show on website"
+            type: boolean
+            default: true
+          - name: eyebrow
+            label: "Small heading above title"
+            type: string
+          - name: titlePrefix
+            label: "Title (part 1)"
+            type: string
+          - name: titleEmphasis
+            label: "Title (accent word)"
+            type: string
+          - name: titleSuffix
+            label: "Title (part 2)"
+            type: string
+          - name: intro
+            label: "Intro paragraph"
+            type: text
+          - name: qrHint
+            label: "Poster hint text"
+            type: string
+          - name: formTitle
+            label: "Form heading"
+            type: string
+          - name: formNote
+            label: "Form note"
+            type: text
+
+  - name: navigation
+    label: "Site — Navigation menu"
+    type: file
+    path: content/navigation.json
+    format: json
+    fields:
+      - name: cta
+        label: "Header join button"
+        type: object
+        fields:
+          - name: visible
+            label: "Show button"
+            type: boolean
+            default: true
+          - name: label
+            label: "Button text"
+            type: string
+          - name: href
+            label: "Link"
+            type: string
+      - name: primaryLinks
+        label: "Top navigation links"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: "Show link"
+            type: boolean
+            default: true
+          - name: label
+            label: "Label"
+            type: string
+          - name: href
+            label: "Link"
+            type: string
+      - name: drawerLinks
+        label: "Mobile menu links"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: "Show link"
+            type: boolean
+            default: true
+          - name: label
+            label: "Label"
+            type: string
+          - name: href
+            label: "Link"
+            type: string
+      - name: drawerMeta
+        label: "Mobile menu info box"
+        type: object
+        fields:
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: description
+            label: "Short text"
+            type: text
+          - name: joinLinkLabel
+            label: "Join link text"
+            type: string
+
+  - name: footer
+    label: "Site — Footer"
+    type: file
+    path: content/footer.json
+    format: json
+    fields:
+      - name: privacyLabel
+        label: "Privacy link label"
+        type: string
+      - name: privacyHref
+        type: string
+        hidden: true
+      - name: columns
+        label: "Footer link columns"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: "Show column"
+            type: boolean
+            default: true
+          - name: useSocialChannels
+            type: boolean
+            hidden: true
+          - name: heading
+            label: "Column heading"
+            type: string
+          - name: links
+            label: "Links"
+            type: object
+            list: true
+            fields:
+              - name: id
+                type: string
+                hidden: true
+              - name: visible
+                label: "Show link"
+                type: boolean
+                default: true
+              - name: label
+                label: "Label"
+                type: string
+              - name: href
+                label: "Link"
+                type: string
+              - name: external
+                label: "Open in new tab"
+                type: boolean
+      - name: bottomLeft
+        label: "Bottom left text"
+        type: string
+      - name: bottomRight
+        label: "Bottom right text"
+        type: string
+      - name: wordmark
+        label: "Large footer wordmark"
+        type: string
+
+  - name: privacy
+    label: "Site — Privacy page"
+    type: file
+    path: content/privacy.json
+    format: json
+    fields:
+      - name: title
+        label: "Browser tab title"
+        type: string
+      - name: metaDescription
+        label: "Search description"
+        type: text
+      - name: eyebrow
+        label: "Small heading above title"
+        type: string
+      - name: heading
+        label: "Page heading"
+        type: string
+      - name: intro
+        label: "Intro paragraph"
+        type: text
+      - name: sections
+        label: "Policy sections"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: "Show section"
+            type: boolean
+            default: true
+          - name: heading
+            label: "Section heading"
+            type: string
+          - name: body
+            label: "Paragraph"
+            type: text
+      - name: backLabel
+        label: "Back link label"
+        type: string
+      - name: backHref
+        type: string
+        hidden: true
+
+  # ========================================================================
+  # SETTINGS — Link previews, colours & button labels
+  # ========================================================================
+  - name: seo
+    label: "Settings — Search & link previews"
+    type: file
+    path: content/seo.json
+    format: json
+    fields:
+      - name: title
+        label: "Browser tab & Google title"
+        type: string
+        required: true
+      - name: description
+        label: "Google description"
+        type: text
+        required: true
+      - name: ogTitle
+        label: "WhatsApp / share preview title"
+        type: string
+      - name: ogDescription
+        label: "WhatsApp / share preview text"
+        type: text
+      - name: ogImage
+        label: "Share preview image URL"
+        type: string
+      - name: themeColor
+        label: "Browser address bar colour"
+        type: string
+      - name: siteUrl
+        type: string
+        hidden: true
+      - name: canonicalUrl
+        type: string
+        hidden: true
+      - name: ogUrl
+        type: string
+        hidden: true
+      - name: ogType
+        type: string
+        hidden: true
+      - name: twitterCard
+        type: string
+        hidden: true
+      - name: lang
+        type: string
+        hidden: true
+      - name: robotsAllow
+        type: string
+        hidden: true
+
+  - name: theme
+    label: "Settings — Colours & fonts"
+    type: file
+    path: content/theme.json
+    format: json
+    fields:
+      - name: colors
+        label: "Brand colours"
+        description: "Hex codes like #c8161d."
+        type: object
+        fields:
+          - name: crimson
+            label: "Primary red"
+            type: string
+          - name: crimsonDeep
+            label: "Dark red"
+            type: string
+          - name: crimsonBright
+            label: "Bright red"
+            type: string
+          - name: ochre
+            label: "Accent gold"
+            type: string
+          - name: ochreBright
+            label: "Bright gold"
+            type: string
+          - name: ink950
+            label: "Darkest background"
+            type: string
+          - name: ink900
+            label: "Dark background"
+            type: string
+          - name: paper0
+            label: "Light paper background"
+            type: string
+          - name: paper100
+            label: "Warm paper background"
+            type: string
+          - name: textInk
+            label: "Dark text colour"
+            type: string
+          - name: textChalk
+            label: "Light text colour"
+            type: string
+      - name: googleFontsUrl
+        type: string
+        hidden: true
+
+  - name: ui
+    label: "Settings — Button & popup labels"
+    type: file
+    path: content/ui.json
+    format: json
+    fields:
+      - name: lightbox
+        label: "Image viewer buttons"
+        type: object
+        fields:
+          - name: zoomInLabel
+            label: "Zoom in button"
+            type: string
+          - name: zoomOutLabel
+            label: "Zoom out button"
+            type: string
+          - name: downloadLabel
+            label: "Download button"
+            type: string
+          - name: sourceLabel
+            label: "Source link button"
+            type: string
+          - name: copySourceLabel
+            label: "Copy link button"
+            type: string
+          - name: sourceCopiedToast
+            label: "Copied message"
+            type: string
+      - name: copyFallbackToast
+        label: "Default copied message"
+        type: string

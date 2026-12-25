@@ -1,5 +1,5 @@
 {% set visibleTopics = statements.topics | visibleItems -%}
-{% set visibleItems = statements.items | visibleItems -%}
+{% set visibleItems = statements.items | visibleItems | ensureIds("statement") -%}
 <section class="section section-paper" id="{{ sec.anchor or 'pamphlets' }}">
   <div class="container">
     <div class="section-header split reveal">

@@ -1,5 +1,5 @@
 {% set visibleOrgs = events.organisers | visibleItems -%}
-{% set visibleItems = events.items | visibleItems -%}
+{% set visibleItems = events.items | visibleItems | normalizeEvents -%}
 <section class="section section-parchment" id="{{ sec.anchor or 'events' }}">
   <div class="container">
     <div class="section-header split reveal">
@@ -31,7 +31,7 @@
           <div class="event-info">
             <span class="event-tag">{{ ev.type }}</span>
             <h3>{{ ev.title }}</h3>
-            <p class="event-venue">{{ ev.venue }}</p>
+            <p class="event-venue">{{ ev.venue }}{% if ev.timeLabel %} &middot; {{ ev.timeLabel }}{% endif %}</p>
             <p class="event-desc">{{ ev.description }}</p>
           </div>
           <div class="event-actions">
