@@ -136,12 +136,49 @@ function inferSocialIcon(channel) {
   return "link";
 }
 
+const DISPLAY_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function formatDisplayDate(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim())) return "";
+  const [y, m, d] = dateStr.trim().split("-");
+  const monthName = DISPLAY_MONTHS[Number(m) - 1] || m;
+  return `${Number(d)} ${monthName} ${y}`;
+}
+
+function sortStatements(items) {
+  const withIds = ensureSlugIds(items, "statement");
+  return withIds
+    .map((item, idx) => {
+      const pd = typeof item.publishDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.publishDate.trim())
+        ? item.publishDate.trim()
+        : "";
+      return {
+        ...item,
+        publishDate: pd,
+        displayDate: pd ? formatDisplayDate(pd) : (item.date || ""),
+        _idx: idx,
+      };
+    })
+    .sort((a, b) => {
+      if (a.publishDate && b.publishDate) {
+        const cmp = b.publishDate.localeCompare(a.publishDate);
+        return cmp !== 0 ? cmp : a._idx - b._idx;
+      }
+      if (a.publishDate) return -1;
+      if (b.publishDate) return 1;
+      return a._idx - b._idx;
+    })
+    .map(({ _idx, ...rest }) => rest);
+}
+
 module.exports = {
   slugify,
   telHref,
   parseStatValue,
   toIcsUtc,
   formatTime12h,
+  formatDisplayDate,
+  sortStatements,
   normalizeEvent,
   ensureSlugIds,
   inferSocialIcon,

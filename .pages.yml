@@ -108,12 +108,12 @@ content:
         type: string
       - name: items
         label: "Statements & pamphlets"
-        description: "The first 3 visible items appear on the home page. Categories are fixed (Statement, Education, Primer)."
+        description: "Sorted by Publication date, newest first. Undated items appear below dated items. The latest 3 appear on the home page. Categories are fixed (Statement, Education, Primer)."
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{fields.title} ({fields.date})"
+            summary: "{fields.title} ({fields.publishDate})"
         fields:
           - name: id
             type: string
@@ -125,8 +125,13 @@ content:
             label: "Show on website"
             type: boolean
             default: true
+          - name: publishDate
+            label: "Publication date"
+            description: "Pick the date published so statements sort newest first. Leave blank if unknown."
+            type: date
           - name: date
-            label: "Date or label"
+            label: "Short label (optional)"
+            description: "Shown only when no publication date is set (e.g. Memorandum, Starter Guide)."
             type: string
           - name: topic
             label: "Category"
@@ -322,9 +327,6 @@ content:
         type: string
       - name: lead
         label: "Intro paragraph"
-        type: text
-      - name: sourceNote
-        label: "Review / source note (optional)"
         type: text
       - name: preludeTag
         label: "Opening note heading"

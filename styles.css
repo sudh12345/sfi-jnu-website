@@ -838,15 +838,6 @@ p {
 }
 
 /* ---------------- History page ---------------- */
-.source-note {
-  background: var(--bg-surface, #efebe2);
-  border-left: 3px solid var(--accent, #c01820);
-  padding: 0.85rem 1rem;
-  font-size: 0.9rem;
-  color: var(--text-muted, #524b45);
-  margin-bottom: 1.75rem;
-}
-
 .milestone-grid {
   display: grid;
   gap: 0.85rem;

@@ -257,7 +257,7 @@
     }
 
     openModal({
-      eyebrow: [p.date, p.topic].filter(Boolean).join(" · "),
+      eyebrow: [p.displayDate || p.date, p.topic].filter(Boolean).join(" · "),
       title: p.title,
       meta: DATA.statements?.modalMeta,
       paragraphs,

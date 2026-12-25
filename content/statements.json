@@ -37,7 +37,8 @@
       ],
       "externalUrl": "history.html",
       "externalLabel": "Read history timeline",
-      "visible": true
+      "visible": true,
+      "publishDate": ""
     },
     {
       "id": "st-phd-res",
@@ -52,7 +53,8 @@
       ],
       "externalUrl": "https://www.facebook.com/sfijnuunit/",
       "externalLabel": "Visit SFI JNU on Facebook ↗",
-      "visible": true
+      "visible": true,
+      "publishDate": ""
     },
     {
       "id": "st-workers",
@@ -67,7 +69,8 @@
       ],
       "externalUrl": "https://www.facebook.com/sfijnuunit/",
       "externalLabel": "Visit SFI JNU on Facebook ↗",
-      "visible": true
+      "visible": true,
+      "publishDate": ""
     },
     {
       "id": "st-delhi-air",
@@ -81,7 +84,8 @@
       ],
       "externalUrl": "https://www.facebook.com/sfijnuunit/",
       "externalLabel": "Visit SFI JNU on Facebook ↗",
-      "visible": true
+      "visible": true,
+      "publishDate": ""
     },
     {
       "id": "st-sss3-memo",
@@ -95,7 +99,8 @@
       ],
       "externalUrl": "https://www.facebook.com/sfijnuunit/",
       "externalLabel": "Visit SFI JNU on Facebook ↗",
-      "visible": true
+      "visible": true,
+      "publishDate": ""
     },
     {
       "id": "st-01",
@@ -110,7 +115,8 @@
       ],
       "externalUrl": "https://x.com/sfijnuunit/status/2088329169700897001",
       "externalLabel": "Open on X ↗",
-      "visible": true
+      "visible": true,
+      "publishDate": "2026-08-14"
     },
     {
       "id": "p-01",
@@ -125,7 +131,8 @@
       ],
       "externalUrl": "https://x.com/sfijnuunit/status/2088541283988226074",
       "externalLabel": "Open on X ↗",
-      "visible": true
+      "visible": true,
+      "publishDate": "2026-08-15"
     },
     {
       "id": "p-02",
@@ -137,7 +144,8 @@
         "Public higher education is a democratic investment in society's shared future. When fees rise or scholarships stall, classrooms narrow to only those who can pay private alternatives.",
         "SFI JNU stands for expanding public allocations, protecting scholarships, upholding deprivation points, and keeping campuses democratically governed."
       ],
-      "visible": true
+      "visible": true,
+      "publishDate": ""
     },
     {
       "id": "p-03",
@@ -151,7 +159,8 @@
       "externalUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform",
       "externalLabel": "Open Membership Form ↗",
       "visible": true,
-      "includeContactNote": true
+      "includeContactNote": true,
+      "publishDate": ""
     }
   ],
   "title": "Statements and pamphlets",

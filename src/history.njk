@@ -17,10 +17,6 @@ eleventyComputed:
 
 <section class="section">
   <div class="container">
-    {%- if history.sourceNote %}
-    <div class="source-note">{{ history.sourceNote }}</div>
-    {%- endif %}
-
     {%- if visibleMilestones | length %}
     <div class="milestone-grid">
       {%- for m in visibleMilestones %}

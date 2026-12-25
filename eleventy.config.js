@@ -1,6 +1,7 @@
 const {
   normalizeEvent,
   ensureSlugIds,
+  sortStatements,
   telHref,
   inferSocialIcon,
 } = require("./src/lib/normalize");
@@ -42,6 +43,7 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("ensureIds", (arr, prefix) => ensureSlugIds(arr, prefix || "item"));
+  eleventyConfig.addFilter("sortStatements", (arr) => (Array.isArray(arr) ? sortStatements(arr) : []));
   eleventyConfig.addFilter("telHref", (phone) => telHref(phone));
   eleventyConfig.addFilter("inferSocialIcon", (ch) => inferSocialIcon(ch));
   eleventyConfig.addFilter("pad2", (num) => String(num).padStart(2, "0"));

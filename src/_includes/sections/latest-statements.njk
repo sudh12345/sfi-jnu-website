@@ -1,4 +1,4 @@
-{% set latest = statements.items | visibleItems | ensureIds("statement") | take(3) -%}
+{% set latest = statements.items | visibleItems | sortStatements | take(3) -%}
 {% if latest | length %}
 <section class="section" id="statements">
   <div class="container">
@@ -10,7 +10,7 @@
     <div class="statement-list">
       {%- for p in latest %}
       <article class="statement-row" data-statement-id="{{ p.id }}">
-        <div class="statement-meta">{{ p.date }}{% if p.topic %} &middot; {{ p.topic }}{% endif %}</div>
+        <div class="statement-meta">{{ p.displayDate }}{% if p.displayDate and p.topic %} &middot; {% endif %}{{ p.topic }}</div>
         <div class="statement-body">
           <h3>{{ p.title }}</h3>
           <p>{{ p.summary }}</p>

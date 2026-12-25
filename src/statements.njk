@@ -7,7 +7,7 @@ eleventyComputed:
   pageDescription: "{{ statements.intro }}"
 ---
 {% set visibleTopics = statements.topics | visibleItems -%}
-{% set visibleItems = statements.items | visibleItems | ensureIds("statement") -%}
+{% set visibleItems = statements.items | visibleItems | sortStatements -%}
 <div class="page-header">
   <div class="container">
     <h1>{{ statements.title }}</h1>
@@ -27,7 +27,7 @@ eleventyComputed:
     <div class="statement-list" id="statement-list">
       {%- for p in visibleItems %}
       <article class="statement-row" data-topic="{{ p.topic }}" data-statement-id="{{ p.id }}">
-        <div class="statement-meta">{{ p.date }}{% if p.topic %} &middot; {{ p.topic }}{% endif %}</div>
+        <div class="statement-meta">{{ p.displayDate }}{% if p.displayDate and p.topic %} &middot; {% endif %}{{ p.topic }}</div>
         <div class="statement-body">
           <h3>{{ p.title }}</h3>
           <p>{{ p.summary }}</p>

@@ -37,7 +37,7 @@
 
   {%- set visibleGallery = gallery.items | visibleItems -%}
   {%- set visibleCampaigns = campaigns.items | visibleItems | ensureIds("campaign") -%}
-  {%- set visibleStatements = statements.items | visibleItems | ensureIds("statement") -%}
+  {%- set visibleStatements = statements.items | visibleItems | sortStatements -%}
   {%- set visibleEvents = events.items | upcomingEvents -%}
   {%- set visibleChapters = history.chapters | visibleItems | ensureIds("chapter") -%}
   {%- set whatsappChannel = contacts.socialChannels | findById("whatsapp") -%}

@@ -219,6 +219,9 @@ if (data["statements.json"]) {
   const validTopics = new Set((s.topics || []).map((t) => t.id));
   (s.items || []).forEach((item, i) => {
     if (!isNonEmptyString(item.title)) err("statements.json", `items[${i}]: title is required.`);
+    if (item.publishDate) {
+      checkDate("statements.json", `items[${i}].publishDate`, item.publishDate);
+    }
     if (item.topic && validTopics.size && !validTopics.has(item.topic)) {
       err("statements.json", `items[${i}]: unknown topic "${item.topic}".`);
     }
