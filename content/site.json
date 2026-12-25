@@ -1,0 +1,17 @@
+{
+  "unitName": "SFI JNU",
+  "unitShortName": "SFI JNU",
+  "unitFullName": "Students' Federation of India — JNU Unit",
+  "organizationName": "Students' Federation of India",
+  "campusLocation": "New Delhi",
+  "motto": "Independence, Democracy, Socialism",
+  "hindiMotto": "अध्ययन और संघर्ष",
+  "emblemSrc": "assets/logo-sfijnu.jpg",
+  "emblemAlt": "SFI JNU emblem",
+  "faviconSvg": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c01820'/%3E%3Cpolygon points='32,11 38.4,25.5 54,26.8 42.1,37.2 45.7,52.5 32,44.4 18.3,52.5 21.9,37.2 10,26.8 25.6,25.5' fill='%23ffffff'/%3E%3C/svg%3E",
+  "membershipUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform",
+  "joinLabel": "Join SFI",
+  "nationalUrl": "https://www.sficec.in/",
+  "nationalLinkLabel": "Students' Federation of India — Central Executive Committee",
+  "nationalSublabel": "sficec.in"
+}

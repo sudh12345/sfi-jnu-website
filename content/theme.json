@@ -1,0 +1,27 @@
+{
+  "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600&display=swap",
+  "colors": {
+    "bgDark": "#141212",
+    "bgDarkSoft": "#1f1c1c",
+    "bgLight": "#f8f5ef",
+    "bgSurface": "#efebe2",
+    "bgCard": "#ffffff",
+    "textDark": "#141212",
+    "textMuted": "#524b45",
+    "textLight": "#f8f5ef",
+    "textLightMuted": "#cfc8bf",
+    "accent": "#c01820",
+    "accentHover": "#9b1218",
+    "border": "rgba(20, 18, 18, 0.14)",
+    "borderStrong": "rgba(20, 18, 18, 0.3)",
+    "borderDark": "rgba(248, 245, 239, 0.18)"
+  },
+  "fonts": {
+    "heading": "\"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "body": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+  },
+  "layout": {
+    "navHeight": "64px",
+    "containerMax": "1120px"
+  }
+}

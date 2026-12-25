@@ -1,0 +1,42 @@
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{{ contacts.heading }}</h2>
+        {%- if contacts.intro %}<p class="section-intro">{{ contacts.intro }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-cards">
+        {%- for ob in contacts.officeBearers | visibleItems %}
+        {% set obTel = ob.phone | telHref %}
+        <div class="contact-card">
+          <span class="role">{{ ob.role }}</span>
+          <strong>{{ ob.name }}</strong>
+          <a href="tel:{{ obTel }}">{{ ob.phone }}</a><br />
+          <button class="copy-btn" type="button" data-copy="{{ obTel }}" data-copy-label="{{ ob.name }}{{ ui.phoneSuffix }}">{{ ui.copyPhoneLabel }}</button>
+        </div>
+        {%- endfor %}
+
+        <div class="contact-card contact-card--full">
+          <span class="role">{{ contacts.emailLabel }}</span>
+          <strong><a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></strong>
+          <span class="role" style="display:block;margin-top:0.35rem;">{{ contacts.address }}</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:0.6rem;">{{ contacts.channelsLabel }}</h3>
+        <div class="channel-list">
+          {%- for ch in contacts.socialChannels | visibleItems %}
+          <a class="channel-row" href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">
+            <strong>{{ ch.name }}</strong>
+            <span>{{ ch.directoryMeta or ch.handle or ch.url }}</span>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

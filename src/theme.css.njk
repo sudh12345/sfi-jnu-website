@@ -1,0 +1,27 @@
+---
+permalink: /theme.css
+eleventyExcludeFromCollections: true
+---
+{% set c = theme.colors -%}
+{% set f = theme.fonts -%}
+{% set l = theme.layout -%}
+:root {
+  --bg-dark: {{ c.bgDark }};
+  --bg-dark-soft: {{ c.bgDarkSoft }};
+  --bg-light: {{ c.bgLight }};
+  --bg-surface: {{ c.bgSurface }};
+  --bg-card: {{ c.bgCard }};
+  --text-dark: {{ c.textDark }};
+  --text-muted: {{ c.textMuted }};
+  --text-light: {{ c.textLight }};
+  --text-light-muted: {{ c.textLightMuted }};
+  --accent: {{ c.accent }};
+  --accent-hover: {{ c.accentHover }};
+  --border: {{ c.border }};
+  --border-strong: {{ c.borderStrong }};
+  --border-dark: {{ c.borderDark }};
+  --font-heading: {{ f.heading | safe }};
+  --font-body: {{ f.body | safe }};
+  --nav-height: {{ l.navHeight }};
+  --container-max: {{ l.containerMax }};
+}

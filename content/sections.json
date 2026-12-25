@@ -1,0 +1,10 @@
+{
+  "order": [
+    { "id": "hero", "label": "Hero", "visible": true },
+    { "id": "latest-statements", "label": "Latest statements", "visible": true },
+    { "id": "events", "label": "Upcoming events", "visible": true },
+    { "id": "campaigns", "label": "Campaigns", "visible": true },
+    { "id": "about", "label": "Short about", "visible": true },
+    { "id": "contact", "label": "Contact", "visible": true }
+  ]
+}

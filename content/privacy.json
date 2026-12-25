@@ -1,0 +1,30 @@
+{
+  "title": "Privacy Policy — SFI JNU Unit",
+  "metaDescription": "Privacy policy for the SFI JNU Unit website.",
+  "heading": "Privacy policy",
+  "intro": "This is a static website providing public information about SFI JNU Unit activities. It has no user accounts, login system, or website database.",
+  "sections": [
+    {
+      "heading": "Membership form",
+      "body": "The membership form is hosted by Google Forms and governed by Google's own privacy terms. Only share details you are comfortable submitting there.",
+      "visible": true
+    },
+    {
+      "heading": "Local browser storage",
+      "body": "When you bookmark an event, your browser stores that choice locally on your device. It is not sent to any server.",
+      "visible": true
+    },
+    {
+      "heading": "Fonts and external links",
+      "body": "Pages load web fonts from Google Fonts. Links to social media platforms, YouTube, WhatsApp, and sficec.in leave this site and follow those services' own policies.",
+      "visible": true
+    }
+  ],
+  "contactSection": {
+    "heading": "Contact",
+    "beforeEmail": "For questions about this website or your membership form submission, write to ",
+    "afterEmail": "."
+  },
+  "backLabel": "Back to home",
+  "backHref": "index.html"
+}

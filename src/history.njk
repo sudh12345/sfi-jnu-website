@@ -1,0 +1,89 @@
+---
+layout: layouts/base.njk
+permalink: /history.html
+activeNav: History
+eleventyComputed:
+  pageTitle: "{{ history.title }} — {{ site.unitName }}"
+  pageDescription: "{{ history.lead }}"
+---
+{% set visibleMilestones = history.milestones | visibleItems -%}
+{% set visibleChapters = history.chapters | visibleItems | ensureIds("chapter") -%}
+<div class="page-header">
+  <div class="container">
+    <h1>{{ history.title }}</h1>
+    {%- if history.lead %}<p>{{ history.lead }}</p>{% endif %}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    {%- if visibleMilestones | length %}
+    <div class="milestone-grid">
+      {%- for m in visibleMilestones %}
+      <div class="milestone-card">
+        <strong>{{ m.value }}</strong>
+        <span>{{ m.label }}</span>
+        <small>{{ m.detail }}</small>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    {%- if history.preludeText %}
+    <div class="prelude-box">
+      <h2>{{ history.preludeTag }}</h2>
+      <p>{{ history.preludeText }}</p>
+    </div>
+    {%- endif %}
+
+    <div class="history-toolbar">
+      <span class="history-count" id="history-count" aria-live="polite">{{ history.countAllTemplate | formatTemplate({ count: visibleChapters | length, range: history.chronicleRange }) }}</span>
+      <button class="btn btn-outline btn-sm" type="button" id="copy-chronicle-btn">{{ history.copyChronicleLabel }}</button>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter history by period" id="history-filters">
+      <button class="filter-chip is-active" type="button" data-era="all">{{ history.filterAllLabel }} ({{ visibleChapters | length }})</button>
+      {%- for ch in visibleChapters %}
+      <button class="filter-chip" type="button" data-era="{{ ch.id }}">{{ ch.filterLabel or ((ch.year + " · " + (ch.eraLabel or ch.title)) if ch.year else ch.title) }}</button>
+      {%- endfor %}
+    </div>
+
+    <div class="history-list" id="history-list">
+      {%- for ch in visibleChapters %}
+      <article class="chapter-card" id="history-{{ ch.id }}" data-era="{{ ch.id }}">
+        <div class="chapter-head">
+          <span class="chapter-year">{{ ch.year }}</span>
+          {%- if ch.eraLabel %}<span class="chapter-era">{{ ch.eraLabel }}</span>{% endif %}
+        </div>
+        <h3>{{ ch.title }}</h3>
+        {%- for p in ch.paragraphs %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+        {%- if ch.statValue or ch.statLabel %}
+        <div class="chapter-stat"><strong>{{ ch.statValue }}</strong>{% if ch.statLabel %} — {{ ch.statLabel }}{% endif %}</div>
+        {%- endif %}
+        {%- if ch.survey and ch.survey | length %}
+        <div class="survey-box">
+          <h4>{{ history.surveyHeading }}</h4>
+          {%- for row in ch.survey %}
+          <div class="survey-row">
+            <div class="survey-meta">
+              <span>{{ row.label }}</span>
+              <strong>{{ row.pct }}%</strong>
+            </div>
+            <div class="survey-track" role="img" aria-label="{{ row.label }}: {{ row.pct }} percent">
+              <div class="survey-fill" style="width:{{ row.pct }}%"></div>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        <div class="chapter-footer">
+          <span>{{ history.chapterFooterPrefix }} &middot; {{ ch.year }}</span>
+          <button class="btn btn-outline btn-sm" type="button" data-chapter-id="{{ ch.id }}">{{ history.copyChapterLabel }}</button>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

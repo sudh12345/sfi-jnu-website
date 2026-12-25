@@ -1,0 +1,21 @@
+{
+  "copyDefaultLabel": "Value",
+  "copyPhoneLabel": "Copy number",
+  "copyToastTemplate": "{label} copied.",
+  "copyFallbackToast": "Copied.",
+  "modal": {
+    "closeAriaLabel": "Close dialog"
+  },
+  "lightbox": {
+    "zoomInLabel": "Zoom",
+    "zoomOutLabel": "Fit",
+    "downloadLabel": "Download",
+    "sourceLabel": "Source",
+    "closeAriaLabel": "Close image viewer",
+    "prevAriaLabel": "Previous image",
+    "nextAriaLabel": "Next image",
+    "copySourceLabel": "Copy link",
+    "sourceCopiedToast": "Link copied."
+  },
+  "phoneSuffix": "'s number"
+}

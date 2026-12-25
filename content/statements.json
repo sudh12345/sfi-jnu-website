@@ -1,0 +1,172 @@
+{
+  "topics": [
+    {
+      "id": "Statement",
+      "label": "Statements",
+      "visible": true
+    },
+    {
+      "id": "Education",
+      "label": "Education",
+      "visible": true
+    },
+    {
+      "id": "Primer",
+      "label": "Primers",
+      "visible": true
+    }
+  ],
+  "allFilterLabel": "All",
+  "readLabel": "Read",
+  "modalMeta": "SFI JNU Unit",
+  "copySummaryLabel": "Copy summary",
+  "copiedToast": "Summary copied.",
+  "defaultExternalLabel": "Open link",
+  "defaultJumpLabel": "Open page",
+  "items": [
+    {
+      "id": "st-56-years",
+      "date": "1966–2026",
+      "topic": "Education",
+      "title": "SFI JNU: 56 Years of Study, Struggle and Sacrifices",
+      "summary": "Complete historical chronicle — autonomous JNUSU (1971), deprivation points, Emergency resistance, Hostel for All, GSCASH (1999), 2006 MCM survey, and 2019 Fees Must Fall.",
+      "imageSrc": "assets/banner-march.jpg",
+      "body": [
+        "Chronicle spanning the JNU Bill (16 Nov 1966), the JNU Act (1969), the autonomous JNUSU (1971), deprivation points, Emergency resistance, Hostel for All, GSCASH (1999), the 2006 MCM survey, and the 2019–20 fee hike movement.",
+        "Open the History page to read all 8 chapters and filter by period."
+      ],
+      "externalUrl": "history.html",
+      "externalLabel": "Read history timeline",
+      "visible": true,
+      "publishDate": ""
+    },
+    {
+      "id": "st-phd-res",
+      "date": "PhD 2026–27",
+      "topic": "Statement",
+      "title": "Reservation Violation in JNU PhD Admissions Prospectus 2026–27",
+      "summary": "SFI JNU data analysis examining statutory reservation shortfalls and roster implementation in PhD admissions.",
+      "imageSrc": "assets/fb-reservation-statement.jpg",
+      "body": [
+        "Published on SFI JNU Unit's official Facebook page, this statement documents centre-wise discrepancies in SC/ST/OBC reservation compliance and calls for transparent roster implementation across PhD admissions.",
+        "Open the original graphic below to zoom in and read every table in full clarity."
+      ],
+      "externalUrl": "https://www.facebook.com/sfijnuunit/",
+      "externalLabel": "Visit SFI JNU on Facebook ↗",
+      "visible": true,
+      "publishDate": ""
+    },
+    {
+      "id": "st-workers",
+      "date": "Campus",
+      "topic": "Statement",
+      "title": "SFI Stands in Solidarity with Protesting Contract Workers of JNU",
+      "summary": "Solidarity note affirming worker-student unity and demanding the protection of contractual workers' rights.",
+      "imageSrc": "assets/fb-workers-solidarity.jpg",
+      "body": [
+        "SFI JNU Unit affirmed full solidarity with protesting contractual workers demanding fair wages, timely payments, safe working conditions, and dignity on campus.",
+        "Inspect the original solidarity flyer directly in the gallery viewer."
+      ],
+      "externalUrl": "https://www.facebook.com/sfijnuunit/",
+      "externalLabel": "Visit SFI JNU on Facebook ↗",
+      "visible": true,
+      "publishDate": ""
+    },
+    {
+      "id": "st-delhi-air",
+      "date": "Public Health",
+      "topic": "Education",
+      "title": "Who Has the Right to Breathe Clean Air? — Delhi AQI Note",
+      "summary": "Explainer questioning air-quality monitoring gaps, industrial emissions, and working-class exposure across Delhi.",
+      "imageSrc": "assets/fb-delhi-air-statement.jpg",
+      "body": [
+        "Drawing on Delhi's recurring severe AQI spikes, this SFI JNU carousel highlights the unequal burden of pollution on workers, students, and informal settlements while calling for accountable public-health policy."
+      ],
+      "externalUrl": "https://www.facebook.com/sfijnuunit/",
+      "externalLabel": "Visit SFI JNU on Facebook ↗",
+      "visible": true,
+      "publishDate": ""
+    },
+    {
+      "id": "st-sss3-memo",
+      "date": "Memorandum",
+      "topic": "Statement",
+      "title": "CHS Room 334 — Microphone & Smart Board Repair Memorandum",
+      "summary": "Formal student memorandum submitted to the Centre for Historical Studies (SSS-3) Chairperson for classroom infrastructure.",
+      "imageSrc": "assets/fb-sss3-memorandum.jpg",
+      "body": [
+        "SFI JNU submitted a written memorandum to the CHS Chairperson requesting a functional microphone and repair of the malfunctioning smart board in SSS-3 Room No. 334 to improve audibility and teaching accessibility."
+      ],
+      "externalUrl": "https://www.facebook.com/sfijnuunit/",
+      "externalLabel": "Visit SFI JNU on Facebook ↗",
+      "visible": true,
+      "publishDate": ""
+    },
+    {
+      "id": "st-01",
+      "date": "14 Aug 2026",
+      "topic": "Statement",
+      "title": "Hindutva Intimidation Cannot Be the Measure of Democracy",
+      "summary": "SFI JNU Unit condemnation of the cancellation of Prof. Zoya Hasan's Independence Day address at Sardar Patel Vidyalaya.",
+      "imageSrc": "assets/post-statement.jpg",
+      "body": [
+        "The Students' Federation of India, JNU, unequivocally condemns the cancellation of Prof. Zoya Hasan's address at Sardar Patel Vidyalaya's Independence Day celebration following VHP protests outside the school and Delhi Police intervention.",
+        "Prof. Zoya Hasan, eminent political scientist, former JNU faculty member and Professor Emerita, had been invited to address school students on pluralism. Click 'View Original Image' to read the scanned official statement published on @sfijnuunit."
+      ],
+      "externalUrl": "https://x.com/sfijnuunit/status/2088329169700897001",
+      "externalLabel": "Open on X ↗",
+      "visible": true,
+      "publishDate": "2026-08-14"
+    },
+    {
+      "id": "p-01",
+      "date": "Thread · Aug 26",
+      "topic": "Education",
+      "title": "Role of RSS in India's Freedom Struggle (6-Part Thread)",
+      "summary": "Historical explainer published by SFI JNU Unit on Independence Day via X.",
+      "imageSrc": "assets/post-history-thread.jpg",
+      "body": [
+        "Published on 15 August 2026 by @sfijnuunit on X as a six-part historical thread examining documents and positions during the Indian freedom movement.",
+        "Follow the original link below to read the full published thread on X."
+      ],
+      "externalUrl": "https://x.com/sfijnuunit/status/2088541283988226074",
+      "externalLabel": "Open on X ↗",
+      "visible": true,
+      "publishDate": "2026-08-15"
+    },
+    {
+      "id": "p-02",
+      "date": "Charter",
+      "topic": "Education",
+      "title": "Why Public Universities Must Stay Affordable",
+      "summary": "Core SFI JNU perspective on public funding, social mobility, deprivation points, and inclusive education.",
+      "body": [
+        "Public higher education is a democratic investment in society's shared future. When fees rise or scholarships stall, classrooms narrow to only those who can pay private alternatives.",
+        "SFI JNU stands for expanding public allocations, protecting scholarships, upholding deprivation points, and keeping campuses democratically governed."
+      ],
+      "visible": true,
+      "publishDate": ""
+    },
+    {
+      "id": "p-03",
+      "date": "Starter Guide",
+      "topic": "Primer",
+      "title": "Study & Struggle: Reading & Participation Guide",
+      "summary": "How incoming students can connect with SFI JNU helpdesks, lectures, and official channels.",
+      "body": [
+        "Join directly via the official membership Google Form, follow our WhatsApp Channel, or contact the unit office-bearers and official email listed below."
+      ],
+      "externalUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform",
+      "externalLabel": "Open Membership Form ↗",
+      "visible": true,
+      "includeContactNote": true,
+      "publishDate": ""
+    }
+  ],
+  "title": "Statements and pamphlets",
+  "intro": "Statements, notes, memorandums, and reading guides published by SFI JNU.",
+  "homeHeading": "Latest statements",
+  "homeAllLabel": "View all statements",
+  "homeAllHref": "statements.html",
+  "viewImageLabel": "View image"
+}

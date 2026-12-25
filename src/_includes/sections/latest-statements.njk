@@ -1,0 +1,24 @@
+{% set latest = statements.items | visibleItems | sortStatements | take(3) -%}
+{% if latest | length %}
+<section class="section" id="statements">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ statements.homeHeading }}</h2>
+      <a class="text-link" href="{{ statements.homeAllHref }}">{{ statements.homeAllLabel }}</a>
+    </div>
+
+    <div class="statement-list">
+      {%- for p in latest %}
+      <article class="statement-row" data-statement-id="{{ p.id }}">
+        <div class="statement-meta">{{ p.displayDate }}{% if p.displayDate and p.topic %} &middot; {% endif %}{{ p.topic }}</div>
+        <div class="statement-body">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.summary }}</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-open-statement="{{ p.id }}">{{ statements.readLabel }}</button>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,40 @@
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" id="modal-close" aria-label="{{ ui.modal.closeAriaLabel }}">&times;</button>
+    <p class="modal-eyebrow" id="modal-eyebrow"></p>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <p class="modal-meta" id="modal-meta"></p>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<div class="lightbox-backdrop" id="lightbox-backdrop" hidden>
+  <div class="lightbox-bar">
+    <span id="lightbox-counter"></span>
+    <div class="lightbox-tools">
+      <button class="lb-btn" type="button" id="lightbox-zoom" aria-pressed="false">{{ ui.lightbox.zoomInLabel }}</button>
+      <a class="lb-btn" id="lightbox-download" href="#" download>{{ ui.lightbox.downloadLabel }}</a>
+      <a class="lb-btn" id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" hidden>{{ ui.lightbox.sourceLabel }}</a>
+      <button class="lb-btn" type="button" id="lightbox-close" aria-label="{{ ui.lightbox.closeAriaLabel }}">&times;</button>
+    </div>
+  </div>
+
+  <div class="lightbox-main">
+    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="{{ ui.lightbox.prevAriaLabel }}">&larr;</button>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="{{ ui.lightbox.nextAriaLabel }}">&rarr;</button>
+  </div>
+
+  <div class="lightbox-caption">
+    <div>
+      <strong id="lightbox-title"></strong>
+      <span id="lightbox-caption"></span>
+    </div>
+    <button class="lb-btn" type="button" id="lightbox-copy-link">{{ ui.lightbox.copySourceLabel }}</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

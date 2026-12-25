@@ -1,0 +1,24 @@
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <h1 class="hero-title">{{ hero.headline }}</h1>
+      {%- if hero.subtitle %}
+      <p class="hero-subtitle">{{ hero.subtitle }}</p>
+      {%- endif %}
+      <div class="hero-actions">
+        {%- if hero.showJoinButton !== false %}
+        <a class="btn btn-primary" href="{{ site.membershipUrl }}" target="_blank" rel="noopener noreferrer">{{ site.joinLabel }}</a>
+        {%- endif %}
+        {%- if hero.secondaryLabel and hero.secondaryHref %}
+        <a class="text-link-light" href="{{ hero.secondaryHref }}">{{ hero.secondaryLabel }}</a>
+        {%- endif %}
+      </div>
+    </div>
+
+    {%- if hero.image %}
+    <figure class="hero-media">
+      <img src="{{ hero.image }}" alt="{{ hero.imageAlt or hero.headline }}" />
+    </figure>
+    {%- endif %}
+  </div>
+</section>

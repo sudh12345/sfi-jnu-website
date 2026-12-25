@@ -1,0 +1,25 @@
+{
+  "privacyLabel": "Privacy policy",
+  "privacyHref": "privacy.html",
+  "columns": [
+    {
+      "heading": "Pages",
+      "visible": true,
+      "links": [
+        { "label": "Home", "href": "index.html", "external": false, "visible": true },
+        { "label": "Statements", "href": "statements.html", "external": false, "visible": true },
+        { "label": "Campaigns", "href": "index.html#campaigns", "external": false, "visible": true },
+        { "label": "History", "href": "history.html", "external": false, "visible": true },
+        { "label": "Gallery", "href": "gallery.html", "external": false, "visible": true },
+        { "label": "Contact", "href": "index.html#contact", "external": false, "visible": true }
+      ]
+    },
+    {
+      "heading": "Channels",
+      "useSocialChannels": true,
+      "visible": true,
+      "links": []
+    }
+  ],
+  "bottomText": "Students' Federation of India — Jawaharlal Nehru University Unit"
+}

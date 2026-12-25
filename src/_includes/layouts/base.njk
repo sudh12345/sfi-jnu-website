@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="{{ seo.lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ pageTitle or seo.title }}</title>
+  <meta name="description" content="{{ pageDescription or seo.description }}" />
+  {%- if pageCanonical %}
+  <link rel="canonical" href="{{ pageCanonical }}" />
+  {%- endif %}
+  <meta name="theme-color" content="{{ seo.themeColor }}" />
+  <meta property="og:title" content="{{ pageTitle or seo.ogTitle }}" />
+  <meta property="og:description" content="{{ pageDescription or seo.ogDescription }}" />
+  <meta property="og:type" content="{{ seo.ogType }}" />
+  {%- if seo.ogImage %}
+  <meta property="og:image" content="{{ seo.ogImage }}" />
+  {%- endif %}
+  <meta name="twitter:card" content="{{ seo.twitterCard }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ site.faviconSvg | safe }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="{{ theme.googleFontsUrl }}" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{{ navigation.skipLinkLabel }}</a>
+
+  {% include "partials/header.njk" %}
+
+  <main id="main-content">
+    {{ content | safe }}
+  </main>
+
+  {% include "partials/footer.njk" %}
+  {% include "partials/overlays.njk" %}
+
+  {%- set visibleGallery = gallery.items | visibleItems -%}
+  {%- set visibleCampaigns = campaigns.items | visibleItems | ensureIds("campaign") -%}
+  {%- set visibleStatements = statements.items | visibleItems | sortStatements -%}
+  {%- set visibleEvents = events.items | upcomingEvents -%}
+  {%- set visibleChapters = history.chapters | visibleItems | ensureIds("chapter") -%}
+  {%- set whatsappChannel = contacts.socialChannels | findById("whatsapp") -%}
+  <script id="site-data" type="application/json">{{ {
+    "navigation": {
+      "menuOpenLabel": navigation.menuOpenLabel,
+      "menuCloseLabel": navigation.menuCloseLabel
+    },
+    "ui": ui,
+    "contacts": {
+      "email": contacts.email,
+      "officeBearers": contacts.officeBearers | visibleItems,
+      "whatsappUrl": whatsappChannel.url if whatsappChannel else ""
+    },
+    "gallery": {
+      "countTemplate": gallery.countTemplate,
+      "emptyTemplate": gallery.emptyTemplate,
+      "items": visibleGallery
+    },
+    "campaigns": {
+      "categories": campaigns.categories | visibleItems,
+      "modalMeta": campaigns.modalMeta,
+      "modalCtaLabel": campaigns.modalCtaLabel,
+      "items": visibleCampaigns
+    },
+    "statements": {
+      "modalMeta": statements.modalMeta,
+      "viewImageLabel": statements.viewImageLabel,
+      "copySummaryLabel": statements.copySummaryLabel,
+      "copiedToast": statements.copiedToast,
+      "defaultExternalLabel": statements.defaultExternalLabel,
+      "defaultJumpLabel": statements.defaultJumpLabel,
+      "items": visibleStatements
+    },
+    "events": {
+      "saveLabel": events.saveLabel,
+      "savedLabel": events.savedLabel,
+      "icsToastTemplate": events.icsToastTemplate,
+      "savedToastTemplate": events.savedToastTemplate,
+      "removedToast": events.removedToast,
+      "icsProdId": events.icsProdId,
+      "items": visibleEvents
+    },
+    "history": {
+      "countAllTemplate": history.countAllTemplate,
+      "countOneTemplate": history.countOneTemplate,
+      "chronicleRange": history.chronicleRange,
+      "copyChronicleTitle": history.copyChronicleTitle,
+      "copyChronicleToast": history.copyChronicleToast,
+      "copyChapterToastTemplate": history.copyChapterToastTemplate,
+      "chapters": visibleChapters
+    },
+    "charter": charter
+  } | safeJson | safe }}</script>
+  <script src="app.js"></script>
+</body>
+</html>

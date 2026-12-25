@@ -1,0 +1,7 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+---
+{%- for sec in sections.order | visibleItems %}
+  {%- include "sections/" + sec.id + ".njk" %}
+{%- endfor %}

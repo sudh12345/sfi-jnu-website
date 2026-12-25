@@ -1,0 +1,29 @@
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="index.html" aria-label="{{ navigation.brandAriaLabel }}">
+      <img class="brand-logo" src="{{ site.emblemSrc }}" alt="{{ site.emblemAlt }}" width="34" height="34" />
+      <span>{{ site.unitName }}</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="{{ navigation.navAriaLabel }}">
+      {%- for link in navigation.links | visibleItems %}
+      <a class="nav-link" href="{{ link.href }}"{% if activeNav and activeNav == link.label %} aria-current="page"{% endif %}>{{ link.label }}</a>
+      {%- endfor %}
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-nav" href="{{ site.membershipUrl }}" target="_blank" rel="noopener noreferrer">{{ site.joinLabel }}</a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ navigation.menuAriaLabel }}">{{ navigation.menuOpenLabel }}</button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container">
+      <nav aria-label="{{ navigation.navAriaLabel }}">
+        {%- for link in navigation.links | visibleItems %}
+        <a href="{{ link.href }}"{% if activeNav and activeNav == link.label %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
+  </div>
+</header>

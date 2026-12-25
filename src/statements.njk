@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+permalink: /statements.html
+activeNav: Statements
+eleventyComputed:
+  pageTitle: "{{ statements.title }} — {{ site.unitName }}"
+  pageDescription: "{{ statements.intro }}"
+---
+{% set visibleTopics = statements.topics | visibleItems -%}
+{% set visibleItems = statements.items | visibleItems | sortStatements -%}
+<div class="page-header">
+  <div class="container">
+    <h1>{{ statements.title }}</h1>
+    {%- if statements.intro %}<p>{{ statements.intro }}</p>{% endif %}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar" role="group" aria-label="Filter statements by category" id="statement-filters">
+      <button class="filter-chip is-active" type="button" data-pfilter="all">{{ statements.allFilterLabel }} ({{ visibleItems | length }})</button>
+      {%- for topic in visibleTopics %}
+      <button class="filter-chip" type="button" data-pfilter="{{ topic.id }}">{{ topic.label }}</button>
+      {%- endfor %}
+    </div>
+
+    <div class="statement-list" id="statement-list">
+      {%- for p in visibleItems %}
+      <article class="statement-row" data-topic="{{ p.topic }}" data-statement-id="{{ p.id }}">
+        <div class="statement-meta">{{ p.displayDate }}{% if p.displayDate and p.topic %} &middot; {% endif %}{{ p.topic }}</div>
+        <div class="statement-body">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.summary }}</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-open-statement="{{ p.id }}">{{ statements.readLabel }}</button>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

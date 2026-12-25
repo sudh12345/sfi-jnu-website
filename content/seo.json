@@ -1,0 +1,22 @@
+{
+  "lang": "en",
+  "siteUrl": "https://sudh12345.github.io/sfi-jnu-website/",
+  "title": "SFI JNU Unit — Study and Struggle",
+  "description": "Students' Federation of India, Jawaharlal Nehru University Unit, New Delhi. Statements, campaigns, events, history, and photos.",
+  "canonicalUrl": "https://sudh12345.github.io/sfi-jnu-website/",
+  "themeColor": "#141212",
+  "ogTitle": "SFI JNU Unit — Study and Struggle",
+  "ogDescription": "Students' Federation of India at Jawaharlal Nehru University, New Delhi.",
+  "ogType": "website",
+  "ogUrl": "https://sudh12345.github.io/sfi-jnu-website/",
+  "ogImage": "https://sudh12345.github.io/sfi-jnu-website/assets/banner-march.jpg",
+  "twitterCard": "summary_large_image",
+  "robotsAllow": "/",
+  "sitemapPages": [
+    { "path": "", "visible": true },
+    { "path": "statements.html", "visible": true },
+    { "path": "history.html", "visible": true },
+    { "path": "gallery.html", "visible": true },
+    { "path": "privacy.html", "visible": true }
+  ]
+}

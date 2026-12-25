@@ -1,0 +1,15 @@
+{
+  "skipLinkLabel": "Skip to main content",
+  "brandAriaLabel": "SFI JNU home",
+  "navAriaLabel": "Primary navigation",
+  "menuOpenLabel": "Menu",
+  "menuCloseLabel": "Close",
+  "menuAriaLabel": "Toggle navigation menu",
+  "links": [
+    { "label": "Statements", "href": "statements.html", "visible": true },
+    { "label": "Campaigns", "href": "index.html#campaigns", "visible": true },
+    { "label": "History", "href": "history.html", "visible": true },
+    { "label": "Gallery", "href": "gallery.html", "visible": true },
+    { "label": "Contact", "href": "index.html#contact", "visible": true }
+  ]
+}

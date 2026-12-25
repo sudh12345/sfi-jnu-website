@@ -1,0 +1,43 @@
+{% set upcoming = events.items | upcomingEvents -%}
+{% set visibleOrgs = events.organisers | visibleItems -%}
+<section class="section section-surface" id="events"{% if not upcoming | length %} hidden{% endif %}>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{{ events.title }}</h2>
+        {%- if events.intro %}<p class="section-intro">{{ events.intro }}</p>{% endif %}
+      </div>
+    </div>
+
+    {%- if upcoming | length %}
+    <div class="filter-bar" role="group" aria-label="Filter events by organiser" id="event-filters">
+      <button class="filter-chip is-active" type="button" data-efilter="all">{{ events.allFilterLabel }}</button>
+      {%- for org in visibleOrgs %}
+      <button class="filter-chip" type="button" data-efilter="{{ org.id }}">{{ org.label }}</button>
+      {%- endfor %}
+      <button class="filter-chip" type="button" data-efilter="saved">{{ events.savedFilterLabel }} (<span id="saved-event-count">0</span>)</button>
+    </div>
+
+    <div class="event-list" id="event-list">
+      {%- for ev in upcoming %}
+      <article class="event-row" data-organiser="{{ ev.organiser }}" data-event-id="{{ ev.id }}" data-event-date="{{ ev.date or '' }}">
+        <div class="event-date">
+          <strong>{{ ev.day }}</strong>
+          <span>{{ ev.month }} {{ ev.year }}</span>
+        </div>
+        <div class="event-info">
+          {%- if ev.type %}<div class="event-tag">{{ ev.type }}</div>{% endif %}
+          <h3>{{ ev.title }}</h3>
+          <p class="event-venue">{{ ev.venue }}{% if ev.timeLabel %} &middot; {{ ev.timeLabel }}{% endif %}</p>
+          {%- if ev.description %}<p class="event-desc">{{ ev.description }}</p>{% endif %}
+        </div>
+        <div class="event-actions">
+          <button class="btn btn-outline btn-sm" type="button" aria-pressed="false" data-rsvp-btn="{{ ev.id }}">{{ events.saveLabel }}</button>
+          <button class="btn btn-outline btn-sm" type="button" title="{{ events.icsTitle }}" data-ics-btn="{{ ev.id }}">{{ events.icsLabel }}</button>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

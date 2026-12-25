@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+permalink: /privacy.html
+eleventyComputed:
+  pageTitle: "{{ privacy.title }}"
+  pageDescription: "{{ privacy.metaDescription }}"
+---
+<div class="container">
+  <article class="prose">
+    <h1>{{ privacy.heading }}</h1>
+    <p>{{ privacy.intro }}</p>
+    {%- for sec in privacy.sections | visibleItems %}
+    <h2>{{ sec.heading }}</h2>
+    <p>{{ sec.body }}</p>
+    {%- endfor %}
+    <h2>{{ privacy.contactSection.heading }}</h2>
+    <p>{{ privacy.contactSection.beforeEmail }}<a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>{{ privacy.contactSection.afterEmail }}</p>
+    <p style="margin-top:2rem;"><a class="text-link" href="{{ privacy.backHref }}">{{ privacy.backLabel }}</a></p>
+  </article>
+</div>

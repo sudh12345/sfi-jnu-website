@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://sudh12345.github.io/sfi-jnu-website/sitemap.xml
