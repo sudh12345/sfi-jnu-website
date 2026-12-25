@@ -1,0 +1,42 @@
+{% set visibleCats = campaigns.categories | visibleItems -%}
+{% set visibleItems = campaigns.items | visibleItems -%}
+<section class="section section-paper" id="{{ sec.anchor or 'campaigns' }}">
+  <div class="container">
+    <div class="section-header split reveal">
+      <div>
+        <p class="eyebrow">{{ sec.eyebrow }}</p>
+        <h2 class="section-title">{{ sec.titlePrefix }} <em>{{ sec.titleEmphasis }}</em>{{ sec.titleSuffix }}</h2>
+      </div>
+      <div class="filter-bar" role="group" aria-label="{{ sec.filterAriaLabel }}" id="campaign-filters">
+        <button class="filter-chip is-active" type="button" data-filter="all">{{ campaigns.allFilterLabel }}</button>
+        {%- for cat in visibleCats %}
+        <button class="filter-chip" type="button" data-filter="{{ cat.id }}">{{ cat.label }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="campaign-grid reveal" id="campaign-grid">
+      {%- for c in visibleItems %}
+      {% set catLabel = campaigns.categories | categoryLabel(c.category, true) %}
+      {% set dCount = c.details | length %}
+      <article class="campaign-card" data-category="{{ c.category }}" data-campaign-id="{{ c.id }}">
+        <div>
+          <div class="card-head">
+            <span class="card-index">{{ loop.index | pad2 }}</span>
+            <div class="card-evidence-thumb" title="{{ campaigns.thumbTitle }}">
+              <img src="{{ c.thumb }}" alt="" />
+            </div>
+          </div>
+          <span class="card-category">{{ catLabel }}</span>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.summary }}</p>
+        </div>
+        <div class="campaign-foot">
+          <span class="demand-count">{{ dCount }} {{ campaigns.demandCountSingular if dCount == 1 else campaigns.demandCountPlural }}</span>
+          <button class="card-action" type="button" data-open-campaign="{{ c.id }}">{{ campaigns.actionLabel }} <span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

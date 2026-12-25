@@ -1,0 +1,42 @@
+{% set whatsapp = contacts.socialChannels | findById("whatsapp") -%}
+<section class="section section-dark" id="{{ sec.anchor or 'spotlight' }}">
+  <div class="container">
+    <div class="spotlight-spread reveal">
+      <div class="spotlight-media">
+        <button class="spotlight-poster-btn" type="button" data-inspect-src="{{ site.membershipPosterSrc }}" aria-label="{{ sec.posterAriaLabel }}">
+          <img src="{{ site.membershipPosterSrc }}" alt="{{ site.membershipPosterAlt }}" />
+        </button>
+        <span class="qr-hint">{{ sec.qrHint }}</span>
+      </div>
+
+      <div class="spotlight-body">
+        <p class="eyebrow eyebrow-dark">{{ sec.eyebrow }}</p>
+        <h2 class="section-title title-on-dark">{{ sec.titlePrefix }} <em>{{ sec.titleEmphasis }}</em>{{ sec.titleSuffix }}</h2>
+        <p class="spotlight-text">{{ sec.intro }}</p>
+
+        <dl class="contact-ledger">
+          {%- for ob in contacts.officeBearers | visibleItems %}
+          <div class="contact-ledger-cell">
+            <dt>{{ ob.role }}</dt>
+            <dd><span>{{ ob.name }}</span><br /><a class="inline-link-light" href="tel:{{ ob.phoneHref }}">{{ ob.phone }}</a></dd>
+            <button class="copy-mini" type="button" data-copy="{{ ob.phoneHref }}" data-copy-label="{{ ob.name }}{{ ui.phoneSuffix }}">{{ ob.copyButtonLabel }} &#10697;</button>
+          </div>
+          {%- endfor %}
+          <div class="contact-ledger-cell">
+            <dt>{{ contacts.emailLabel }}</dt>
+            <dd><a class="inline-link-light" href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></dd>
+            <button class="copy-mini" type="button" data-copy="{{ contacts.email }}" data-copy-label="{{ contacts.emailCopyToastLabel }}">{{ contacts.emailCopyLabel }} &#10697;</button>
+          </div>
+        </dl>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="{{ site.membershipUrl }}" target="_blank" rel="noopener noreferrer">{{ sec.primaryButtonLabel }}</a>
+          {%- if whatsapp and whatsapp.visible %}
+          <a class="btn btn-ghost" href="{{ whatsapp.url }}" target="_blank" rel="noopener noreferrer">{{ sec.whatsappButtonLabel }}</a>
+          {%- endif %}
+          <button class="btn btn-ghost" type="button" id="open-charter-btn">{{ sec.charterButtonLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

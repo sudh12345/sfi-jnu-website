@@ -1,0 +1,41 @@
+{
+  "title": "Privacy & Data Policy — SFI JNU Unit",
+  "metaDescription": "Privacy and data-handling policy for the SFI JNU Unit website and membership form.",
+  "eyebrow": "SFI JNU Unit",
+  "heading": "Privacy & Data Policy",
+  "intro": "This website provides public information about SFI JNU Unit activities. The membership and interest form collects only the details needed to respond to a student's enquiry or participation request.",
+  "sections": [
+    {
+      "heading": "Information collected",
+      "body": "The form may collect a full name, email address, phone number, programme, school or centre, areas of interest, and an optional message.",
+      "visible": true
+    },
+    {
+      "heading": "How information is used",
+      "body": "Submitted details are stored in the unit's website database for membership administration, follow-up, campus welfare work, and event organisation. Information is not sold or used for advertising.",
+      "visible": true
+    },
+    {
+      "heading": "Storage and access",
+      "body": "Data is accessible only through the authenticated SFI JNU admin console. The unit should apply least-privilege access and retain submissions only as long as they are needed for active membership or support purposes.",
+      "visible": true
+    },
+    {
+      "heading": "Membership form",
+      "body": "The optional official Google Form is controlled by Google. Google may process form information under Google's own privacy terms. Do not submit sensitive personal or confidential information through this website form.",
+      "visible": true
+    },
+    {
+      "heading": "Local browser storage",
+      "body": "The website may store saved event preferences and a non-identifying browser client ID in local browser storage. Admin sessions are stored in session storage and expire according to the server session policy.",
+      "visible": true
+    }
+  ],
+  "contactSection": {
+    "heading": "Requests, correction, or deletion",
+    "beforeEmail": "To ask for access, correction, or deletion of a membership submission, contact ",
+    "afterEmail": ". Include the submission reference code if available."
+  },
+  "backLabel": "← Return to the website",
+  "backHref": "index.html"
+}

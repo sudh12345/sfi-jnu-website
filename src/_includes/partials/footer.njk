@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-logo-row">
+        <img class="footer-logo" src="{{ site.emblemSrc }}" alt="{{ site.emblemAlt }}" width="48" height="48" />
+        <div>
+          <span class="footer-sfi">{{ site.unitShortName }}</span>
+          <span class="footer-unit">{{ site.organizationName }}</span>
+        </div>
+      </div>
+      <p class="footer-motto">{{ site.motto }}</p>
+      <p class="footer-hindi">{{ site.hindiMotto }}</p>
+      <p class="footer-copy">{{ contacts.address }}<br /><a class="inline-link-light" href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></p>
+      <p class="footer-copy"><a class="inline-link-light" href="{{ footer.privacyHref }}">{{ footer.privacyLabel }}</a></p>
+    </div>
+
+    {%- for col in footer.columns | visibleItems %}
+    <div class="footer-col">
+      <h4>{{ col.heading }}</h4>
+      {%- if col.useSocialChannels %}
+        {%- for ch in contacts.socialChannels | visibleItems %}
+        <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel }}</a>
+        {%- endfor %}
+      {%- else %}
+        {%- for link in col.links | visibleItems %}
+        <a href="{{ link.href }}"{% if link.id %} id="{{ link.id }}"{% endif %}{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
+        {%- endfor %}
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </div>
+
+  <div class="container footer-bottom">
+    <span>{{ footer.bottomLeft }}</span>
+    <span>{{ footer.bottomRight }}{% if footer.adminLink and footer.adminLink.visible %} &middot; <a class="inline-link-light" href="{{ footer.adminLink.href }}">{{ footer.adminLink.label }}</a>{% endif %}</span>
+  </div>
+
+  <div class="footer-wordmark" aria-hidden="true">{{ footer.wordmark }}</div>
+</footer>

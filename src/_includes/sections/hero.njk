@@ -1,0 +1,80 @@
+{% from "partials/icons.njk" import socialIcon -%}
+{% set visibleSlides = hero.slides | visibleItems -%}
+{% set firstSlide = visibleSlides[0] -%}
+{% set visibleGalleryCount = (gallery.items | visibleItems) | length -%}
+{% if visibleSlides | length %}
+<section class="hero" id="top" aria-label="{{ sec.ariaLabel }}">
+  <div class="masthead-bar">
+    <div class="container masthead-inner">
+      {%- for m in site.mastheadItems %}
+      <span{% if m.accent %} class="accent-text"{% endif %}>{{ m.text }}</span>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <div class="hero-stage">
+    <div class="hero-editorial">
+      <div>
+        <p class="hero-kicker" id="hero-kicker">{{ firstSlide.kicker }}</p>
+        <h1 class="hero-title" id="hero-title">{{ firstSlide.titleLine1 }} <span class="hero-amp">{{ firstSlide.titleAccent }}</span><br />{{ firstSlide.titleLine2 }}</h1>
+        <p class="hero-subline" id="hero-subline">{{ firstSlide.subline }}</p>
+        <p class="hero-lead" id="hero-lead">{{ firstSlide.lead }}</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="{{ firstSlide.primaryHref }}" id="hero-primary-cta"{% if firstSlide.primaryExternal %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ firstSlide.primaryLabel }}</a>
+          <a class="btn btn-ghost" href="{{ firstSlide.secondaryHref }}" id="hero-secondary-cta"{% if firstSlide.secondaryExternal %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ firstSlide.secondaryLabel | replaceToken("galleryCount", visibleGalleryCount) }}</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom-meta">
+        <div class="hero-social-inline" aria-label="{{ hero.socialAriaLabel }}">
+          {%- for ch in contacts.socialChannels | visibleItems %}
+          <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer" title="{{ ch.title }}" aria-label="{{ ch.ariaLabel }}">
+            {{ socialIcon(ch.icon) }}
+          </a>
+          {%- endfor %}
+        </div>
+
+        {%- if visibleSlides | length > 1 %}
+        <div class="hero-controls" role="group" aria-label="{{ hero.controlsLabel }}">
+          <button class="icon-btn" type="button" id="hero-prev" aria-label="{{ hero.prevLabel }}">&larr;</button>
+          <button class="icon-btn" type="button" id="hero-toggle" aria-label="{{ hero.pauseLabel }}" aria-pressed="false">&#10074;&#10074;</button>
+          <button class="icon-btn" type="button" id="hero-next" aria-label="{{ hero.nextLabel }}">&rarr;</button>
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+
+    <div class="hero-visual" id="hero-visual">
+      <span class="crop-mark crop-tl" aria-hidden="true"></span>
+      <span class="crop-mark crop-tr" aria-hidden="true"></span>
+
+      {%- for slide in visibleSlides %}
+      {% set slideImg = site.bannerSrc if slide.useBannerSetting and site.bannerSrc else slide.image %}
+      <figure class="hero-slide{% if slide.panoramic %} hero-slide--panoramic{% endif %}{% if loop.first %} is-active{% endif %}" data-slide="{{ loop.index0 }}" style="margin:0;">
+        <img src="{{ slideImg }}" alt="{{ slide.imageAlt }}" />
+        <figcaption class="hero-photo-caption">
+          <div>
+            <span class="cap-label">{{ slide.plateLabel }}</span>
+            <strong>{{ slide.plateTitle }}</strong>
+          </div>
+          <button class="hero-inspect-btn" type="button" data-inspect-src="{{ slideImg }}">{{ hero.inspectButtonLabel }}</button>
+        </figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+
+  {%- if visibleSlides | length > 1 %}
+  <div class="hero-tabs" role="tablist" aria-label="{{ hero.tablistLabel }}">
+    {%- for slide in visibleSlides %}
+    <button class="hero-tab{% if loop.first %} is-active{% endif %}" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-slide-target="{{ loop.index0 }}" type="button">
+      <span class="hero-tab-progress" aria-hidden="true"></span>
+      <span class="tab-num">{{ slide.tabNum }}</span>
+      <span class="tab-label">{{ slide.tabLabel }}</span>
+      <span class="tab-sub">{{ slide.tabSub }}</span>
+    </button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
+{% endif %}

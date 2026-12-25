@@ -1,0 +1,257 @@
+{
+  "categories": [
+    {
+      "id": "marches",
+      "label": "Marches",
+      "visible": true
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "visible": true
+    },
+    {
+      "id": "statements",
+      "label": "Statements",
+      "visible": true
+    },
+    {
+      "id": "posters",
+      "label": "Posters",
+      "visible": true
+    }
+  ],
+  "allFilterLabel": "All",
+  "searchPlaceholder": "Search archive...",
+  "searchAriaLabel": "Search official media archive",
+  "clearSearchLabel": "Clear search",
+  "viewGroupLabel": "Gallery layout view",
+  "viewWallLabel": "Wall",
+  "viewSheetLabel": "Sheet",
+  "countTemplate": "Showing {shown} of {total} plates",
+  "integrityNote": "100% Real Official Media · Zero AI Images",
+  "emptyTemplate": "No official plates match \"{query}\". Clear your search or switch category.",
+  "inspectAriaPrefix": "Inspect official plate:",
+  "items": [
+    {
+      "src": "assets/fb-bekhauf-azadi.jpg",
+      "category": "marches",
+      "tag": "March · Facebook",
+      "title": "Bekhauf Azaadi March",
+      "caption": "Comrade Deevya addressing students during the Bekhauf Azaadi March on campus.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-save-democracy-march.jpg",
+      "category": "marches",
+      "tag": "March · 06 Dec",
+      "title": "Save Democracy March — Barak Hostel to North Gate",
+      "caption": "JNUSU call on Mahaparinirvan Diwas defending constitutional values and opposing communal polarisation.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-workers-march.jpg",
+      "category": "marches",
+      "tag": "Solidarity · Delhi",
+      "title": "March of Over One Lakh Workers in Delhi",
+      "caption": "Reporting the massive workers' march in Delhi and demands for the Indian Labour Conference.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-workers-flags.jpg",
+      "category": "marches",
+      "tag": "Rally · Facebook",
+      "title": "Red Flag Solidarity Rally",
+      "caption": "Wide view of workers and students rallying together in Delhi under red flags.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-public-meeting.jpg",
+      "category": "events",
+      "tag": "Public Meeting · 29 Nov",
+      "title": "The Indian Working Class's Challenge to the Neoliberal State",
+      "caption": "SFI JNU public meeting at Teflas with Com. Sudip Dutta, Prof. Jayati Ghosh & Com. Virender Gaur.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-meeting-teflas.jpg",
+      "category": "events",
+      "tag": "Meeting · Teflas",
+      "title": "Study & Struggle Public Meeting",
+      "caption": "Speakers addressing students and workers beneath the SFI Study & Struggle banner at Teflas.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-tdor-vigil.jpg",
+      "category": "events",
+      "tag": "Vigil · 20 Nov",
+      "title": "Candlelight Vigil — Transgender Day of Remembrance",
+      "caption": "Sabarmati Dhaba vigil honouring lives lost to anti-transgender violence.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-books-in-hand.jpg",
+      "category": "marches",
+      "tag": "Protest · 19 Nov",
+      "title": "Books in Hand Protest — Sabarmati Dhaba",
+      "caption": "SFI JNU protest against vandalism of SFI bookstalls in West Bengal.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-campus-rally.jpg",
+      "category": "marches",
+      "tag": "Campus Rally · Facebook",
+      "title": "Campus Solidarity March",
+      "caption": "Students marching along the JNU campus avenue with flags and placards.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-hunger-strike-night.jpg",
+      "category": "marches",
+      "tag": "Movement · Sabarmati T-Point",
+      "title": "Indefinite Hunger Strike — Night Gathering",
+      "caption": "Students gathered at Sabarmati T-Point in solidarity during the indefinite hunger strike.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-workers-solidarity.jpg",
+      "category": "statements",
+      "tag": "Solidarity · Facebook",
+      "title": "Solidarity with Protesting Contract Workers of JNU",
+      "caption": "Official SFI JNU flyer standing with contractual workers and worker-student unity.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-reservation-statement.jpg",
+      "category": "statements",
+      "tag": "Statement · PhD 2026–27",
+      "title": "Reservation Violation in PhD Admissions",
+      "caption": "SFI JNU analysis examining reservation roster compliance in the JNU PhD Prospectus 2026–27.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-sss3-memorandum.jpg",
+      "category": "statements",
+      "tag": "Memorandum · SSS-3",
+      "title": "CHS Room 334 Mic & Smart Board Memorandum",
+      "caption": "SFI JNU submitted a memorandum to the CHS Chairperson demanding classroom audio and smart board repairs.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-delhi-air-statement.jpg",
+      "category": "statements",
+      "tag": "Statement · Delhi AQI",
+      "title": "Who Has the Right to Breathe Clean Air?",
+      "caption": "Cover graphic for SFI JNU's note on Delhi's air quality crisis and public health accountability.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-phd-helpdesk-2026.jpg",
+      "category": "posters",
+      "tag": "Helpdesk · PhD 2026",
+      "title": "SFI JNU 2026 PhD Admission Helpdesk",
+      "caption": "Verified unit and JNUSU councillor contacts with WhatsApp group QR for PhD interview applicants.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/fb-mahaparinirvan.jpg",
+      "category": "posters",
+      "tag": "Poster · 06 Dec",
+      "title": "Mahaparinirvan Diwas — Dr. B.R. Ambedkar",
+      "caption": "Commemorative poster remembering Baba Saheb Ambedkar on December 6.",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "linkLabel": "Facebook ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/post-join.jpg",
+      "category": "posters",
+      "tag": "Membership · 31 Oct 2026",
+      "title": "Join SFI JNU — Study & Struggle",
+      "caption": "Official membership poster with QR codes, student rally photo, and unit contacts.",
+      "url": "https://x.com/sfijnuunit/status/2116445710501753095",
+      "linkLabel": "Original on X ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/post-lecture.jpg",
+      "category": "events",
+      "tag": "Public Lecture · 18 Aug 2026",
+      "title": "Mapping Inclusion — SSS II",
+      "caption": "Public lecture on deprivation points, reservation, and SC/ST medical seats with Prof. N. Sukumar & Prof. Pradeep K. Shinde.",
+      "url": "https://x.com/sfijnuunit/status/2089570779294044618",
+      "linkLabel": "Original on X ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/post-statement.jpg",
+      "category": "statements",
+      "tag": "Statement · 14 Aug 2026",
+      "title": "Hindutva Intimidation Cannot Be the Measure of Democracy",
+      "caption": "Page 1 of the official SFI JNU Unit press statement on Prof. Zoya Hasan's cancelled lecture.",
+      "url": "https://x.com/sfijnuunit/status/2088329169700897001",
+      "linkLabel": "Original on X ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/post-independence.jpg",
+      "category": "posters",
+      "tag": "Poster · 15 Aug 2026",
+      "title": "Independence Day — Workers & Peasants",
+      "caption": "15th August poster quoting 'Kaun banaya Hindustan — Bharat ke mazdoor kisan'.",
+      "url": "https://x.com/sfijnuunit/status/2088538807159406650",
+      "linkLabel": "Original on X ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/post-history-thread.jpg",
+      "category": "statements",
+      "tag": "Thread · 15 Aug 2026",
+      "title": "Role of RSS in India's Freedom Struggle",
+      "caption": "Cover graphic for SFI JNU's 6-part historical thread published on X.",
+      "url": "https://x.com/sfijnuunit/status/2088541283988226074",
+      "linkLabel": "Original on X ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/banner-march.jpg",
+      "category": "marches",
+      "tag": "March · Official Banner",
+      "title": "Student-Teacher Solidarity March",
+      "caption": "Real photograph from @sfijnuunit banner showing SFI flags and JNUTA marchers demanding equal education.",
+      "url": "https://x.com/sfijnuunit",
+      "linkLabel": "@sfijnuunit on X ↗",
+      "visible": true
+    }
+  ]
+}

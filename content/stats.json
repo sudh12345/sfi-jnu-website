@@ -1,0 +1,46 @@
+{
+  "ariaLabel": "Verified SFI JNU Unit highlights",
+  "visible": true,
+  "items": [
+    {
+      "value": "99K+",
+      "countTarget": 99,
+      "decimals": 0,
+      "suffix": "K+",
+      "plain": false,
+      "label": "Facebook · sfijnuunit ↗",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "visible": true
+    },
+    {
+      "value": "21.5K+",
+      "countTarget": 21.5,
+      "decimals": 1,
+      "suffix": "K+",
+      "plain": false,
+      "label": "X / Twitter · @sfijnuunit ↗",
+      "url": "https://x.com/sfijnuunit",
+      "visible": true
+    },
+    {
+      "value": "2.2K+",
+      "countTarget": 2.2,
+      "decimals": 1,
+      "suffix": "K+",
+      "plain": false,
+      "label": "WhatsApp Channel ↗",
+      "url": "https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x",
+      "visible": true
+    },
+    {
+      "value": "1970",
+      "countTarget": 1970,
+      "decimals": 0,
+      "suffix": "",
+      "plain": true,
+      "label": "SFI Founded Nationwide",
+      "url": "",
+      "visible": true
+    }
+  ]
+}

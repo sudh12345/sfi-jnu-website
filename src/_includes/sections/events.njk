@@ -1,0 +1,51 @@
+{% set visibleOrgs = events.organisers | visibleItems -%}
+{% set visibleItems = events.items | visibleItems -%}
+<section class="section section-parchment" id="{{ sec.anchor or 'events' }}">
+  <div class="container">
+    <div class="section-header split reveal">
+      <div>
+        <p class="eyebrow">{{ sec.eyebrow }}</p>
+        <h2 class="section-title">{{ sec.titlePrefix }} <em>{{ sec.titleEmphasis }}</em>{{ sec.titleSuffix }}</h2>
+      </div>
+      <p class="section-intro">{{ sec.intro }}</p>
+    </div>
+
+    <div class="event-toolbar">
+      <div class="filter-bar" role="group" aria-label="{{ sec.filterAriaLabel }}" id="event-filters">
+        <button class="filter-chip is-active" type="button" data-efilter="all">{{ events.allFilterLabel }}</button>
+        {%- for org in visibleOrgs %}
+        <button class="filter-chip" type="button" data-efilter="{{ org.id }}">{{ org.label }}</button>
+        {%- endfor %}
+        <button class="filter-chip" type="button" data-efilter="saved">{{ events.savedFilterLabel }} (<span id="saved-event-count">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="event-list reveal" id="event-list">
+      {%- if visibleItems | length %}
+        {%- for ev in visibleItems %}
+        <article class="event-row" data-organiser="{{ ev.organiser }}" data-event-id="{{ ev.id }}">
+          <div class="event-date-stamp">
+            <strong>{{ ev.day }}</strong>
+            <span>{{ ev.month }} {{ ev.year }}</span>
+          </div>
+          <div class="event-info">
+            <span class="event-tag">{{ ev.type }}</span>
+            <h3>{{ ev.title }}</h3>
+            <p class="event-venue">{{ ev.venue }}</p>
+            <p class="event-desc">{{ ev.description }}</p>
+          </div>
+          <div class="event-actions">
+            <span class="rsvp-count" data-rsvp-count="{{ ev.id }}">{{ ev.baseCount or 0 }} {{ events.interestedSuffix }}</span>
+            <div class="event-btn-row">
+              <button class="rsvp-btn" type="button" aria-pressed="false" data-rsvp-btn="{{ ev.id }}">{{ events.saveLabel }}</button>
+              <button class="ics-btn" type="button" title="{{ events.icsTitle }}" data-ics-btn="{{ ev.id }}">{{ events.icsLabel }}</button>
+            </div>
+          </div>
+        </article>
+        {%- endfor %}
+      {%- else %}
+        <div class="event-empty-msg" style="padding:2.5rem 0;font-family:var(--font-mono);font-size:0.84rem;color:var(--text-ink-muted);">{{ events.emptyAll }}</div>
+      {%- endif %}
+    </div>
+  </div>
+</section>

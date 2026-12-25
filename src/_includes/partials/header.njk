@@ -1,0 +1,55 @@
+<header class="site-header" id="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#top" aria-label="{{ navigation.brandAriaLabel }}">
+      <img class="brand-logo" src="{{ site.emblemSrc }}" alt="{{ site.emblemAlt }}" width="40" height="40" />
+      <span class="brand-text">
+        <strong>{{ site.unitName }}</strong>
+        <span>{{ site.establishedLabel }}</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="{{ navigation.navAriaLabel }}">
+      {%- for link in navigation.primaryLinks | visibleItems %}
+      <a class="nav-link" href="{{ link.href }}">{{ link.label }}</a>
+      {%- endfor %}
+    </nav>
+
+    <div class="nav-actions">
+      {%- if navigation.cta.visible %}
+      <a class="btn btn-primary btn-nav" href="{{ navigation.cta.href }}">{{ navigation.cta.label }}</a>
+      {%- endif %}
+      <button class="mobile-toggle" type="button" id="mobile-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="{{ navigation.toggleAriaLabel }}">
+        <span class="hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="toggle-label">{{ navigation.toggleOpenLabel }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside class="index-drawer" id="index-drawer" aria-label="{{ navigation.drawerAriaLabel }}" hidden>
+  <div class="container drawer-grid">
+    <nav class="drawer-links" aria-label="{{ navigation.drawerNavAriaLabel }}">
+      {%- for link in navigation.drawerLinks | visibleItems %}
+      <a href="{{ link.href }}">{{ link.label }} <span>{{ loop.index | pad2 }}</span></a>
+      {%- endfor %}
+    </nav>
+
+    <div class="drawer-meta">
+      <h3>{{ navigation.drawerMeta.heading }}</h3>
+      <p>{{ navigation.drawerMeta.description }}</p>
+      <p>
+        {%- for ob in contacts.officeBearers | visibleItems %}
+        <strong>{{ ob.role }} ({{ ob.name }}):</strong> <a class="inline-link-light" href="tel:{{ ob.phoneHref }}">{{ ob.phone }}</a><br />
+        {%- endfor %}
+        <strong>{{ contacts.emailLabel }}:</strong> <a class="inline-link-light" href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>
+      </p>
+      <p style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ochre-bright);">{{ site.coordinatesFull }}</p>
+      <div class="drawer-socials">
+        <a href="{{ site.membershipUrl }}" target="_blank" rel="noopener noreferrer">{{ navigation.drawerMeta.joinLinkLabel }}</a>
+        {%- for ch in contacts.socialChannels | visibleItems %}
+        <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,41 @@
+{
+  "skipLinkLabel": "Skip to main content",
+  "brandAriaLabel": "SFI JNU Unit Home",
+  "navAriaLabel": "Primary navigation",
+  "drawerAriaLabel": "Full site index",
+  "drawerNavAriaLabel": "Site index navigation",
+  "toggleOpenLabel": "Index",
+  "toggleCloseLabel": "Close",
+  "toggleAriaLabel": "Toggle site index menu",
+  "cta": {
+    "label": "★ Join SFI",
+    "href": "#spotlight",
+    "visible": true
+  },
+  "primaryLinks": [
+    { "label": "Unit", "href": "#vision", "visible": true },
+    { "label": "History", "href": "#history", "visible": true },
+    { "label": "Campaigns", "href": "#campaigns", "visible": true },
+    { "label": "Collectives", "href": "#collectives", "visible": true },
+    { "label": "Archive", "href": "#gallery", "visible": true },
+    { "label": "Statements", "href": "#pamphlets", "visible": true },
+    { "label": "Calendar", "href": "#events", "visible": true },
+    { "label": "Contact", "href": "#join", "visible": true }
+  ],
+  "drawerLinks": [
+    { "label": "The Unit & Legacy", "href": "#vision", "visible": true },
+    { "label": "56 Years of Struggle", "href": "#history", "visible": true },
+    { "label": "Membership Drive", "href": "#spotlight", "visible": true },
+    { "label": "Campaigns & Demands", "href": "#campaigns", "visible": true },
+    { "label": "RoSC & Dastak", "href": "#collectives", "visible": true },
+    { "label": "Official Archive Wall", "href": "#gallery", "visible": true },
+    { "label": "Statements & Parchas", "href": "#pamphlets", "visible": true },
+    { "label": "Campus Calendar", "href": "#events", "visible": true },
+    { "label": "Contact Desk", "href": "#join", "visible": true }
+  ],
+  "drawerMeta": {
+    "heading": "Students' Federation of India — JNU Unit",
+    "description": "Official broadsheet and real media archive curated directly from @sfijnuunit public handles on X, Facebook, Instagram, YouTube, and WhatsApp Channel.",
+    "joinLinkLabel": "Join Form ↗"
+  }
+}

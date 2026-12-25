@@ -1,0 +1,30 @@
+---
+permalink: /privacy.html
+---
+<!DOCTYPE html>
+<html lang="{{ seo.lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ privacy.title }}</title>
+  <meta name="description" content="{{ privacy.metaDescription }}" />
+  <meta name="theme-color" content="{{ seo.themeColor }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ site.faviconSvg | safe }}" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="section-paper" style="background:var(--paper-0);color:var(--text-ink);min-height:100vh;">
+  <main class="container" style="max-width:760px;padding:4rem 1.25rem;">
+    <p class="eyebrow">{{ privacy.eyebrow }}</p>
+    <h1>{{ privacy.heading }}</h1>
+    <p>{{ privacy.intro }}</p>
+    {%- for sec in privacy.sections | visibleItems %}
+    <h2>{{ sec.heading }}</h2>
+    <p>{{ sec.body }}</p>
+    {%- endfor %}
+    <h2>{{ privacy.contactSection.heading }}</h2>
+    <p>{{ privacy.contactSection.beforeEmail }}<a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>{{ privacy.contactSection.afterEmail }}</p>
+    <p><a class="inline-link-dark" href="{{ privacy.backHref }}">{{ privacy.backLabel }}</a></p>
+  </main>
+</body>
+</html>

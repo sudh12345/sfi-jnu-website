@@ -1,0 +1,38 @@
+{
+  "organisers": [
+    {
+      "id": "SFI",
+      "label": "SFI JNU",
+      "visible": true
+    },
+    {
+      "id": "JNUSU",
+      "label": "JNUSU",
+      "visible": true
+    },
+    {
+      "id": "RoSC",
+      "label": "RoSC",
+      "visible": true
+    },
+    {
+      "id": "Dastak",
+      "label": "Dastak",
+      "visible": true
+    }
+  ],
+  "allFilterLabel": "All",
+  "savedFilterLabel": "Saved",
+  "interestedSuffix": "interested",
+  "saveLabel": "Save Event",
+  "savedLabel": "✓ Saved",
+  "icsLabel": ".ICS ↓",
+  "icsTitle": "Download .ics calendar file",
+  "emptyAll": "No upcoming campus events are published yet. Check the official channels for announcements.",
+  "emptySaved": "No saved events yet. Click \"Save Event\" on any upcoming gathering to bookmark it.",
+  "savedToastTemplate": "Saved \"{title}\".",
+  "removedToast": "Removed from saved events.",
+  "icsToastTemplate": "Downloaded {id}.ics",
+  "icsProdId": "-//SFI JNU Unit//Campus Dispatch//EN",
+  "items": []
+}

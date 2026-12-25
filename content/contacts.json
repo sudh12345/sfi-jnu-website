@@ -1,0 +1,93 @@
+{
+  "email": "sfijnuunitofficial@gmail.com",
+  "emailLabel": "Official Email",
+  "emailCopyLabel": "Copy email",
+  "emailCopyToastLabel": "Official email",
+  "address": "New Mehrauli Road, JNU Ring Rd, New Delhi, 110067",
+  "addressHeading": "Official Email & Campus Address",
+  "nationalHeading": "National Organisation",
+  "officeBearers": [
+    {
+      "id": "president",
+      "role": "President",
+      "name": "Utsa",
+      "phone": "+91 89027 38022",
+      "phoneHref": "+918902738022",
+      "copyButtonLabel": "Copy number",
+      "deskCopyButtonLabel": "Copy",
+      "visible": true
+    },
+    {
+      "id": "secretary",
+      "role": "Secretary",
+      "name": "Sagar",
+      "phone": "+91 77770 65165",
+      "phoneHref": "+917777065165",
+      "copyButtonLabel": "Copy number",
+      "deskCopyButtonLabel": "Copy",
+      "visible": true
+    }
+  ],
+  "socialChannels": [
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "handle": "@sfijnuunit",
+      "title": "Instagram — @sfijnuunit",
+      "ariaLabel": "SFI JNU on Instagram",
+      "directoryMeta": "@sfijnuunit ↗",
+      "footerLabel": "Instagram ↗",
+      "url": "https://www.instagram.com/sfijnuunit/",
+      "icon": "instagram",
+      "visible": true
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "handle": "sfijnuunit",
+      "title": "Facebook — sfijnuunit",
+      "ariaLabel": "SFI JNU on Facebook",
+      "directoryMeta": "99K+ followers · sfijnuunit ↗",
+      "footerLabel": "Facebook ↗",
+      "url": "https://www.facebook.com/sfijnuunit/",
+      "icon": "facebook",
+      "visible": true
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "handle": "@sfijnuunit",
+      "title": "X — @sfijnuunit",
+      "ariaLabel": "SFI JNU on X",
+      "directoryMeta": "21.5K+ followers · @sfijnuunit ↗",
+      "footerLabel": "X (@sfijnuunit) ↗",
+      "url": "https://x.com/sfijnuunit",
+      "icon": "x",
+      "visible": true
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "handle": "@sfijnuunit2023",
+      "title": "YouTube — @sfijnuunit2023",
+      "ariaLabel": "SFI JNU on YouTube",
+      "directoryMeta": "@sfijnuunit2023 ↗",
+      "footerLabel": "YouTube ↗",
+      "url": "https://youtube.com/@sfijnuunit2023",
+      "icon": "youtube",
+      "visible": true
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp Channel",
+      "handle": "WhatsApp",
+      "title": "WhatsApp Channel — SFI JNU",
+      "ariaLabel": "SFI JNU WhatsApp Channel",
+      "directoryMeta": "2.2K+ subscribers ↗",
+      "footerLabel": "WhatsApp Channel ↗",
+      "url": "https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x",
+      "icon": "whatsapp",
+      "visible": true
+    }
+  ]
+}

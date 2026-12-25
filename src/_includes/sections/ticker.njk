@@ -1,0 +1,14 @@
+{% set visibleTicker = ticker.items | visibleItems -%}
+{% if ticker.visible and visibleTicker | length %}
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {%- for copy in [1, 2] %}
+    <div class="ticker-group">
+      {%- for item in visibleTicker %}
+      <span class="ticker-item{% if item.script == 'devanagari' %} devanagari{% endif %}">{{ item.text }}</span>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+</div>
+{% endif %}

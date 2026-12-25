@@ -1,0 +1,63 @@
+<section class="section section-dark" id="{{ sec.anchor or 'join' }}">
+  <div class="container join-grid">
+    <div class="reveal">
+      <p class="eyebrow eyebrow-dark">{{ sec.eyebrow }}</p>
+      <h2 class="section-title title-on-dark">{{ sec.titlePrefix }} <em>{{ sec.titleEmphasis }}</em>{{ sec.titleSuffix }}</h2>
+      <p class="spotlight-text">{{ sec.intro }}</p>
+
+      <div class="channel-directory" aria-label="{{ sec.directoryAriaLabel }}">
+        {%- for ch in contacts.socialChannels | visibleItems %}
+        <a class="channel-row" href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">
+          <strong>{{ ch.name }}</strong>
+          <span>{{ ch.directoryMeta }}</span>
+        </a>
+        {%- endfor %}
+      </div>
+
+      <div class="desk-grid">
+        {%- for ob in contacts.officeBearers | visibleItems %}
+        <div class="desk-cell">
+          <span class="desk-label">{{ ob.role }}</span>
+          <strong>{{ ob.name }}</strong>
+          <a class="inline-link-light mono" style="font-size:0.84rem;" href="tel:{{ ob.phoneHref }}">{{ ob.phone }}</a>
+          <button class="copy-mini" type="button" data-copy="{{ ob.phoneHref }}" data-copy-label="{{ ob.name }}{{ ui.phoneSuffix }}">{{ ob.deskCopyButtonLabel }} &#10697;</button>
+        </div>
+        {%- endfor %}
+        <div class="desk-cell desk-cell--full">
+          <span class="desk-label">{{ contacts.addressHeading }}</span>
+          <strong><a class="inline-link-light" href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></strong>
+          <span class="desk-meta">{{ contacts.address }}</span>
+        </div>
+        <div class="desk-cell desk-cell--full">
+          <span class="desk-label">{{ contacts.nationalHeading }}</span>
+          <a class="inline-link-light" href="{{ site.nationalUrl }}" target="_blank" rel="noopener noreferrer">{{ site.nationalLinkLabel }}</a>
+          <span class="desk-meta">{{ site.nationalSublabel }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="join-form join-embed reveal" id="join-form-embed">
+      <div class="form-head">
+        <h3 class="form-title">{{ sec.formTitle }}</h3>
+        <p class="form-note">{{ sec.formNote }}</p>
+      </div>
+
+      <div class="google-form-frame">
+        <iframe
+          class="google-form-iframe"
+          src="{{ site.membershipEmbedUrl }}"
+          title="{{ site.membershipIframeTitle }}"
+          loading="lazy"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+        >{{ sec.formLoadingLabel }}</iframe>
+      </div>
+
+      <div class="google-form-fallback">
+        <span>{{ sec.formFallbackText }}</span>
+        <a class="btn btn-ink btn-sm" href="{{ site.membershipUrl }}" target="_blank" rel="noopener noreferrer">{{ sec.formFallbackButton }}</a>
+      </div>
+    </div>
+  </div>
+</section>

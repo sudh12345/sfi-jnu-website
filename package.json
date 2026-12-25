@@ -1,0 +1,19 @@
+{
+  "name": "sfi-jnu-website",
+  "version": "1.0.0",
+  "description": "Students' Federation of India — JNU Unit static website built with Eleventy from content/*.json",
+  "private": true,
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve --port=8080",
+    "clean": "rm -rf _site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sudh12345/sfi-jnu-website.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  }
+}

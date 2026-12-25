@@ -1,0 +1,118 @@
+{
+  "categories": [
+    {
+      "id": "welfare",
+      "label": "Welfare",
+      "fullLabel": "Welfare & Hostels",
+      "visible": true
+    },
+    {
+      "id": "academics",
+      "label": "Academics",
+      "fullLabel": "Academics",
+      "visible": true
+    },
+    {
+      "id": "justice",
+      "label": "Social Justice",
+      "fullLabel": "Social Justice",
+      "visible": true
+    },
+    {
+      "id": "culture",
+      "label": "Culture",
+      "fullLabel": "Culture",
+      "visible": true
+    }
+  ],
+  "allFilterLabel": "All",
+  "demandCountSingular": "core demand",
+  "demandCountPlural": "core demands",
+  "actionLabel": "Read demands",
+  "modalEyebrowPrefix": "Campaign",
+  "modalMeta": "SFI JNU Unit — Active Demand Charter",
+  "modalCtaLabel": "Follow on WhatsApp ↗",
+  "modalCtaChannelId": "whatsapp",
+  "inspectPlateLabel": "Inspect Related Plate",
+  "thumbTitle": "Related real unit media",
+  "items": [
+    {
+      "id": "fee-hike",
+      "category": "welfare",
+      "thumb": "assets/fb-hunger-strike-night.jpg",
+      "title": "Affordable Hostels & Fee Rollback",
+      "summary": "Keeping JNU's hostel charges, mess bills, and academic fees within reach of every student family.",
+      "details": [
+        "Rollback arbitrary service and utility charges imposed on residential hostel rooms.",
+        "Ensure transparent, student-represented mess committees and affordable nutrition.",
+        "Expand residential hostel capacity so newly admitted scholars are not pushed into expensive private PGs."
+      ],
+      "visible": true
+    },
+    {
+      "id": "fellowships",
+      "category": "academics",
+      "thumb": "assets/fb-phd-helpdesk-2026.jpg",
+      "title": "Protect Research Fellowships",
+      "summary": "Defending timely disbursal of MCM, non-NET, JRF/SRF, and minority/SC/ST scholarships.",
+      "details": [
+        "Release pending fellowship and contingency disbursements on a predictable monthly schedule.",
+        "Increase non-NET fellowship amounts to reflect current living costs in New Delhi.",
+        "Protect independent, curiosity-driven and interdisciplinary research across all centres."
+      ],
+      "visible": true
+    },
+    {
+      "id": "social-justice",
+      "category": "justice",
+      "thumb": "assets/fb-reservation-statement.jpg",
+      "title": "Deprivation Points & Reservation",
+      "summary": "Safeguarding JNU's inclusive admission architecture, SC/ST/OBC reservation mandates, and regional diversity.",
+      "details": [
+        "Preserve deprivation points for rural, first-generation, and women applicants across programmes.",
+        "Defend full implementation of SC/ST/OBC reservations in universities and medical colleges.",
+        "Strengthen zero-tolerance grievance cells and accessible support for students with disabilities."
+      ],
+      "visible": true
+    },
+    {
+      "id": "library",
+      "category": "academics",
+      "thumb": "assets/fb-sss3-memorandum.jpg",
+      "title": "24x7 Reading Rooms & Labs",
+      "summary": "Restoring uninterrupted library access, updated journals, and modern laboratory equipment.",
+      "details": [
+        "Keep central library reading rooms open round the clock with adequate ventilation and seating.",
+        "Restore subscriptions to essential international journals, archives, and open-access databases.",
+        "Upgrade science school lab consumables and computing clusters for equitable thesis work."
+      ],
+      "visible": true
+    },
+    {
+      "id": "gender-justice",
+      "category": "justice",
+      "thumb": "assets/fb-bekhauf-azadi.jpg",
+      "title": "Safe, Gender-Just Campus",
+      "summary": "Advocating democratic anti-harassment mechanisms, well-lit pathways, and equal hostel freedoms.",
+      "details": [
+        "Restore democratically elected, student-represented gender sensitisation mechanisms.",
+        "Maintain reliable night lighting, campus shuttle frequency, and accessible emergency help points.",
+        "Ensure menstrual hygiene vending access and supportive health-centre services."
+      ],
+      "visible": true
+    },
+    {
+      "id": "pluralism",
+      "category": "culture",
+      "thumb": "assets/fb-books-in-hand.jpg",
+      "title": "Academic Freedom & Pluralism",
+      "summary": "Opposing intimidation against scholars, books, screenings, and democratic campus spaces.",
+      "details": [
+        "Stand against censorship and mob intimidation targeting lectures, films, and book discussions.",
+        "Celebrate India's freedom struggle, workers and peasants, and multilingual progressive art.",
+        "Host regular open-air public lectures, documentary screenings, and cultural resistance nights."
+      ],
+      "visible": true
+    }
+  ]
+}

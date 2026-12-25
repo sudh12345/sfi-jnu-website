@@ -1,0 +1,46 @@
+{% set visibleCollectives = collectives.items | visibleItems -%}
+{% if visibleCollectives | length %}
+<section class="collectives-band" id="{{ sec.anchor or 'collectives' }}" aria-label="{{ sec.ariaLabel }}">
+  <div class="collectives-header-strip">
+    <div class="container">
+      <div class="section-header split" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">
+        <div>
+          <p class="eyebrow">{{ sec.eyebrow }}</p>
+          <h2 class="section-title">{{ sec.titlePrefix }} <em>{{ sec.titleEmphasis }}</em>{{ sec.titleSuffix }}</h2>
+        </div>
+        <p class="section-intro">{{ sec.intro }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="collectives-split">
+    {%- for item in visibleCollectives %}
+    <article class="collective-pane collective-pane--{{ item.theme }} reveal">
+      <div>
+        <div class="collective-top">
+          <div class="collective-logo-blend">
+            <img src="{{ item.logoSrc }}" alt="{{ item.logoAlt }}" width="160" height="160" />
+          </div>
+          <div class="collective-badge-col">
+            <span class="collective-role">{{ item.role }}</span>
+            <span class="collective-stat">{{ item.stat }}</span>
+            <span class="collective-stat">{{ item.handle }}</span>
+          </div>
+        </div>
+        <h3 style="margin-top:1.75rem;">{{ item.name }}</h3>
+        <p class="collective-bio">{{ item.bio }}</p>
+        <ul class="clean-list">
+          {%- for h in item.highlights %}
+          <li><strong>{{ h.lead }}</strong> {{ h.text }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="collective-actions">
+        <a class="btn {{ 'btn-ink' if item.theme == 'rosc' else 'btn-primary' }}" href="{{ item.followUrl }}" target="_blank" rel="noopener noreferrer">{{ item.followLabel }}</a>
+        <a class="btn {{ 'btn-outline-dark' if item.theme == 'rosc' else 'btn-ghost' }}" href="{{ item.eventsHref }}" data-jump-event-filter="{{ item.eventsFilter }}">{{ item.eventsLabel }}</a>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{% endif %}
