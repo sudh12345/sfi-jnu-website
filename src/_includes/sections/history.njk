@@ -40,7 +40,7 @@
       <div class="history-era-bar" role="group" aria-label="{{ history.filterAriaLabel }}" id="history-filters">
         <button class="era-chip is-active" type="button" data-era="all">{{ history.filterAllLabel }} ({{ visibleChapters | length }})</button>
         {%- for ch in visibleChapters %}
-        <button class="era-chip" type="button" data-era="{{ ch.id }}">{{ ch.filterLabel }}</button>
+        <button class="era-chip" type="button" data-era="{{ ch.id }}">{{ ch.filterLabel or ((ch.year + " · " + (ch.eraLabel or ch.title)) if ch.year else ch.title) }}</button>
         {%- endfor %}
       </div>
     </div>

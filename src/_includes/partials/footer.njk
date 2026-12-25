@@ -19,7 +19,7 @@
       <h4>{{ col.heading }}</h4>
       {%- if col.useSocialChannels %}
         {%- for ch in contacts.socialChannels | visibleItems %}
-        <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel }}</a>
+        <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel or (ch.name + " ↗") }}</a>
         {%- endfor %}
       {%- else %}
         {%- for link in col.links | visibleItems %}

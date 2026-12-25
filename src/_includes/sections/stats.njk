@@ -8,7 +8,7 @@
     {%- else %}
     <div class="pulse-item">
     {%- endif %}
-      <span class="pulse-value" data-count-target="{{ item.countTarget }}"{% if item.decimals %} data-count-decimals="{{ item.decimals }}"{% endif %}{% if item.suffix %} data-count-suffix="{{ item.suffix }}"{% endif %}{% if item.plain %} data-count-plain="true"{% endif %}>{{ item.value }}</span>
+      <span class="pulse-value" data-count-value>{{ item.value }}</span>
       <span class="pulse-label">{{ item.label }}</span>
     {%- if item.url %}
     </a>

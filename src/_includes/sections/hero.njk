@@ -28,8 +28,8 @@
       <div class="hero-bottom-meta">
         <div class="hero-social-inline" aria-label="{{ hero.socialAriaLabel }}">
           {%- for ch in contacts.socialChannels | visibleItems %}
-          <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer" title="{{ ch.title }}" aria-label="{{ ch.ariaLabel }}">
-            {{ socialIcon(ch.icon) }}
+          <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer" title="{{ ch.title or (ch.name + (' — ' + ch.handle if ch.handle else '')) }}" aria-label="{{ ch.ariaLabel or ch.name }}">
+            {{ socialIcon(ch | inferSocialIcon) }}
           </a>
           {%- endfor %}
         </div>

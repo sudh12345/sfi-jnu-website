@@ -15,29 +15,38 @@
 
   <div class="collectives-split">
     {%- for item in visibleCollectives %}
-    <article class="collective-pane collective-pane--{{ item.theme }} reveal">
+    {% set paneTheme = item.theme or ("rosc" if (loop.index0 % 2 == 0) else "dastak") %}
+    <article class="collective-pane collective-pane--{{ paneTheme }} reveal">
       <div>
         <div class="collective-top">
+          {%- if item.logoSrc %}
           <div class="collective-logo-blend">
-            <img src="{{ item.logoSrc }}" alt="{{ item.logoAlt }}" width="160" height="160" />
+            <img src="{{ item.logoSrc }}" alt="{{ item.logoAlt or item.name }}" width="160" height="160" />
           </div>
+          {%- endif %}
           <div class="collective-badge-col">
-            <span class="collective-role">{{ item.role }}</span>
-            <span class="collective-stat">{{ item.stat }}</span>
-            <span class="collective-stat">{{ item.handle }}</span>
+            {%- if item.role %}<span class="collective-role">{{ item.role }}</span>{% endif %}
+            {%- if item.stat %}<span class="collective-stat">{{ item.stat }}</span>{% endif %}
+            {%- if item.handle %}<span class="collective-stat">{{ item.handle }}</span>{% endif %}
           </div>
         </div>
         <h3 style="margin-top:1.75rem;">{{ item.name }}</h3>
-        <p class="collective-bio">{{ item.bio }}</p>
+        {%- if item.bio %}<p class="collective-bio">{{ item.bio }}</p>{% endif %}
+        {%- if item.highlights and item.highlights | length %}
         <ul class="clean-list">
           {%- for h in item.highlights %}
           <li><strong>{{ h.lead }}</strong> {{ h.text }}</li>
           {%- endfor %}
         </ul>
+        {%- endif %}
       </div>
       <div class="collective-actions">
-        <a class="btn {{ 'btn-ink' if item.theme == 'rosc' else 'btn-primary' }}" href="{{ item.followUrl }}" target="_blank" rel="noopener noreferrer">{{ item.followLabel }}</a>
-        <a class="btn {{ 'btn-outline-dark' if item.theme == 'rosc' else 'btn-ghost' }}" href="{{ item.eventsHref }}" data-jump-event-filter="{{ item.eventsFilter }}">{{ item.eventsLabel }}</a>
+        {%- if item.followUrl %}
+        <a class="btn {{ 'btn-ink' if paneTheme == 'rosc' else 'btn-primary' }}" href="{{ item.followUrl }}" target="_blank" rel="noopener noreferrer">{{ item.followLabel or ("Follow " + item.name + " ↗") }}</a>
+        {%- endif %}
+        {%- if item.eventsLabel and item.eventsFilter %}
+        <a class="btn {{ 'btn-outline-dark' if paneTheme == 'rosc' else 'btn-ghost' }}" href="{{ item.eventsHref or '#events' }}" data-jump-event-filter="{{ item.eventsFilter }}">{{ item.eventsLabel }}</a>
+        {%- endif %}
       </div>
     </article>
     {%- endfor %}

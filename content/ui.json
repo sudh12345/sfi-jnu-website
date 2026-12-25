@@ -1,5 +1,7 @@
 {
   "copyDefaultLabel": "Value",
+  "copyPhoneLabel": "Copy number",
+  "copyPhoneShortLabel": "Copy",
   "copyToastTemplate": "{label} copied.",
   "copyFallbackToast": "Copied to clipboard.",
   "modal": {

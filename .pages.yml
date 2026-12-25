@@ -10,6 +10,11 @@ settings:
 content:
   # ========================================================================
   # CONTENT — Day-to-day updates (events, statements, photos, campaigns)
+  # Note: Category/organiser filter tabs are FIXED here so dropdowns always
+  # match the tabs shown on the site. Ask a developer to add a new category.
+  # Note on photo uploads: Pages CMS commits raw files directly to GitHub
+  # BEFORE any build runs. Turn off camera location or strip EXIF/GPS before
+  # uploading (for example via a screenshot or WhatsApp/Signal forward).
   # ========================================================================
   - name: events
     label: "Content — Events calendar"
@@ -19,7 +24,7 @@ content:
     fields:
       - name: items
         label: "Upcoming & past events"
-        description: "Add, edit, drag to reorder, or hide events. Leave 'Show on website' off to save as a draft."
+        description: "Add, edit, drag to reorder, or hide events. Leave 'Show on website' off to save as a draft. Organiser tabs are fixed (SFI JNU, JNUSU, RoSC, Dastak)."
         type: object
         list:
           collapsible:
@@ -81,21 +86,6 @@ content:
           - name: description
             label: "Short description"
             type: text
-      - name: organisers
-        label: "Organiser filter tabs"
-        type: object
-        list: true
-        fields:
-          - name: id
-            type: string
-            hidden: true
-          - name: label
-            label: "Tab name"
-            type: string
-          - name: visible
-            label: "Show tab"
-            type: boolean
-            default: true
       - name: allFilterLabel
         label: "'All' tab label"
         type: string
@@ -117,7 +107,7 @@ content:
     fields:
       - name: items
         label: "Statements, pamphlets & notes"
-        description: "Add, edit, reorder, or save drafts by turning off 'Show on website'."
+        description: "Add, edit, reorder, or save drafts by turning off 'Show on website'. Categories are fixed (Statement, Education, Primer)."
         type: object
         list:
           collapsible:
@@ -126,6 +116,9 @@ content:
         fields:
           - name: id
             type: string
+            hidden: true
+          - name: includeContactNote
+            type: boolean
             hidden: true
           - name: visible
             label: "Show on website"
@@ -150,7 +143,7 @@ content:
             type: text
           - name: imageSrc
             label: "Poster or scan (optional)"
-            description: "Large phone photos are resized automatically when the site builds."
+            description: "Privacy: Pages CMS commits raw files to GitHub before building. Strip GPS/location metadata before uploading (e.g. screenshot or WhatsApp/Signal copy)."
             type: image
           - name: body
             label: "Full text paragraphs"
@@ -162,24 +155,6 @@ content:
           - name: externalLabel
             label: "Link button text (optional)"
             type: string
-          - name: includeContactNote
-            type: boolean
-            hidden: true
-      - name: topics
-        label: "Category filter tabs"
-        type: object
-        list: true
-        fields:
-          - name: id
-            type: string
-            hidden: true
-          - name: label
-            label: "Tab name"
-            type: string
-          - name: visible
-            label: "Show tab"
-            type: boolean
-            default: true
 
   - name: gallery
     label: "Content — Photos & posters"
@@ -189,7 +164,7 @@ content:
     fields:
       - name: items
         label: "Gallery items"
-        description: "Drag to reorder. Uploaded photos are resized, compressed, and stripped of GPS data at build time."
+        description: "Drag to reorder. Categories are fixed (Marches, Events, Statements, Posters). Privacy: strip GPS/location metadata before uploading — Pages CMS commits raw bytes to GitHub before the build runs."
         type: object
         list:
           collapsible:
@@ -202,6 +177,7 @@ content:
             default: true
           - name: src
             label: "Photo or poster"
+            description: "Remove camera GPS/EXIF metadata before uploading (e.g. screenshot or WhatsApp/Signal copy). Builds fail if uploaded files contain raw EXIF metadata."
             type: image
             required: true
           - name: category
@@ -235,21 +211,6 @@ content:
           - name: linkLabel
             label: "Link button text (optional)"
             type: string
-      - name: categories
-        label: "Gallery filter tabs"
-        type: object
-        list: true
-        fields:
-          - name: id
-            type: string
-            hidden: true
-          - name: label
-            label: "Tab name"
-            type: string
-          - name: visible
-            label: "Show tab"
-            type: boolean
-            default: true
 
   - name: campaigns
     label: "Content — Campaigns & demands"
@@ -259,7 +220,7 @@ content:
     fields:
       - name: items
         label: "Campaigns"
-        description: "Add, edit, drag to reorder, or hide campaigns."
+        description: "Add, edit, drag to reorder, or hide campaigns. Topics are fixed (Welfare, Academics, Social Justice, Culture)."
         type: object
         list:
           collapsible:
@@ -288,7 +249,8 @@ content:
                 - name: culture
                   label: Culture
           - name: thumb
-            label: "Thumbnail photo"
+            label: "Thumbnail photo (optional)"
+            description: "Privacy: strip GPS/location metadata before uploading."
             type: image
           - name: title
             label: "Campaign title"
@@ -301,24 +263,6 @@ content:
             label: "List of demands"
             type: text
             list: true
-      - name: categories
-        label: "Topic filter tabs"
-        type: object
-        list: true
-        fields:
-          - name: id
-            type: string
-            hidden: true
-          - name: label
-            label: "Short tab name"
-            type: string
-          - name: fullLabel
-            label: "Full label on card"
-            type: string
-          - name: visible
-            label: "Show tab"
-            type: boolean
-            default: true
 
   - name: collectives
     label: "Content — Collectives (RoSC & Dastak)"
@@ -328,6 +272,7 @@ content:
     fields:
       - name: items
         label: "Collectives"
+        description: "Add, edit, reorder, or hide collectives. Light/dark card colours alternate automatically."
         type: object
         list:
           collapsible:
@@ -335,15 +280,6 @@ content:
             summary: "{fields.name}"
         fields:
           - name: id
-            type: string
-            hidden: true
-          - name: theme
-            type: string
-            hidden: true
-          - name: eventsFilter
-            type: string
-            hidden: true
-          - name: eventsHref
             type: string
             hidden: true
           - name: visible
@@ -364,7 +300,8 @@ content:
             label: "Follower note (include date if known)"
             type: string
           - name: logoSrc
-            label: "Logo"
+            label: "Logo (optional)"
+            description: "Privacy: strip GPS/location metadata before uploading."
             type: image
           - name: logoAlt
             label: "Logo description"
@@ -390,8 +327,23 @@ content:
             label: "Follow link"
             type: string
           - name: eventsLabel
-            label: "Events button label"
+            label: "Events button label (optional)"
             type: string
+          - name: eventsFilter
+            label: "Filter calendar by organiser (optional)"
+            type: select
+            options:
+              values:
+                - name: ""
+                  label: None (hide button)
+                - name: SFI
+                  label: SFI JNU
+                - name: JNUSU
+                  label: JNUSU
+                - name: RoSC
+                  label: RoSC
+                - name: Dastak
+                  label: Dastak
 
   - name: history
     label: "Content — History timeline"
@@ -466,7 +418,8 @@ content:
             label: "Theme label"
             type: string
           - name: filterLabel
-            label: "Filter button label"
+            label: "Filter button label (optional)"
+            description: "Defaults to 'Year · Theme' if left blank."
             type: string
           - name: statValue
             label: "Sidebar highlight"
@@ -565,6 +518,7 @@ content:
             type: boolean
           - name: image
             label: "Hero photo"
+            description: "Privacy: strip GPS/location metadata before uploading."
             type: image
             required: true
           - name: imageAlt
@@ -605,6 +559,7 @@ content:
             hidden: true
           - name: image
             label: "Banner image"
+            description: "Privacy: strip GPS/location metadata before uploading."
             type: image
           - name: alt
             label: "Image description"
@@ -655,7 +610,8 @@ content:
             type: string
             list: true
           - name: image
-            label: "Side photo"
+            label: "Side photo (optional)"
+            description: "Privacy: strip GPS/location metadata before uploading."
             type: image
           - name: imageAlt
             label: "Photo description"
@@ -709,6 +665,7 @@ content:
         default: true
       - name: items
         label: "Numbers"
+        description: "The count-up animation is derived automatically from the value you type (e.g. '99K+', '21.5K+', '1,200', '1970')."
         type: object
         list: true
         fields:
@@ -719,24 +676,14 @@ content:
           - name: value
             label: "Displayed value (e.g. 99K+)"
             type: string
+            required: true
           - name: label
             label: "Label"
             type: string
+            required: true
           - name: url
             label: "Link (optional)"
             type: string
-          - name: countTarget
-            type: number
-            hidden: true
-          - name: decimals
-            type: number
-            hidden: true
-          - name: suffix
-            type: string
-            hidden: true
-          - name: plain
-            type: boolean
-            hidden: true
 
   - name: ticker
     label: "Home — Scrolling slogan strip"
@@ -760,6 +707,7 @@ content:
           - name: text
             label: "Slogan text"
             type: string
+            required: true
           - name: script
             label: "Font style"
             type: select
@@ -805,18 +753,21 @@ content:
         type: string
       - name: emblemSrc
         label: "Unit logo"
+        description: "Privacy: strip GPS/location metadata before uploading."
         type: image
       - name: emblemAlt
         label: "Logo description"
         type: string
       - name: bannerSrc
         label: "Main banner photo"
+        description: "Privacy: strip GPS/location metadata before uploading."
         type: image
       - name: bannerAlt
         label: "Banner description"
         type: string
       - name: membershipPosterSrc
         label: "Membership poster"
+        description: "Privacy: strip GPS/location metadata before uploading."
         type: image
       - name: membershipPosterAlt
         label: "Membership poster description"
@@ -863,13 +814,10 @@ content:
         type: string
       - name: officeBearers
         label: "Office bearers"
-        description: "Updates everywhere automatically (header menu, membership section, contact desk)."
+        description: "Updates everywhere automatically. Tap-to-call and copy values are generated from the Phone field."
         type: object
         list: true
         fields:
-          - name: id
-            type: string
-            hidden: true
           - name: visible
             label: "Show on website"
             type: boolean
@@ -877,24 +825,23 @@ content:
           - name: role
             label: "Role (e.g. President, Secretary)"
             type: string
+            required: true
           - name: name
             label: "Name"
             type: string
+            required: true
           - name: phone
-            label: "Phone number (display)"
+            label: "Phone number"
+            description: "Example: +91 89027 38022"
             type: string
-          - name: phoneHref
-            label: "Phone number (for tap-to-call, no spaces)"
-            type: string
+            required: true
       - name: socialChannels
         label: "Social media channels"
+        description: "Icons are chosen automatically from the link (Instagram, Facebook, X, YouTube, WhatsApp, or generic globe)."
         type: object
         list: true
         fields:
           - name: id
-            type: string
-            hidden: true
-          - name: icon
             type: string
             hidden: true
           - name: visible
@@ -904,18 +851,20 @@ content:
           - name: name
             label: "Platform name"
             type: string
+            required: true
           - name: handle
-            label: "Handle"
+            label: "Handle (optional)"
             type: string
           - name: directoryMeta
-            label: "Short line under platform name"
+            label: "Short line under platform name (optional)"
             type: string
           - name: footerLabel
-            label: "Footer link text"
+            label: "Footer link text (optional)"
             type: string
           - name: url
             label: "Profile or channel link"
             type: string
+            required: true
 
   - name: sections
     label: "Site — Section order & headings"
@@ -925,7 +874,7 @@ content:
     fields:
       - name: order
         label: "Page sections"
-        description: "Drag to reorder sections on the home page, or turn off 'Show on website' to hide a section."
+        description: "Drag to reorder or turn off 'Show on website' to hide a section. Do not add blank sections (new section layouts need a developer)."
         type: object
         list:
           collapsible:
@@ -1240,6 +1189,12 @@ content:
     path: content/ui.json
     format: json
     fields:
+      - name: copyPhoneLabel
+        label: "Copy phone button text"
+        type: string
+      - name: copyPhoneShortLabel
+        label: "Short copy phone button text"
+        type: string
       - name: lightbox
         label: "Image viewer buttons"
         type: object

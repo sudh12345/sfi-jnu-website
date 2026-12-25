@@ -30,9 +30,16 @@ The `gh-pages` branch is **not deleted**. To roll back to the previous live site
    - **Home:** Hero banner, About tabs, Unit charter popup, Follower numbers, Scrolling slogan strip
    - **Site:** Unit info & main images, Contacts & social links, Section order & headings, Navigation menu, Footer, Privacy page
    - **Settings:** Search & link previews, Colours & fonts, Button & popup labels
-4. Technical fields (`id`, `icon`, `script`, `useBannerSetting`, `countTarget`, etc.) are hidden. Events use a **date picker** and optional `HH:MM` time — slug IDs and UTC `.ics` calendar fields are computed automatically during build (`src/lib/normalize.js`).
-5. Photos uploaded through Pages CMS are stored in `assets/uploads/`, and `scripts/optimize-images.mjs` automatically resizes images wider than `1600px`, compresses them, auto-orients phone photos, and **strips EXIF/GPS metadata** into `_site/assets/uploads/`.
-6. `scripts/validate-content.mjs` runs before every build. Any bad date, missing image, unsafe URL, invalid colour, or broken JSON **aborts the build so the old live site stays online**.
+4. Technical fields (`id`, `panoramic`, `useBannerSetting`, `includeOfficeBearers`, `includeContactNote`, `useSocialChannels`, `anchor`, SEO boilerplate) are hidden.
+   - **Stats** derive count-up animation directly from the visible `value` string (no hidden `countTarget`/`decimals`/`suffix`/`plain`).
+   - **Contacts** derive `tel:` links and copy values directly from the single `phone` field (no hidden `phoneHref`), and social icons are inferred from the URL.
+   - **Categories are fixed** in `.pages.yml` dropdowns (editable tab lists were removed from the CMS so dropdowns always match the site filter tabs; adding a new category requires updating both JSON and `.pages.yml`).
+   - **Events** use a **date picker** and optional `HH:MM` time — slug IDs and UTC `.ics` calendar fields are computed automatically during build (`src/lib/normalize.js`).
+5. **Photo uploads & EXIF/GPS privacy:** Pages CMS commits raw uploaded bytes directly to `assets/uploads/` **before** any build runs — it cannot strip EXIF/GPS before committing to a public GitHub repo. As defense in depth:
+   - `scripts/validate-content.mjs` **fails the build** if any file in `assets/uploads/` contains raw EXIF/GPS metadata.
+   - `scripts/optimize-images.mjs` resizes images wider than `1600px`, compresses them, auto-orients them, and strips EXIF/GPS inside `_site/assets/uploads/`.
+   - Editors should disable camera location or upload a screenshot / WhatsApp / Signal copy so geotagged bytes never enter public git history (or move to a private repo if a hard guarantee is required).
+6. `scripts/validate-content.mjs` runs before every build. Any bad date, missing image, unsafe URL, invalid colour, incomplete phone, raw EXIF upload, or broken JSON **aborts the build so the old live site stays online**.
 
 ## 4. Old (`main`) vs New (Eleventy) Comparison
 Screenshots stored in `docs/screenshots/`:

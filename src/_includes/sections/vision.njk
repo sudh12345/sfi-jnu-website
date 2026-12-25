@@ -41,7 +41,7 @@
             <ul class="clean-list">
               {%- if tab.includeOfficeBearers %}
                 {%- for ob in contacts.officeBearers | visibleItems %}
-                <li>{{ ob.role }}: {{ ob.name }} &mdash; <a class="inline-link-dark" href="tel:{{ ob.phoneHref }}">{{ ob.phone }}</a></li>
+                <li>{{ ob.role }}: {{ ob.name }} &mdash; <a class="inline-link-dark" href="tel:{{ ob.phone | telHref }}">{{ ob.phone }}</a></li>
                 {%- endfor %}
               {%- endif %}
               {%- for bullet in tab.bullets %}
@@ -49,10 +49,12 @@
               {%- endfor %}
             </ul>
           </div>
-          <figure class="panel-figure" data-inspect-src="{{ tab.image }}" role="button" tabindex="0" aria-label="{{ tab.inspectAriaLabel }}">
-            <img src="{{ tab.image }}" alt="{{ tab.imageAlt }}" />
-            <figcaption><span>{{ tab.caption }}</span><span>{{ tab.zoomLabel }}</span></figcaption>
+          {%- if tab.image %}
+          <figure class="panel-figure" data-inspect-src="{{ tab.image }}" role="button" tabindex="0" aria-label="{{ tab.inspectAriaLabel or tab.caption or tab.title }}">
+            <img src="{{ tab.image }}" alt="{{ tab.imageAlt or tab.title }}" />
+            <figcaption><span>{{ tab.caption or tab.title }}</span><span>{{ tab.zoomLabel or "Zoom +" }}</span></figcaption>
           </figure>
+          {%- endif %}
         </div>
       </div>
       {%- endfor %}

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import sharp from "sharp";
 
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, "content");
@@ -212,6 +213,15 @@ if (data["contacts.json"]) {
   if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) {
     err(f, `"email" (${c.email}) does not look like a valid email address.`);
   }
+  (c.officeBearers || []).forEach((ob, i) => {
+    if (!isNonEmptyString(ob.name)) err(f, `officeBearers[${i}]: name is required.`);
+    if (ob.phone) {
+      const digits = String(ob.phone).replace(/\D/g, "");
+      if (digits.length < 7) {
+        err(f, `officeBearers[${i}] ("${ob.name}"): phone number "${ob.phone}" looks incomplete.`);
+      }
+    }
+  });
   (c.socialChannels || []).forEach((ch, i) => {
     if (!isNonEmptyString(ch.name)) err(f, `socialChannels[${i}]: name is required.`);
     checkSafeUrl(f, `socialChannels[${i}].url`, ch.url);
@@ -226,7 +236,7 @@ if (data["about.json"]) {
   (a.tabs || []).forEach((tab, i) => {
     if (!isNonEmptyString(tab.label)) err(f, `tabs[${i}]: tab label is required.`);
     if (!isNonEmptyString(tab.title)) err(f, `tabs[${i}]: tab title is required.`);
-    checkLocalImage(f, `tabs[${i}].image`, tab.image);
+    checkLocalImage(f, `tabs[${i}].image`, tab.image, { allowEmpty: true });
   });
 }
 
@@ -268,7 +278,7 @@ if (data["collectives.json"]) {
   const f = "collectives.json";
   (data[f].items || []).forEach((item, i) => {
     if (!isNonEmptyString(item.name)) err(f, `items[${i}]: name is required.`);
-    checkLocalImage(f, `items[${i}].logoSrc`, item.logoSrc);
+    checkLocalImage(f, `items[${i}].logoSrc`, item.logoSrc, { allowEmpty: true });
     checkSafeUrl(f, `items[${i}].followUrl`, item.followUrl, { allowEmpty: true });
   });
 }
@@ -331,6 +341,31 @@ if (data["history.json"]) {
       }
     });
   });
+}
+
+// 15. Check uploaded images in assets/uploads/ for raw EXIF/GPS metadata
+const UPLOADS_DIR = path.join(ROOT, "assets", "uploads");
+if (fs.existsSync(UPLOADS_DIR)) {
+  const uploadFiles = fs.readdirSync(UPLOADS_DIR, { withFileTypes: true })
+    .filter((d) => d.isFile() && /\.(jpe?g|png|webp|tiff?)$/i.test(d.name))
+    .map((d) => path.join(UPLOADS_DIR, d.name));
+
+  for (const fp of uploadFiles) {
+    try {
+      const meta = await sharp(fp).metadata();
+      if (meta.exif && meta.exif.length > 0) {
+        const rel = path.relative(ROOT, fp);
+        err(
+          rel,
+          "contains camera EXIF/GPS metadata in the git repo. " +
+          "Strip location/metadata before uploading (Pages CMS commits raw bytes directly to GitHub). " +
+          "If this repo is public, removing the file later does not remove it from git history unless history is rewritten."
+        );
+      }
+    } catch (e) {
+      err(path.relative(ROOT, fp), `could not read image file — ${e.message}`);
+    }
+  }
 }
 
 // Output results

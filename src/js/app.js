@@ -250,23 +250,42 @@
   startHeroAuto();
 
   /* ---------------- Count-Up Stats & Scroll Reveal ---------------- */
+  function parseStatText(raw) {
+    const str = String(raw || "").trim();
+    const m = str.match(/^([^0-9]*)([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(.*)$/);
+    if (!m) return null;
+    const prefix = m[1];
+    const numStr = m[2];
+    const suffix = m[3];
+    const target = parseFloat(numStr.replace(/,/g, ""));
+    if (Number.isNaN(target)) return null;
+    const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
+    const useCommas = numStr.includes(",");
+    const isYear = !prefix && !suffix && decimals === 0 && target >= 1900 && target <= 2100;
+    return { raw: str, prefix, target, decimals, useCommas, suffix, isYear };
+  }
+
+  function formatStatNum(val, parsed) {
+    const fixed = parsed.decimals > 0 ? val.toFixed(parsed.decimals) : String(Math.round(val));
+    if (!parsed.useCommas) return fixed;
+    const [intPart, fracPart] = fixed.split(".");
+    const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return fracPart !== undefined ? `${withCommas}.${fracPart}` : withCommas;
+  }
+
   function animateCounter(el) {
-    const target = parseFloat(el.dataset.countTarget);
-    const decimals = Number(el.dataset.countDecimals || 0);
-    const suffix = el.dataset.countSuffix || "";
-    const plain = el.dataset.countPlain === "true";
-    if (Number.isNaN(target) || prefersReduced) {
-      el.textContent = (plain ? Math.round(target) : target.toFixed(decimals)) + suffix;
-      return;
-    }
-    const start = plain ? Math.max(0, target - 70) : 0;
+    const parsed = parseStatText(el.textContent);
+    if (!parsed || prefersReduced) return;
+    const start = parsed.isYear ? Math.max(0, parsed.target - 70) : 0;
     const duration = 1100;
     const t0 = performance.now();
     function tick(now) {
       const p = Math.min(1, (now - t0) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
-      const val = start + (target - start) * eased;
-      el.textContent = (plain ? Math.round(val) : val.toFixed(decimals)) + suffix;
+      const val = start + (parsed.target - start) * eased;
+      el.textContent = p >= 1
+        ? parsed.raw
+        : `${parsed.prefix}${formatStatNum(val, parsed)}${parsed.suffix}`;
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -281,7 +300,7 @@
         }
       });
     }, { threshold: 0.4 });
-    $$("[data-count-target]").forEach((el) => counterObserver.observe(el));
+    $$("[data-count-value]").forEach((el) => counterObserver.observe(el));
   }
 
   if (!prefersReduced && "IntersectionObserver" in window) {
@@ -684,7 +703,8 @@
     lightboxImg.alt = item.title || "";
     lightboxTitle.textContent = item.title || "";
     lightboxCaption.textContent = item.caption || "";
-    lightboxCounter.textContent = `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(activeGalleryItems.length).padStart(2, "0")} · ${item.tag || ""}`;
+    const countText = `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(activeGalleryItems.length).padStart(2, "0")}`;
+    lightboxCounter.textContent = item.tag ? `${countText} · ${item.tag}` : countText;
     lightboxDownload.href = item.src;
     lightboxDownload.download = item.src.split("/").pop();
     if (item.url) {

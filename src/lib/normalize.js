@@ -10,6 +10,39 @@ function slugify(str) {
     .slice(0, 64) || "item";
 }
 
+function telHref(phone) {
+  if (!phone) return "";
+  return String(phone).replace(/[^+\d]/g, "");
+}
+
+function parseStatValue(rawValue) {
+  const str = String(rawValue || "").trim();
+  const m = str.match(/^([^0-9]*)([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(.*)$/);
+  if (!m) {
+    return { animatable: false, raw: str };
+  }
+  const prefix = m[1];
+  const numStr = m[2];
+  const suffix = m[3];
+  const target = parseFloat(numStr.replace(/,/g, ""));
+  if (Number.isNaN(target)) {
+    return { animatable: false, raw: str };
+  }
+  const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
+  const useCommas = numStr.includes(",");
+  const isYear = !prefix && !suffix && decimals === 0 && target >= 1900 && target <= 2100;
+  return {
+    animatable: true,
+    raw: str,
+    prefix,
+    target,
+    decimals,
+    useCommas,
+    suffix,
+    isYear,
+  };
+}
+
 function toIcsUtc(dateStr, timeStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = (timeStr || "16:00").split(":").map(Number);
@@ -91,10 +124,25 @@ function ensureSlugIds(items, prefix = "item") {
   });
 }
 
+function inferSocialIcon(channel) {
+  if (!channel) return "link";
+  if (channel.icon) return channel.icon;
+  const hay = `${channel.url || ""} ${channel.name || ""}`.toLowerCase();
+  if (hay.includes("instagram.com") || hay.includes("instagram")) return "instagram";
+  if (hay.includes("facebook.com") || hay.includes("facebook")) return "facebook";
+  if (hay.includes("x.com") || hay.includes("twitter.com") || hay.trim() === "x") return "x";
+  if (hay.includes("youtube.com") || hay.includes("youtu.be") || hay.includes("youtube")) return "youtube";
+  if (hay.includes("whatsapp.com") || hay.includes("wa.me") || hay.includes("whatsapp")) return "whatsapp";
+  return "link";
+}
+
 module.exports = {
   slugify,
+  telHref,
+  parseStatValue,
   toIcsUtc,
   formatTime12h,
   normalizeEvent,
   ensureSlugIds,
+  inferSocialIcon,
 };

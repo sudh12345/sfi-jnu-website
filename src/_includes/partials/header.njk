@@ -39,7 +39,7 @@
       <p>{{ navigation.drawerMeta.description }}</p>
       <p>
         {%- for ob in contacts.officeBearers | visibleItems %}
-        <strong>{{ ob.role }} ({{ ob.name }}):</strong> <a class="inline-link-light" href="tel:{{ ob.phoneHref }}">{{ ob.phone }}</a><br />
+        <strong>{{ ob.role }} ({{ ob.name }}):</strong> <a class="inline-link-light" href="tel:{{ ob.phone | telHref }}">{{ ob.phone }}</a><br />
         {%- endfor %}
         <strong>{{ contacts.emailLabel }}:</strong> <a class="inline-link-light" href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>
       </p>
@@ -47,7 +47,7 @@
       <div class="drawer-socials">
         <a href="{{ site.membershipUrl }}" target="_blank" rel="noopener noreferrer">{{ navigation.drawerMeta.joinLinkLabel }}</a>
         {%- for ch in contacts.socialChannels | visibleItems %}
-        <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel }}</a>
+        <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel or (ch.name + " ↗") }}</a>
         {%- endfor %}
       </div>
     </div>

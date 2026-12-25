@@ -18,14 +18,16 @@
     <div class="campaign-grid reveal" id="campaign-grid">
       {%- for c in visibleItems %}
       {% set catLabel = campaigns.categories | categoryLabel(c.category, true) %}
-      {% set dCount = c.details | length %}
+      {% set dCount = (c.details or []) | length %}
       <article class="campaign-card" data-category="{{ c.category }}" data-campaign-id="{{ c.id }}">
         <div>
           <div class="card-head">
             <span class="card-index">{{ loop.index | pad2 }}</span>
+            {%- if c.thumb %}
             <div class="card-evidence-thumb" title="{{ campaigns.thumbTitle }}">
               <img src="{{ c.thumb }}" alt="" />
             </div>
+            {%- endif %}
           </div>
           <span class="card-category">{{ catLabel }}</span>
           <h3>{{ c.title }}</h3>

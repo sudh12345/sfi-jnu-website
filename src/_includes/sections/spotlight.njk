@@ -16,10 +16,11 @@
 
         <dl class="contact-ledger">
           {%- for ob in contacts.officeBearers | visibleItems %}
+          {% set obTel = ob.phone | telHref %}
           <div class="contact-ledger-cell">
             <dt>{{ ob.role }}</dt>
-            <dd><span>{{ ob.name }}</span><br /><a class="inline-link-light" href="tel:{{ ob.phoneHref }}">{{ ob.phone }}</a></dd>
-            <button class="copy-mini" type="button" data-copy="{{ ob.phoneHref }}" data-copy-label="{{ ob.name }}{{ ui.phoneSuffix }}">{{ ob.copyButtonLabel }} &#10697;</button>
+            <dd><span>{{ ob.name }}</span><br /><a class="inline-link-light" href="tel:{{ obTel }}">{{ ob.phone }}</a></dd>
+            <button class="copy-mini" type="button" data-copy="{{ obTel }}" data-copy-label="{{ ob.name }}{{ ui.phoneSuffix }}">{{ ob.copyButtonLabel or ui.copyPhoneLabel }} &#10697;</button>
           </div>
           {%- endfor %}
           <div class="contact-ledger-cell">

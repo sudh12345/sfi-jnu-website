@@ -9,18 +9,19 @@
         {%- for ch in contacts.socialChannels | visibleItems %}
         <a class="channel-row" href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">
           <strong>{{ ch.name }}</strong>
-          <span>{{ ch.directoryMeta }}</span>
+          <span>{{ ch.directoryMeta or ((ch.handle + " ↗") if ch.handle else ch.url) }}</span>
         </a>
         {%- endfor %}
       </div>
 
       <div class="desk-grid">
         {%- for ob in contacts.officeBearers | visibleItems %}
+        {% set obTel = ob.phone | telHref %}
         <div class="desk-cell">
           <span class="desk-label">{{ ob.role }}</span>
           <strong>{{ ob.name }}</strong>
-          <a class="inline-link-light mono" style="font-size:0.84rem;" href="tel:{{ ob.phoneHref }}">{{ ob.phone }}</a>
-          <button class="copy-mini" type="button" data-copy="{{ ob.phoneHref }}" data-copy-label="{{ ob.name }}{{ ui.phoneSuffix }}">{{ ob.deskCopyButtonLabel }} &#10697;</button>
+          <a class="inline-link-light mono" style="font-size:0.84rem;" href="tel:{{ obTel }}">{{ ob.phone }}</a>
+          <button class="copy-mini" type="button" data-copy="{{ obTel }}" data-copy-label="{{ ob.name }}{{ ui.phoneSuffix }}">{{ ob.deskCopyButtonLabel or ui.copyPhoneShortLabel }} &#10697;</button>
         </div>
         {%- endfor %}
         <div class="desk-cell desk-cell--full">

@@ -1,6 +1,11 @@
 const fs = require("fs");
 const path = require("path");
-const { normalizeEvent, ensureSlugIds } = require("./src/lib/normalize");
+const {
+  normalizeEvent,
+  ensureSlugIds,
+  telHref,
+  inferSocialIcon,
+} = require("./src/lib/normalize");
 
 module.exports = function (eleventyConfig) {
   // Static asset passthrough
@@ -8,7 +13,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "styles.css": "styles.css" });
   eleventyConfig.addPassthroughCopy({ "src/js/app.js": "app.js" });
 
-  // Keep legacy admin files accessible in _site until Phase 2 test passes
+  // Keep legacy admin files accessible in _site until live Pages CMS test passes
   if (fs.existsSync(path.join(__dirname, "admin.html"))) {
     eleventyConfig.addPassthroughCopy({ "admin.html": "admin.html" });
     eleventyConfig.addPassthroughCopy({ "admin.css": "admin.css" });
@@ -35,9 +40,10 @@ module.exports = function (eleventyConfig) {
     return ensureSlugIds(arr, prefix || "item");
   });
 
-  eleventyConfig.addFilter("pad2", (num) => {
-    return String(num).padStart(2, "0");
-  });
+  eleventyConfig.addFilter("telHref", (phone) => telHref(phone));
+  eleventyConfig.addFilter("inferSocialIcon", (ch) => inferSocialIcon(ch));
+
+  eleventyConfig.addFilter("pad2", (num) => String(num).padStart(2, "0"));
 
   eleventyConfig.addFilter("replaceToken", (str, token, value) => {
     if (typeof str !== "string") return "";
