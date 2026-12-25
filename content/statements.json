@@ -25,6 +25,102 @@
   "defaultJumpLabel": "Open page",
   "items": [
     {
+      "id": "st-phd-roster-2025-26",
+      "publishDate": "2026-12-07",
+      "date": "7 Dec 2026",
+      "topic": "Statement",
+      "title": "Reservation Roster Analysis — JNU PhD Prospectus 2025–26 (Phase I)",
+      "summary": "Analysis of SC and ST seat shortfalls and vacancies in Phase I of the 2025–26 PhD admission cycle.",
+      "imageSrc": "assets/uploads/ig-phd-roster-2025-26-2026-12-07.jpg",
+      "body": [
+        "PhD Prospectus 2025–26 (Phase I Monsoon Semester) advertised 964 seats in total, with 781 filled. According to the tables published by @sfijnuunit, advertised SC seats were 9 short and ST seats were 3 short of statutory reservation norms.",
+        "The post further cites JNU's own data showing 127 seats offered under 15% SC reservation (102 filled, 25 vacant) and 54 seats offered under the 7.5% ST quota."
+      ],
+      "externalUrl": "https://www.instagram.com/p/DgopKpfmJr_/",
+      "externalLabel": "Open on Instagram ↗",
+      "visible": true
+    },
+    {
+      "id": "st-bhopal-2026",
+      "publishDate": "2026-12-04",
+      "date": "4 Dec 2026",
+      "topic": "Statement",
+      "title": "Remembering the Bhopal Gas Tragedy (December 2–3, 1984)",
+      "summary": "SFI JNU remembrance of the Union Carbide gas leak in Bhopal and ongoing struggle for accountability and remediation.",
+      "imageSrc": "assets/uploads/ig-bhopal-remembrance-2026-12-04.jpg",
+      "body": [
+        "SFI JNU remembered the more than 20,000 lives lost on the night of December 2–3, 1984, in the methyl isocyanate gas leak at the Union Carbide plant in Bhopal.",
+        "Forty-two years later, survivors and subsequent generations continue to deal with chronic illness, uncleaned toxic waste, and contaminated groundwater. SFI JNU reiterated solidarity with survivors demanding accountability and site remediation."
+      ],
+      "externalUrl": "https://www.instagram.com/p/DghETZtB5fq/",
+      "externalLabel": "Open on Instagram ↗",
+      "visible": true
+    },
+    {
+      "id": "st-thiruparankundram-2026",
+      "publishDate": "2026-11-28",
+      "date": "28 Nov 2026",
+      "topic": "Statement",
+      "title": "Statement on Thiruparankundram Deepam Directions",
+      "summary": "SFI JNU statement on the Supreme Court directions regarding the Thiruparankundram Deepam controversy in Tamil Nadu.",
+      "imageSrc": "assets/uploads/ig-thiruparankundram-2026-11-28.jpg",
+      "body": [
+        "SFI JNU condemned the Supreme Court's directions permitting and enforcing the lighting of the ceremonial lamp at the disputed Deepathoon pillar near the Sikandar Badusha Dargah, arguing it undermines secularism, communal harmony, and constitutional coexistence.",
+        "The statement called upon students and youth to stand united against communal mobilisation and defend the Constitution's spirit of fraternity."
+      ],
+      "externalUrl": "https://www.instagram.com/p/DgRxkxEIF3F/",
+      "externalLabel": "Open on Instagram ↗",
+      "visible": true
+    },
+    {
+      "id": "st-sss-vending-2026",
+      "publishDate": "2026-11-27",
+      "date": "27 Nov 2026",
+      "topic": "Statement",
+      "title": "SSS Council Demands Functional Sanitary Napkin Vending Machines",
+      "summary": "Memorandum and signature campaign submitted to the Dean, SSS on 20 November 2026 for working vending machines.",
+      "imageSrc": "assets/uploads/ig-sss-vending-machines-2026-11-27.jpg",
+      "body": [
+        "Following a signature campaign, the SSS Council submitted a memorandum to the Dean, SSS on 20 November 2026 demanding repair of non-functional sanitary napkin vending machines and installation of additional machines across SSS.",
+        "Signed by Utsa (SSS Convenor) and Ajit, Nandani, and Pakiz (SSS Councillors)."
+      ],
+      "externalUrl": "https://www.instagram.com/p/DgPR7DuIeTG/",
+      "externalLabel": "Open on Instagram ↗",
+      "visible": true
+    },
+    {
+      "id": "st-sss1-sewage-2026",
+      "publishDate": "2026-11-25",
+      "date": "25 Nov 2026",
+      "topic": "Statement",
+      "title": "Sewage Water Cleared Around SSS-I Building",
+      "summary": "Update following SFI JNU's 5 November 2026 memorandum to the Dean, SSS regarding stagnant wastewater.",
+      "imageSrc": "assets/uploads/ig-sss1-sewage-cleared-2026-11-25.jpg",
+      "body": [
+        "SFI JNU submitted a memorandum to the Dean, SSS on 5 November 2026 seeking urgent clearance of severe sewage water accumulation around the SSS-I building.",
+        "Following the intervention, the stagnant water was cleared and the walkways made safe; the unit stated it will continue monitoring the area."
+      ],
+      "externalUrl": "https://www.instagram.com/p/DgJot8oBxM-/",
+      "externalLabel": "Open on Instagram ↗",
+      "visible": true
+    },
+    {
+      "id": "st-siang-dam-2026",
+      "publishDate": "2026-11-16",
+      "date": "16 Nov 2026",
+      "topic": "Education",
+      "title": "SFI Opposes the Siang Upper Multipurpose Project",
+      "summary": "Solidarity statement with the Adi and other indigenous communities resisting the proposed 11,000–12,000 MW hydropower project.",
+      "imageSrc": "assets/uploads/ig-siang-dam-2026-11-16.jpg",
+      "body": [
+        "SFI opposed the proposed Siang Upper Multipurpose Project — an 11,000 to 12,000 MW hydropower and storage scheme on the Siang river — standing in solidarity with Adi and other indigenous communities resisting displacement and ecological damage.",
+        "The statement criticised militarised survey deployments and the lack of community consent."
+      ],
+      "externalUrl": "https://www.instagram.com/p/DfzFqtDinb_/",
+      "externalLabel": "Open on Instagram ↗",
+      "visible": true
+    },
+    {
       "id": "st-56-years",
       "date": "1966–2026",
       "topic": "Education",
@@ -97,10 +193,10 @@
       "body": [
         "SFI JNU submitted a written memorandum to the CHS Chairperson requesting a functional microphone and repair of the malfunctioning smart board in SSS-3 Room No. 334 to improve audibility and teaching accessibility."
       ],
-      "externalUrl": "https://www.facebook.com/sfijnuunit/",
-      "externalLabel": "Visit SFI JNU on Facebook ↗",
+      "externalUrl": "https://www.instagram.com/p/DgfnBuJvxw0/",
+      "externalLabel": "Open on Instagram ↗",
       "visible": true,
-      "publishDate": ""
+      "publishDate": "2026-12-03"
     },
     {
       "id": "st-01",

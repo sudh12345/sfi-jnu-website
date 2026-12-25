@@ -30,13 +30,93 @@
   "inspectAriaPrefix": "Open image:",
   "items": [
     {
+      "src": "assets/uploads/ig-phd-seats-timeline-2026-12-09.jpg",
+      "category": "statements",
+      "tag": "Timeline · 09 Dec 2026",
+      "title": "Timeline of JNUSU’s Struggle for Missing PhD Seats",
+      "caption": "Carousel from @sfijnuunit tracing the struggle for missing PhD seats.",
+      "url": "https://www.instagram.com/p/DguQ-DqiNQu/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/uploads/ig-phd-roster-2025-26-2026-12-07.jpg",
+      "category": "statements",
+      "tag": "Data · 07 Dec 2026",
+      "title": "Reservation Roster Analysis — PhD Prospectus 2025–26",
+      "caption": "Data from @sfijnuunit on SC/ST seats advertised and left vacant in PhD Prospectus 2025–26 (Phase I).",
+      "url": "https://www.instagram.com/p/DgopKpfmJr_/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/uploads/ig-bhopal-remembrance-2026-12-04.jpg",
+      "category": "posters",
+      "tag": "Remembrance · 04 Dec 2026",
+      "title": "Remembering the Bhopal Gas Tragedy (1984)",
+      "caption": "SFI JNU remembrance of the December 2–3, 1984 Union Carbide gas leak in Bhopal.",
+      "url": "https://www.instagram.com/p/DghETZtB5fq/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/uploads/ig-thiruparankundram-2026-11-28.jpg",
+      "category": "statements",
+      "tag": "Statement · 28 Nov 2026",
+      "title": "Statement on Thiruparankundram Deepam Directions",
+      "caption": "SFI JNU statement on the Supreme Court directions in the Thiruparankundram Deepam controversy.",
+      "url": "https://www.instagram.com/p/DgRxkxEIF3F/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/uploads/ig-engels-tribute-2026-11-28.jpg",
+      "category": "posters",
+      "tag": "Tribute · 28 Nov 2026",
+      "title": "Friedrich Engels Birth Anniversary",
+      "caption": "SFI JNU tribute remembering Friedrich Engels on his birth anniversary.",
+      "url": "https://www.instagram.com/p/DgSELjGIGan/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/uploads/ig-sss-vending-machines-2026-11-27.jpg",
+      "category": "statements",
+      "tag": "Campus · 27 Nov 2026",
+      "title": "SSS Council Memorandum — Sanitary Napkin Vending Machines",
+      "caption": "Signature campaign and memorandum submitted to the SSS Dean on 20 Nov 2026 demanding repair and installation of vending machines.",
+      "url": "https://www.instagram.com/p/DgPR7DuIeTG/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/uploads/ig-sss1-sewage-cleared-2026-11-25.jpg",
+      "category": "events",
+      "tag": "Campus Update · 25 Nov 2026",
+      "title": "Sewage Water Cleared Around SSS-I Building",
+      "caption": "Update following SFI JNU's 5 Nov 2026 memorandum to the SSS Dean.",
+      "url": "https://www.instagram.com/p/DgJot8oBxM-/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
+      "src": "assets/uploads/ig-siang-dam-2026-11-16.jpg",
+      "category": "statements",
+      "tag": "Statement · 16 Nov 2026",
+      "title": "SFI Opposes the Siang Upper Multipurpose Project",
+      "caption": "Solidarity note with Adi and other indigenous communities opposing the proposed Siang river hydropower project.",
+      "url": "https://www.instagram.com/p/DfzFqtDinb_/",
+      "linkLabel": "Instagram ↗",
+      "visible": true
+    },
+    {
       "src": "assets/fb-bekhauf-azadi.jpg",
       "category": "marches",
       "tag": "March · Facebook",
       "title": "Bekhauf Azaadi March",
       "caption": "Comrade Deevya addressing students during the Bekhauf Azaadi March on campus.",
-      "url": "https://www.facebook.com/sfijnuunit/",
-      "linkLabel": "Facebook ↗",
+      "url": "https://www.instagram.com/reel/DhDcZAiI9n6/",
+      "linkLabel": "Instagram ↗",
       "visible": true
     },
     {
@@ -65,8 +145,8 @@
       "tag": "Rally · Facebook",
       "title": "Red Flag Solidarity Rally",
       "caption": "Wide view of workers and students rallying together in Delhi under red flags.",
-      "url": "https://www.facebook.com/sfijnuunit/",
-      "linkLabel": "Facebook ↗",
+      "url": "https://www.instagram.com/p/DgaTQZpGEXs/",
+      "linkLabel": "Instagram ↗",
       "visible": true
     },
     {
@@ -75,8 +155,8 @@
       "tag": "Public Meeting · 29 Nov",
       "title": "The Indian Working Class's Challenge to the Neoliberal State",
       "caption": "SFI JNU public meeting at Teflas with Com. Sudip Dutta, Prof. Jayati Ghosh & Com. Virender Gaur.",
-      "url": "https://www.facebook.com/sfijnuunit/",
-      "linkLabel": "Facebook ↗",
+      "url": "https://www.instagram.com/p/DgScnNQNk7o/",
+      "linkLabel": "Instagram ↗",
       "visible": true
     },
     {
@@ -95,8 +175,8 @@
       "tag": "Vigil · 20 Nov",
       "title": "Candlelight Vigil — Transgender Day of Remembrance",
       "caption": "Sabarmati Dhaba vigil honouring lives lost to anti-transgender violence.",
-      "url": "https://www.facebook.com/sfijnuunit/",
-      "linkLabel": "Facebook ↗",
+      "url": "https://www.instagram.com/p/Df81m1HqWQ6/",
+      "linkLabel": "Instagram ↗",
       "visible": true
     },
     {
@@ -105,8 +185,8 @@
       "tag": "Protest · 19 Nov",
       "title": "Books in Hand Protest — Sabarmati Dhaba",
       "caption": "SFI JNU protest against vandalism of SFI bookstalls in West Bengal.",
-      "url": "https://www.facebook.com/sfijnuunit/",
-      "linkLabel": "Facebook ↗",
+      "url": "https://www.instagram.com/p/Df5E2GiKG9a/",
+      "linkLabel": "Instagram ↗",
       "visible": true
     },
     {
@@ -152,11 +232,11 @@
     {
       "src": "assets/fb-sss3-memorandum.jpg",
       "category": "statements",
-      "tag": "Memorandum · SSS-3",
+      "tag": "Memorandum · 03 Dec",
       "title": "CHS Room 334 Mic & Smart Board Memorandum",
       "caption": "SFI JNU submitted a memorandum to the CHS Chairperson demanding classroom audio and smart board repairs.",
-      "url": "https://www.facebook.com/sfijnuunit/",
-      "linkLabel": "Facebook ↗",
+      "url": "https://www.instagram.com/p/DgfnBuJvxw0/",
+      "linkLabel": "Instagram ↗",
       "visible": true
     },
     {
@@ -185,8 +265,8 @@
       "tag": "Poster · 06 Dec",
       "title": "Mahaparinirvan Diwas — Dr. B.R. Ambedkar",
       "caption": "Commemorative poster remembering Baba Saheb Ambedkar on December 6.",
-      "url": "https://www.facebook.com/sfijnuunit/",
-      "linkLabel": "Facebook ↗",
+      "url": "https://www.instagram.com/p/Dgm8HlioBBB/",
+      "linkLabel": "Instagram ↗",
       "visible": true
     },
     {
