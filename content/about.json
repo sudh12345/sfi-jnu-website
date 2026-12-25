@@ -1,86 +1,9 @@
 {
-  "tablistLabel": "Unit pillars",
-  "panoramicPlate": {
-    "visible": true,
-    "image": "assets/banner-march.jpg",
-    "useBannerSetting": true,
-    "alt": "Real march photograph with white SFI flags and JNUTA banner reading VC Hatao JNU Bachao",
-    "ariaLabel": "Zoom into official student-teacher solidarity march banner",
-    "label": "PLATE A / 1500×500",
-    "caption": "— Official @sfijnuunit banner on X: united student–teacher march",
-    "hint": "Click image to inspect full frame +"
-  },
-  "tabs": [
-    {
-      "id": "legacy",
-      "label": "01. March & Legacy",
-      "docket": "Dossier 01 · JNU Tradition",
-      "title": "Rooted in JNU's democratic tradition",
-      "description": "Carrying forward SFI's founding banner of Independence, Democracy, and Socialism, the JNU unit organises students and stands alongside teachers in defence of affordable, scientific, secular, and inclusive higher education.",
-      "bullets": [
-        "Defending public universities against fee hikes and commercialisation",
-        "Protecting deprivation points, reservations, and inclusive admissions",
-        "Standing with workers, peasants, women, Dalit, Adivasi, minority, and queer communities"
-      ],
-      "image": "assets/fb-campus-rally.jpg",
-      "imageAlt": "Students marching along JNU campus avenue with flags and daflis",
-      "caption": "Campus Solidarity March",
-      "zoomLabel": "Zoom +",
-      "inspectAriaLabel": "Inspect campus solidarity march photograph",
-      "visible": true
-    },
-    {
-      "id": "study",
-      "label": "02. Public Lectures",
-      "docket": "Dossier 02 · Open Dialogue",
-      "title": "Mapping inclusion & open dialogue",
-      "description": "Public lectures outside SSS II and across schools bring faculty, researchers, and students together to examine deprivation points, constitutional reservations, and struggles for equitable higher education.",
-      "bullets": [
-        "Featured talk: Mapping Inclusion (18 Aug 2026, in front of SSS II)",
-        "Speakers: Prof. N. Sukumar (DU) & Prof. Pradeep K. Shinde (CISLS, JNU)",
-        "Open discussions welcoming students from every school and centre"
-      ],
-      "image": "assets/post-lecture.jpg",
-      "imageAlt": "Official SFI JNU Mapping Inclusion public lecture poster",
-      "caption": "@sfijnuunit · 18 Aug 2026",
-      "zoomLabel": "Zoom +",
-      "inspectAriaLabel": "Inspect Mapping Inclusion public lecture poster",
-      "visible": true
-    },
-    {
-      "id": "statements",
-      "label": "03. Statements",
-      "docket": "Dossier 03 · Academic Freedom",
-      "title": "Speaking out for pluralism & academic freedom",
-      "description": "SFI JNU publishes official statements defending campus democracy, secular ethos, scholars' rights, and freedom of speech whenever intimidation threatens educational institutions.",
-      "bullets": [
-        "Documented response dated 14.08.26 condemning cancellation of Prof. Zoya Hasan's lecture",
-        "Published on official unit letterhead with transparent unit contacts",
-        "Read and zoom into the scanned original statement page in the archive wall below"
-      ],
-      "image": "assets/post-statement.jpg",
-      "imageAlt": "Official SFI JNU Unit statement dated 14.08.26",
-      "caption": "@sfijnuunit · 14 Aug 2026",
-      "zoomLabel": "Zoom +",
-      "inspectAriaLabel": "Inspect official statement dated 14.08.26",
-      "visible": true
-    },
-    {
-      "id": "join-tab",
-      "label": "04. Membership",
-      "docket": "Dossier 04 · Open Membership",
-      "title": "Be a complete student — study & struggle",
-      "description": "Whether you want to join SFI JNU as a member, attend reading circles, support campus helpdesks, or follow unit updates on WhatsApp, the official membership poster includes live scannable QR codes.",
-      "includeOfficeBearers": true,
-      "bullets": [
-        "Direct WhatsApp Channel updates with 2.2K+ subscribers"
-      ],
-      "image": "assets/post-join.jpg",
-      "imageAlt": "Official JOIN SFI JNU membership poster with QR codes",
-      "caption": "@sfijnuunit · 31 Oct 2026",
-      "zoomLabel": "Zoom +",
-      "inspectAriaLabel": "Inspect official JOIN SFI JNU membership poster",
-      "visible": true
-    }
-  ]
+  "heading": "About the unit",
+  "summary": "SFI JNU organises students and stands with teachers at Jawaharlal Nehru University for affordable, democratic, scientific, and inclusive public higher education.",
+  "charterButtonLabel": "Read unit charter",
+  "historyLinkLabel": "Read history timeline",
+  "historyLinkHref": "history.html",
+  "collectivesHeading": "Collectives",
+  "visible": true
 }

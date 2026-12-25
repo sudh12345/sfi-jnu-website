@@ -1,11 +1,9 @@
 {
   "email": "sfijnuunitofficial@gmail.com",
-  "emailLabel": "Official Email",
+  "emailLabel": "Email",
   "emailCopyLabel": "Copy email",
   "emailCopyToastLabel": "Official email",
   "address": "New Mehrauli Road, JNU Ring Rd, New Delhi, 110067",
-  "addressHeading": "Official Email & Campus Address",
-  "nationalHeading": "National Organisation",
   "officeBearers": [
     {
       "role": "President",
@@ -25,8 +23,8 @@
       "id": "instagram",
       "name": "Instagram",
       "handle": "@sfijnuunit",
-      "directoryMeta": "@sfijnuunit ↗",
-      "footerLabel": "Instagram ↗",
+      "directoryMeta": "@sfijnuunit",
+      "footerLabel": "Instagram",
       "url": "https://www.instagram.com/sfijnuunit/",
       "visible": true
     },
@@ -34,8 +32,8 @@
       "id": "facebook",
       "name": "Facebook",
       "handle": "sfijnuunit",
-      "directoryMeta": "99K+ followers · sfijnuunit ↗",
-      "footerLabel": "Facebook ↗",
+      "directoryMeta": "99K+ followers · sfijnuunit",
+      "footerLabel": "Facebook",
       "url": "https://www.facebook.com/sfijnuunit/",
       "visible": true
     },
@@ -43,8 +41,8 @@
       "id": "x",
       "name": "X (Twitter)",
       "handle": "@sfijnuunit",
-      "directoryMeta": "21.5K+ followers · @sfijnuunit ↗",
-      "footerLabel": "X (@sfijnuunit) ↗",
+      "directoryMeta": "21.5K+ followers · @sfijnuunit",
+      "footerLabel": "X (@sfijnuunit)",
       "url": "https://x.com/sfijnuunit",
       "visible": true
     },
@@ -52,8 +50,8 @@
       "id": "youtube",
       "name": "YouTube",
       "handle": "@sfijnuunit2023",
-      "directoryMeta": "@sfijnuunit2023 ↗",
-      "footerLabel": "YouTube ↗",
+      "directoryMeta": "@sfijnuunit2023",
+      "footerLabel": "YouTube",
       "url": "https://youtube.com/@sfijnuunit2023",
       "visible": true
     },
@@ -61,10 +59,15 @@
       "id": "whatsapp",
       "name": "WhatsApp Channel",
       "handle": "WhatsApp",
-      "directoryMeta": "2.2K+ subscribers ↗",
-      "footerLabel": "WhatsApp Channel ↗",
+      "directoryMeta": "2.2K+ subscribers",
+      "footerLabel": "WhatsApp Channel",
       "url": "https://whatsapp.com/channel/0029VanLB0I3GJOxJJmZxg0x",
       "visible": true
     }
-  ]
+  ],
+  "heading": "Contact",
+  "intro": "Reach the unit office-bearers, send an email, or follow campus updates on social media.",
+  "addressLabel": "Address",
+  "nationalLabel": "National organisation",
+  "channelsLabel": "Channels"
 }

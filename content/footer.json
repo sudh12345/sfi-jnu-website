@@ -1,43 +1,25 @@
 {
-  "privacyLabel": "Privacy & data policy",
+  "privacyLabel": "Privacy policy",
   "privacyHref": "privacy.html",
   "columns": [
     {
-      "heading": "Sections",
+      "heading": "Pages",
       "visible": true,
       "links": [
-        { "label": "The Unit & Legacy", "href": "#vision", "external": false, "visible": true },
-        { "label": "56 Years of Struggle", "href": "#history", "external": false, "visible": true },
-        { "label": "Membership Drive", "href": "#spotlight", "external": false, "visible": true },
-        { "label": "Campus Campaigns", "href": "#campaigns", "external": false, "visible": true },
-        { "label": "Official Poster Wall", "href": "#gallery", "external": false, "visible": true }
+        { "label": "Home", "href": "index.html", "external": false, "visible": true },
+        { "label": "Statements", "href": "statements.html", "external": false, "visible": true },
+        { "label": "Campaigns", "href": "index.html#campaigns", "external": false, "visible": true },
+        { "label": "History", "href": "history.html", "external": false, "visible": true },
+        { "label": "Gallery", "href": "gallery.html", "external": false, "visible": true },
+        { "label": "Contact", "href": "index.html#contact", "external": false, "visible": true }
       ]
     },
     {
-      "heading": "Official Channels",
+      "heading": "Channels",
       "useSocialChannels": true,
       "visible": true,
       "links": []
-    },
-    {
-      "heading": "Forums & Index",
-      "visible": true,
-      "links": [
-        { "label": "RoSC Study Circle ↗", "href": "https://www.instagram.com/roscjnu/", "external": true, "visible": true },
-        { "label": "Dastak Cultural Forum ↗", "href": "https://www.instagram.com/dastakjnu/", "external": true, "visible": true },
-        { "label": "Statements & Parchas", "href": "#pamphlets", "external": false, "visible": true },
-        { "label": "Campus Calendar", "href": "#events", "external": false, "visible": true },
-        { "label": "SFI National (sficec.in) ↗", "href": "https://www.sficec.in/", "external": true, "visible": true },
-        { "label": "Back to top ↑", "href": "#top", "external": false, "id": "back-to-top", "visible": true }
-      ]
     }
   ],
-  "bottomLeft": "Students' Federation of India — Jawaharlal Nehru University Unit",
-  "bottomRight": "100% Real Official Media · Study & Struggle",
-  "adminLink": {
-    "label": "Admin Console",
-    "href": "admin.html",
-    "visible": true
-  },
-  "wordmark": "SFI · JNU"
+  "bottomText": "Students' Federation of India — Jawaharlal Nehru University Unit"
 }

@@ -6,41 +6,22 @@ eleventyExcludeFromCollections: true
 {% set f = theme.fonts -%}
 {% set l = theme.layout -%}
 :root {
-  --ink-950: {{ c.ink950 }};
-  --ink-900: {{ c.ink900 }};
-  --ink-850: {{ c.ink850 }};
-  --ink-800: {{ c.ink800 }};
-  --ink-700: {{ c.ink700 }};
-
-  --paper-0: {{ c.paper0 }};
-  --paper-100: {{ c.paper100 }};
-  --paper-200: {{ c.paper200 }};
-  --paper-300: {{ c.paper300 }};
-
-  --text-ink: {{ c.textInk }};
-  --text-ink-muted: {{ c.textInkMuted }};
-  --text-ink-faint: {{ c.textInkFaint }};
-  --text-chalk: {{ c.textChalk }};
-  --text-chalk-muted: {{ c.textChalkMuted }};
-  --text-chalk-faint: {{ c.textChalkFaint }};
-
-  --crimson: {{ c.crimson }};
-  --crimson-deep: {{ c.crimsonDeep }};
-  --crimson-bright: {{ c.crimsonBright }};
-  --crimson-tint: {{ c.crimsonTint }};
-  --ochre: {{ c.ochre }};
-  --ochre-bright: {{ c.ochreBright }};
-
-  --rule-light: {{ c.ruleLight }};
-  --rule-light-strong: {{ c.ruleLightStrong }};
-  --rule-dark: {{ c.ruleDark }};
-  --rule-dark-strong: {{ c.ruleDarkStrong }};
-
-  --font-display: {{ f.display | safe }};
-  --font-serif: {{ f.serif | safe }};
-  --font-sans: {{ f.sans | safe }};
-  --font-mono: {{ f.mono | safe }};
-
+  --bg-dark: {{ c.bgDark }};
+  --bg-dark-soft: {{ c.bgDarkSoft }};
+  --bg-light: {{ c.bgLight }};
+  --bg-surface: {{ c.bgSurface }};
+  --bg-card: {{ c.bgCard }};
+  --text-dark: {{ c.textDark }};
+  --text-muted: {{ c.textMuted }};
+  --text-light: {{ c.textLight }};
+  --text-light-muted: {{ c.textLightMuted }};
+  --accent: {{ c.accent }};
+  --accent-hover: {{ c.accentHover }};
+  --border: {{ c.border }};
+  --border-strong: {{ c.borderStrong }};
+  --border-dark: {{ c.borderDark }};
+  --font-heading: {{ f.heading | safe }};
+  --font-body: {{ f.body | safe }};
   --nav-height: {{ l.navHeight }};
   --container-max: {{ l.containerMax }};
 }

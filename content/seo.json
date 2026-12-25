@@ -1,12 +1,12 @@
 {
   "lang": "en",
   "siteUrl": "https://sudh12345.github.io/sfi-jnu-website/",
-  "title": "SFI JNU Unit — Study & Struggle | Students' Federation of India",
-  "description": "Official digital broadsheet and archive of the Students' Federation of India (SFI), Jawaharlal Nehru University (JNU) Unit, New Delhi. Campaigns, RoSC study circle, Dastak cultural forum, official statements, real marches, and membership drive.",
+  "title": "SFI JNU Unit — Study and Struggle",
+  "description": "Students' Federation of India, Jawaharlal Nehru University Unit, New Delhi. Statements, campaigns, events, history, and photos.",
   "canonicalUrl": "https://sudh12345.github.io/sfi-jnu-website/",
-  "themeColor": "#0c0a0a",
-  "ogTitle": "SFI JNU Unit — Study & Struggle",
-  "ogDescription": "Independence, Democracy, Socialism. Official broadsheet & media archive of the Students' Federation of India at Jawaharlal Nehru University, New Delhi.",
+  "themeColor": "#141212",
+  "ogTitle": "SFI JNU Unit — Study and Struggle",
+  "ogDescription": "Students' Federation of India at Jawaharlal Nehru University, New Delhi.",
   "ogType": "website",
   "ogUrl": "https://sudh12345.github.io/sfi-jnu-website/",
   "ogImage": "https://sudh12345.github.io/sfi-jnu-website/assets/banner-march.jpg",
@@ -14,6 +14,9 @@
   "robotsAllow": "/",
   "sitemapPages": [
     { "path": "", "visible": true },
+    { "path": "statements.html", "visible": true },
+    { "path": "history.html", "visible": true },
+    { "path": "gallery.html", "visible": true },
     { "path": "privacy.html", "visible": true }
   ]
 }

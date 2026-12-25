@@ -1,7 +1,6 @@
 /* ==========================================================================
-   SFI JNU Unit — Layout & Interactivity Only
-   All content, labels, categories, and links come from content/*.json
-   via the build-time #site-data JSON payload.
+   SFI JNU Unit — Phase 3 Interactivity Only
+   No carousel, no marquee, no scroll animations, no hardcoded copy.
    ========================================================================== */
 
 (() => {
@@ -23,15 +22,13 @@
   const CAMPAIGNS = DATA.campaigns?.items || [];
   const STATEMENTS = DATA.statements?.items || [];
   const EVENTS = DATA.events?.items || [];
-  const HISTORY_CHAPTERS = DATA.history?.chapters || [];
-  const HERO_SLIDES = DATA.hero?.slides || [];
+  const CHAPTERS = DATA.history?.chapters || [];
   const CHARTER = DATA.charter || {};
   const UI = DATA.ui || {};
 
-  const getCategoryLabel = (catId, useFull = true) => {
+  const getCategoryLabel = (catId) => {
     const match = (DATA.campaigns?.categories || []).find((c) => c.id === catId);
-    if (!match) return catId;
-    return useFull && match.fullLabel ? match.fullLabel : match.label;
+    return match ? (match.fullLabel || match.label) : catId;
   };
 
   /* ---------------- Toast & Clipboard ---------------- */
@@ -42,9 +39,17 @@
     toast.textContent = msg;
     toast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.hidden = true;
-    }, 3000);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+  }
+
+  function copyText(value, label = UI.copyFallbackToast || "") {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(value)
+        .then(() => showToast(label))
+        .catch(() => fallbackCopy(value, label));
+    } else {
+      fallbackCopy(value, label);
+    }
   }
 
   function fallbackCopy(value, label) {
@@ -59,284 +64,24 @@
     showToast(label);
   }
 
-  function copyText(value, label = UI.copyFallbackToast || "") {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(value)
-        .then(() => showToast(label))
-        .catch(() => fallbackCopy(value, label));
-    } else {
-      fallbackCopy(value, label);
-    }
-  }
-
-  /* ---------------- Scroll Progress & Header Spy ---------------- */
-  const header = $("#site-header");
-  const scrollProgress = $("#scroll-progress");
-  const navLinks = $$("#primary-nav .nav-link");
-  const observedSections = navLinks
-    .map((a) => {
-      const href = a.getAttribute("href") || "";
-      return href.startsWith("#") ? document.querySelector(href) : null;
-    })
-    .filter(Boolean);
-
-  function handleScroll() {
-    const y = window.scrollY;
-    if (header) header.classList.toggle("is-scrolled", y > 24);
-    if (scrollProgress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
-      scrollProgress.style.width = `${pct}%`;
-    }
-
-    let activeId = "";
-    const marker = y + 180;
-    observedSections.forEach((sec) => {
-      if (sec.offsetTop <= marker) activeId = sec.id;
-    });
-    navLinks.forEach((a) => {
-      a.classList.toggle("is-active", a.getAttribute("href") === `#${activeId}`);
-    });
-  }
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
-
-  /* ---------------- Full-Screen Index Drawer ---------------- */
-  const mobileToggle = $("#mobile-toggle");
-  const indexDrawer = $("#index-drawer");
-  const toggleLabel = mobileToggle ? $(".toggle-label", mobileToggle) : null;
-
-  function setDrawerOpen(open) {
-    if (!mobileToggle || !indexDrawer) return;
-    mobileToggle.setAttribute("aria-expanded", String(open));
-    indexDrawer.hidden = !open;
-    if (toggleLabel) {
-      toggleLabel.textContent = open
-        ? (DATA.navigation?.toggleCloseLabel || "")
-        : (DATA.navigation?.toggleOpenLabel || "");
-    }
-    document.body.style.overflow = open ? "hidden" : "";
-  }
-
-  if (mobileToggle && indexDrawer) {
-    mobileToggle.addEventListener("click", () => setDrawerOpen(indexDrawer.hidden));
-    indexDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setDrawerOpen(false));
+  /* ---------------- Mobile Menu ---------------- */
+  const menuToggle = $("#menu-toggle");
+  const mobileMenu = $("#mobile-menu");
+  if (menuToggle && mobileMenu) {
+    const setMenu = (open) => {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open
+        ? (DATA.navigation?.menuCloseLabel || "Close")
+        : (DATA.navigation?.menuOpenLabel || "Menu");
+      mobileMenu.hidden = !open;
+    };
+    menuToggle.addEventListener("click", () => setMenu(mobileMenu.hidden));
+    mobileMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => setMenu(false));
     });
   }
 
-  /* ---------------- Hero Carousel ---------------- */
-  const hero = $(".hero");
-  const slides = $$(".hero-slide");
-  const heroTabs = $$(".hero-tab");
-  const heroToggle = $("#hero-toggle");
-  const heroKicker = $("#hero-kicker");
-  const heroTitle = $("#hero-title");
-  const heroSubline = $("#hero-subline");
-  const heroLead = $("#hero-lead");
-  const heroPrimaryCta = $("#hero-primary-cta");
-  const heroSecondaryCta = $("#hero-secondary-cta");
-
-  let activeSlide = 0;
-  let heroPaused = false;
-  let heroInterval = null;
-  const SLIDE_DURATION = DATA.hero?.autoPlayMs || 7000;
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function renderHeroTitle(target, slide) {
-    if (!target) return;
-    target.textContent = "";
-    target.appendChild(document.createTextNode(`${slide.titleLine1 || ""} `));
-    if (slide.titleAccent) {
-      const amp = document.createElement("span");
-      amp.className = "hero-amp";
-      amp.textContent = slide.titleAccent;
-      target.appendChild(amp);
-    }
-    if (slide.titleLine2) {
-      target.appendChild(document.createElement("br"));
-      target.appendChild(document.createTextNode(slide.titleLine2));
-    }
-  }
-
-  function applyLinkAttrs(el, href, label, isExternal) {
-    if (!el) return;
-    el.textContent = formatTpl(label, { galleryCount: GALLERY.length });
-    el.href = href || "#";
-    if (isExternal) {
-      el.target = "_blank";
-      el.rel = "noopener noreferrer";
-    } else {
-      el.removeAttribute("target");
-      el.removeAttribute("rel");
-    }
-  }
-
-  function setSlide(index) {
-    if (!slides.length) return;
-    activeSlide = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === activeSlide));
-    heroTabs.forEach((tab, i) => {
-      const isActive = i === activeSlide;
-      tab.classList.remove("is-active");
-      void tab.offsetWidth;
-      tab.classList.toggle("is-active", isActive);
-      tab.setAttribute("aria-selected", String(isActive));
-    });
-
-    const data = HERO_SLIDES[activeSlide];
-    if (data) {
-      if (heroKicker) heroKicker.textContent = data.kicker || "";
-      renderHeroTitle(heroTitle, data);
-      if (heroSubline) heroSubline.textContent = data.subline || "";
-      if (heroLead) heroLead.textContent = data.lead || "";
-      applyLinkAttrs(heroPrimaryCta, data.primaryHref, data.primaryLabel, data.primaryExternal);
-      applyLinkAttrs(heroSecondaryCta, data.secondaryHref, data.secondaryLabel, data.secondaryExternal);
-    }
-  }
-
-  function startHeroAuto() {
-    clearInterval(heroInterval);
-    if (!hero || slides.length < 2) return;
-    hero.classList.toggle("is-paused", heroPaused);
-    if (heroPaused || prefersReduced) return;
-    heroInterval = setInterval(() => setSlide(activeSlide + 1), SLIDE_DURATION);
-  }
-
-  heroTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      setSlide(Number(tab.dataset.slideTarget));
-      startHeroAuto();
-    });
-  });
-
-  $("#hero-prev")?.addEventListener("click", () => {
-    setSlide(activeSlide - 1);
-    startHeroAuto();
-  });
-
-  $("#hero-next")?.addEventListener("click", () => {
-    setSlide(activeSlide + 1);
-    startHeroAuto();
-  });
-
-  if (heroToggle) {
-    heroToggle.addEventListener("click", () => {
-      heroPaused = !heroPaused;
-      heroToggle.setAttribute("aria-pressed", String(heroPaused));
-      heroToggle.setAttribute(
-        "aria-label",
-        heroPaused ? (DATA.hero?.playLabel || "") : (DATA.hero?.pauseLabel || "")
-      );
-      heroToggle.innerHTML = heroPaused ? "&#9654;" : "&#10074;&#10074;";
-      startHeroAuto();
-    });
-  }
-
-  const heroVisual = $("#hero-visual");
-  if (heroVisual && slides.length > 1) {
-    let heroTouchStartX = 0;
-    heroVisual.addEventListener("touchstart", (e) => {
-      heroTouchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    heroVisual.addEventListener("touchend", (e) => {
-      const dx = e.changedTouches[0].clientX - heroTouchStartX;
-      if (Math.abs(dx) > 48) {
-        setSlide(activeSlide + (dx < 0 ? 1 : -1));
-        startHeroAuto();
-      }
-    }, { passive: true });
-  }
-  startHeroAuto();
-
-  /* ---------------- Count-Up Stats & Scroll Reveal ---------------- */
-  function parseStatText(raw) {
-    const str = String(raw || "").trim();
-    const m = str.match(/^([^0-9]*)([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(.*)$/);
-    if (!m) return null;
-    const prefix = m[1];
-    const numStr = m[2];
-    const suffix = m[3];
-    const target = parseFloat(numStr.replace(/,/g, ""));
-    if (Number.isNaN(target)) return null;
-    const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
-    const useCommas = numStr.includes(",");
-    const isYear = !prefix && !suffix && decimals === 0 && target >= 1900 && target <= 2100;
-    return { raw: str, prefix, target, decimals, useCommas, suffix, isYear };
-  }
-
-  function formatStatNum(val, parsed) {
-    const fixed = parsed.decimals > 0 ? val.toFixed(parsed.decimals) : String(Math.round(val));
-    if (!parsed.useCommas) return fixed;
-    const [intPart, fracPart] = fixed.split(".");
-    const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    return fracPart !== undefined ? `${withCommas}.${fracPart}` : withCommas;
-  }
-
-  function animateCounter(el) {
-    const parsed = parseStatText(el.textContent);
-    if (!parsed || prefersReduced) return;
-    const start = parsed.isYear ? Math.max(0, parsed.target - 70) : 0;
-    const duration = 1100;
-    const t0 = performance.now();
-    function tick(now) {
-      const p = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = start + (parsed.target - start) * eased;
-      el.textContent = p >= 1
-        ? parsed.raw
-        : `${parsed.prefix}${formatStatNum(val, parsed)}${parsed.suffix}`;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  if ("IntersectionObserver" in window) {
-    const counterObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    $$("[data-count-value]").forEach((el) => counterObserver.observe(el));
-  }
-
-  if (!prefersReduced && "IntersectionObserver" in window) {
-    const revealObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    $$(".reveal").forEach((el) => revealObs.observe(el));
-  } else {
-    $$(".reveal").forEach((el) => el.classList.add("is-visible"));
-  }
-
-  /* ---------------- Vision / About Tabs ---------------- */
-  const edTabs = $$(".ed-tab");
-  const edPanels = $$(".ed-panel");
-  edTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const targetId = tab.getAttribute("aria-controls");
-      edTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      edPanels.forEach((panel) => {
-        const show = panel.id === targetId;
-        panel.hidden = !show;
-        panel.classList.toggle("is-active", show);
-      });
-    });
-  });
-
-  /* ---------------- Modal Reader / Charter ---------------- */
+  /* ---------------- Modal Reader ---------------- */
   const modalBackdrop = $("#modal-backdrop");
   const modalClose = $("#modal-close");
   const modalEyebrow = $("#modal-eyebrow");
@@ -350,8 +95,10 @@
     if (!modalBackdrop) return;
     lastFocused = document.activeElement;
     modalEyebrow.textContent = eyebrow || "";
+    modalEyebrow.hidden = !eyebrow;
     modalTitle.textContent = title || "";
     modalMeta.textContent = meta || "";
+    modalMeta.hidden = !meta;
     modalBody.innerHTML = "";
     paragraphs.forEach((text) => {
       const p = document.createElement("p");
@@ -372,15 +119,17 @@
       if (act.href) {
         const a = document.createElement("a");
         a.href = act.href;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.className = act.className || "btn btn-outline-dark";
+        if (act.href.startsWith("http")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        a.className = act.className || "btn btn-outline btn-sm";
         a.textContent = act.label;
         modalActions.appendChild(a);
       } else {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = act.className || "btn btn-outline-dark";
+        btn.className = act.className || "btn btn-outline btn-sm";
         btn.textContent = act.label;
         btn.addEventListener("click", act.onClick);
         modalActions.appendChild(btn);
@@ -395,7 +144,7 @@
     if (!modalBackdrop || modalBackdrop.hidden) return;
     modalBackdrop.hidden = true;
     document.body.style.overflow = "";
-    if (lastFocused) lastFocused.focus();
+    lastFocused?.focus();
   }
 
   modalClose?.addEventListener("click", closeModal);
@@ -405,23 +154,14 @@
 
   $("#open-charter-btn")?.addEventListener("click", () => {
     openModal({
-      eyebrow: CHARTER.eyebrow,
       title: CHARTER.title,
       meta: CHARTER.meta,
       paragraphs: CHARTER.paragraphs || [],
       bullets: CHARTER.bullets || [],
       actions: [
         {
-          label: CHARTER.joinLabel,
-          className: "btn btn-primary",
-          onClick: () => {
-            closeModal();
-            document.getElementById("join")?.scrollIntoView({ behavior: "smooth" });
-          }
-        },
-        {
           label: CHARTER.copyLabel,
-          className: "btn btn-outline-dark",
+          className: "btn btn-outline btn-sm",
           onClick: () => {
             const text = (CHARTER.bullets || []).map((b, i) => `${i + 1}. ${b}`).join("\n");
             copyText(text, CHARTER.copiedToast || UI.copyFallbackToast);
@@ -445,30 +185,18 @@
   });
 
   function openCampaignModal(id) {
-    const idx = CAMPAIGNS.findIndex((c) => c.id === id);
-    if (idx === -1) return;
-    const c = CAMPAIGNS[idx];
-    const gIdx = GALLERY.findIndex((g) => g.src === c.thumb);
+    const c = CAMPAIGNS.find((item) => item.id === id);
+    if (!c) return;
     const actions = [];
     if (DATA.contacts?.whatsappUrl) {
       actions.push({
         label: DATA.campaigns?.modalCtaLabel,
-        className: "btn btn-primary",
+        className: "btn btn-outline btn-sm",
         href: DATA.contacts.whatsappUrl
       });
     }
-    if (gIdx !== -1) {
-      actions.push({
-        label: DATA.campaigns?.inspectPlateLabel,
-        className: "btn btn-outline-dark",
-        onClick: () => {
-          closeModal();
-          openLightbox(gIdx, GALLERY);
-        }
-      });
-    }
     openModal({
-      eyebrow: `${DATA.campaigns?.modalEyebrowPrefix || ""} ${String(idx + 1).padStart(2, "0")} · ${getCategoryLabel(c.category, true)}`,
+      eyebrow: getCategoryLabel(c.category),
       title: c.title,
       meta: DATA.campaigns?.modalMeta,
       paragraphs: [c.summary],
@@ -477,27 +205,72 @@
     });
   }
 
-  /* ---------------- History Filtering, Survey Bars & Copy ---------------- */
-  const historyTimeline = $("#history-timeline");
-  const historyCards = $$("#history-timeline .chronicle-card");
-  const historyCount = $("#history-count");
-
-  function animateSurveyBars() {
-    if (prefersReduced || !historyTimeline) return;
-    $$(".survey-fill", historyTimeline).forEach((bar) => {
-      const target = bar.dataset.barPct;
-      bar.style.width = "0%";
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          bar.style.width = `${target}%`;
-        });
+  /* ---------------- Statements Filtering & Modal ---------------- */
+  const statementRows = $$("#statement-list .statement-row");
+  $$("#statement-filters .filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $$("#statement-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      const filter = chip.dataset.pfilter;
+      statementRows.forEach((row) => {
+        row.hidden = !(filter === "all" || row.dataset.topic === filter);
       });
+    });
+  });
+
+  function openStatementModal(id) {
+    const p = STATEMENTS.find((item) => item.id === id);
+    if (!p) return;
+    const actions = [];
+    if (p.imageSrc && p.id !== "st-56-years") {
+      const gIdx = GALLERY.findIndex((g) => g.src === p.imageSrc);
+      if (gIdx !== -1) {
+        actions.push({
+          label: DATA.statements?.viewImageLabel,
+          className: "btn btn-outline btn-sm",
+          onClick: () => {
+            closeModal();
+            openLightbox(gIdx, GALLERY);
+          }
+        });
+      }
+    }
+    actions.push({
+      label: DATA.statements?.copySummaryLabel,
+      className: "btn btn-outline btn-sm",
+      onClick: () => copyText(`${p.title} — ${p.summary}`, DATA.statements?.copiedToast || UI.copyFallbackToast)
+    });
+    if (p.externalUrl) {
+      actions.push({
+        label: p.externalLabel || DATA.statements?.defaultExternalLabel,
+        className: "btn btn-outline btn-sm",
+        href: p.externalUrl
+      });
+    }
+
+    const paragraphs = [...(p.body || [])];
+    if (p.includeContactNote && DATA.contacts) {
+      const obs = (DATA.contacts.officeBearers || [])
+        .map((ob) => `${ob.role} ${ob.name} (${ob.phone})`)
+        .join(" · ");
+      paragraphs.push(`${DATA.contacts.email}${obs ? " · " + obs : ""}`);
+    }
+
+    openModal({
+      eyebrow: [p.date, p.topic].filter(Boolean).join(" · "),
+      title: p.title,
+      meta: DATA.statements?.modalMeta,
+      paragraphs,
+      actions
     });
   }
 
-  $$("#history-filters .era-chip").forEach((chip) => {
+  /* ---------------- History Filtering & Copy ---------------- */
+  const historyCards = $$("#history-list .chapter-card");
+  const historyCount = $("#history-count");
+  $$("#history-filters .filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
-      $$("#history-filters .era-chip").forEach((c) => c.classList.remove("is-active"));
+      $$("#history-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
       chip.classList.add("is-active");
       const era = chip.dataset.era;
       historyCards.forEach((card) => {
@@ -506,56 +279,126 @@
       if (historyCount) {
         if (era === "all") {
           historyCount.textContent = formatTpl(DATA.history?.countAllTemplate, {
-            count: HISTORY_CHAPTERS.length,
+            count: CHAPTERS.length,
             range: DATA.history?.chronicleRange || ""
           });
         } else {
-          const idx = HISTORY_CHAPTERS.findIndex((ch) => ch.id === era);
-          const ch = HISTORY_CHAPTERS[idx];
+          const idx = CHAPTERS.findIndex((ch) => ch.id === era);
+          const ch = CHAPTERS[idx];
           if (ch) {
             historyCount.textContent = formatTpl(DATA.history?.countOneTemplate, {
-              num: String(idx + 1).padStart(2, "0"),
-              total: HISTORY_CHAPTERS.length,
+              num: idx + 1,
+              total: CHAPTERS.length,
               year: ch.year
             });
           }
         }
       }
-      if (era === "scholarships") animateSurveyBars();
     });
   });
-
-  if (historyTimeline && !prefersReduced && "IntersectionObserver" in window) {
-    const surveyObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateSurveyBars();
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.25 });
-    const surveyTarget = $("#history-scholarships");
-    if (surveyTarget) surveyObs.observe(surveyTarget);
-  }
 
   $("#copy-chronicle-btn")?.addEventListener("click", () => {
     const fullText = [
       DATA.history?.copyChronicleTitle || "",
       "",
-      ...HISTORY_CHAPTERS.map((ch, i) =>
-        `## ${String(i + 1).padStart(2, "0")}. ${ch.title} (${ch.year})\n\n${(ch.paragraphs || []).join("\n\n")}`
-      )
+      ...CHAPTERS.map((ch) => `## ${ch.title} (${ch.year})\n\n${(ch.paragraphs || []).join("\n\n")}`)
     ].join("\n\n");
     copyText(fullText, DATA.history?.copyChronicleToast || UI.copyFallbackToast);
   });
 
-  /* ---------------- Gallery Filter, Search, View Toggle & Lightbox ---------------- */
+  /* ---------------- Upcoming Events (auto-hide past/empty) ---------------- */
+  const STORAGE_KEY = "sfi_jnu_rsvps_v2";
+  let rsvps = {};
+  try { rsvps = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { rsvps = {}; }
+  let activeEventFilter = "all";
+  const eventsSection = $("#events");
+  const eventRows = $$("#event-list .event-row");
+  const savedEventCount = $("#saved-event-count");
+
+  function todayIsoIST() {
+    const ist = new Date(Date.now() + (5 * 60 + 30) * 60 * 1000);
+    return ist.toISOString().slice(0, 10);
+  }
+
+  function downloadICS(ev) {
+    const clean = (s) => (s || "").replace(/[,;]/g, "\\$&").replace(/\n/g, " ");
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      `PRODID:${DATA.events?.icsProdId || ""}`,
+      "BEGIN:VEVENT",
+      `UID:${ev.id}@sfijnuunit`,
+      `DTSTART:${ev.isoDate}`,
+      `DTEND:${ev.isoEnd}`,
+      `SUMMARY:${clean(ev.title)}`,
+      `LOCATION:${clean(ev.venue)}`,
+      `DESCRIPTION:${clean(ev.description)}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${ev.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(formatTpl(DATA.events?.icsToastTemplate, { id: ev.id }));
+  }
+
+  function syncEvents() {
+    if (!eventsSection) return;
+    const today = todayIsoIST();
+    let upcomingTotal = 0;
+    let savedTotal = 0;
+
+    eventRows.forEach((row) => {
+      const id = row.dataset.eventId;
+      const d = row.dataset.eventDate;
+      const isUpcoming = !d || d >= today;
+      if (!isUpcoming) {
+        row.hidden = true;
+        return;
+      }
+      upcomingTotal += 1;
+      const going = Boolean(rsvps[id]);
+      if (going) savedTotal += 1;
+
+      const match =
+        activeEventFilter === "all" ||
+        (activeEventFilter === "saved" ? going : row.dataset.organiser === activeEventFilter);
+      row.hidden = !match;
+
+      const btn = row.querySelector(`[data-rsvp-btn="${id}"]`);
+      if (btn) {
+        btn.classList.toggle("is-active", going);
+        btn.setAttribute("aria-pressed", String(going));
+        btn.textContent = going ? (DATA.events?.savedLabel || "Saved") : (DATA.events?.saveLabel || "Save");
+      }
+    });
+
+    if (savedEventCount) savedEventCount.textContent = String(savedTotal);
+    eventsSection.hidden = upcomingTotal === 0;
+  }
+  syncEvents();
+
+  $$("#event-filters .filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $$("#event-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      activeEventFilter = chip.dataset.efilter;
+      syncEvents();
+    });
+  });
+
+  /* ---------------- Gallery Filter, Search & Lightbox ---------------- */
   const galleryGrid = $("#gallery-grid");
-  const galleryCards = $$("#gallery-grid .poster-card");
+  const galleryCards = $$("#gallery-grid .gallery-card");
   const galleryCount = $("#gallery-count");
   const gallerySearch = $("#gallery-search");
   const gallerySearchClear = $("#gallery-search-clear");
-  const viewButtons = $$(".view-toggle button");
 
   const lightboxBackdrop = $("#lightbox-backdrop");
   const lightboxStage = $("#lightbox-stage");
@@ -567,7 +410,6 @@
   const lightboxCounter = $("#lightbox-counter");
   const lightboxZoomBtn = $("#lightbox-zoom");
   const lightboxCopyLink = $("#lightbox-copy-link");
-  const lightboxFilmstrip = $("#lightbox-filmstrip");
 
   let activeGalleryFilter = "all";
   let activeGalleryQuery = "";
@@ -579,20 +421,17 @@
     const q = activeGalleryQuery.trim().toLowerCase();
     const matched = [];
     galleryCards.forEach((card) => {
-      const idx = Number(card.dataset.galleryIndex);
-      const item = GALLERY[idx];
+      const item = GALLERY[Number(card.dataset.galleryIndex)];
       if (!item) return;
       const catOk = activeGalleryFilter === "all" || item.category === activeGalleryFilter;
       const queryOk = !q ||
         (item.title || "").toLowerCase().includes(q) ||
         (item.caption || "").toLowerCase().includes(q) ||
-        (item.tag || "").toLowerCase().includes(q) ||
-        (item.category || "").toLowerCase().includes(q);
+        (item.tag || "").toLowerCase().includes(q);
       const show = catOk && queryOk;
       card.hidden = !show;
       if (show) matched.push(item);
     });
-
     activeGalleryItems = matched;
     if (galleryCount) {
       galleryCount.textContent = formatTpl(DATA.gallery?.countTemplate, {
@@ -600,13 +439,11 @@
         total: GALLERY.length
       });
     }
-
     let emptyEl = galleryGrid ? $(".gallery-empty", galleryGrid) : null;
     if (!matched.length && galleryGrid) {
       if (!emptyEl) {
-        emptyEl = document.createElement("div");
+        emptyEl = document.createElement("p");
         emptyEl.className = "gallery-empty";
-        emptyEl.style.columnSpan = "all";
         galleryGrid.appendChild(emptyEl);
       }
       emptyEl.textContent = formatTpl(DATA.gallery?.emptyTemplate, { query: q });
@@ -624,36 +461,20 @@
     });
   });
 
-  if (gallerySearch) {
-    gallerySearch.addEventListener("input", () => {
-      activeGalleryQuery = gallerySearch.value;
-      if (gallerySearchClear) gallerySearchClear.hidden = !activeGalleryQuery;
-      updateGalleryVisibility();
-    });
-  }
+  gallerySearch?.addEventListener("input", () => {
+    activeGalleryQuery = gallerySearch.value;
+    if (gallerySearchClear) gallerySearchClear.hidden = !activeGalleryQuery;
+    updateGalleryVisibility();
+  });
 
-  if (gallerySearchClear) {
-    gallerySearchClear.addEventListener("click", () => {
-      if (gallerySearch) {
-        gallerySearch.value = "";
-        gallerySearch.focus();
-      }
-      activeGalleryQuery = "";
-      gallerySearchClear.hidden = true;
-      updateGalleryVisibility();
-    });
-  }
-
-  viewButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const view = btn.dataset.view;
-      viewButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      galleryGrid?.classList.toggle("is-sheet", view === "sheet");
-    });
+  gallerySearchClear?.addEventListener("click", () => {
+    if (gallerySearch) {
+      gallerySearch.value = "";
+      gallerySearch.focus();
+    }
+    activeGalleryQuery = "";
+    gallerySearchClear.hidden = true;
+    updateGalleryVisibility();
   });
 
   function setLightboxZoom(zoom) {
@@ -662,33 +483,8 @@
     if (lightboxZoomBtn) {
       lightboxZoomBtn.setAttribute("aria-pressed", String(zoom));
       lightboxZoomBtn.textContent = zoom
-        ? (UI.lightbox?.zoomOutLabel || "")
-        : (UI.lightbox?.zoomInLabel || "");
-    }
-    if (!zoom && lightboxStage) {
-      lightboxStage.scrollTop = 0;
-      lightboxStage.scrollLeft = 0;
-    }
-  }
-
-  function renderFilmstrip() {
-    if (!lightboxFilmstrip) return;
-    lightboxFilmstrip.innerHTML = "";
-    activeGalleryItems.forEach((item, idx) => {
-      const thumb = document.createElement("button");
-      thumb.type = "button";
-      thumb.className = `film-thumb ${idx === lightboxIndex ? "is-active" : ""}`;
-      thumb.setAttribute("aria-label", `${UI.lightbox?.jumpToPrefix || ""}${item.title}`);
-      const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = "";
-      thumb.appendChild(img);
-      thumb.addEventListener("click", () => openLightbox(idx, activeGalleryItems));
-      lightboxFilmstrip.appendChild(thumb);
-    });
-    const activeThumb = lightboxFilmstrip.children[lightboxIndex];
-    if (activeThumb?.scrollIntoView) {
-      activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        ? (UI.lightbox?.zoomOutLabel || "Fit")
+        : (UI.lightbox?.zoomInLabel || "Zoom");
     }
   }
 
@@ -703,20 +499,19 @@
     lightboxImg.alt = item.title || "";
     lightboxTitle.textContent = item.title || "";
     lightboxCaption.textContent = item.caption || "";
-    const countText = `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(activeGalleryItems.length).padStart(2, "0")}`;
+    const countText = `${lightboxIndex + 1} / ${activeGalleryItems.length}`;
     lightboxCounter.textContent = item.tag ? `${countText} · ${item.tag}` : countText;
     lightboxDownload.href = item.src;
     lightboxDownload.download = item.src.split("/").pop();
     if (item.url) {
       lightboxLink.href = item.url;
-      lightboxLink.textContent = item.linkLabel || UI.lightbox?.sourceLabel || "";
+      lightboxLink.textContent = item.linkLabel || UI.lightbox?.sourceLabel || "Source";
       lightboxLink.hidden = false;
     } else {
       lightboxLink.hidden = true;
     }
     lightboxBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
-    renderFilmstrip();
   }
 
   function closeLightbox() {
@@ -739,232 +534,39 @@
     if (e.target === lightboxBackdrop) closeLightbox();
   });
 
-  if (lightboxStage) {
-    let lbTouchStartX = 0;
-    lightboxStage.addEventListener("touchstart", (e) => {
-      if (!isZoomed) lbTouchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    lightboxStage.addEventListener("touchend", (e) => {
-      if (isZoomed) return;
-      const dx = e.changedTouches[0].clientX - lbTouchStartX;
-      if (Math.abs(dx) > 54) openLightbox(lightboxIndex + (dx < 0 ? 1 : -1));
-    }, { passive: true });
-  }
-
-  /* ---------------- Statements / Parchas Filtering & Modal ---------------- */
-  const statementRows = $$("#parcha-list .parcha-row");
-  $$("#pamphlet-filters .filter-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      $$("#pamphlet-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
-      chip.classList.add("is-active");
-      const filter = chip.dataset.pfilter;
-      statementRows.forEach((row) => {
-        row.hidden = !(filter === "all" || row.dataset.topic === filter);
-      });
-    });
-  });
-
-  function openStatementModal(id) {
-    const p = STATEMENTS.find((item) => item.id === id);
-    if (!p) return;
-    const actions = [];
-    if (p.imageSrc && p.id !== "st-56-years") {
-      const gIdx = GALLERY.findIndex((g) => g.src === p.imageSrc);
-      if (gIdx !== -1) {
-        actions.push({
-          label: DATA.statements?.inspectOriginalLabel,
-          className: "btn btn-primary",
-          onClick: () => {
-            closeModal();
-            openLightbox(gIdx, GALLERY);
-          }
-        });
-      }
-    }
-    actions.push({
-      label: DATA.statements?.copySummaryLabel,
-      className: "btn btn-outline-dark",
-      onClick: () => copyText(`${p.title} — ${p.summary}`, DATA.statements?.copiedToast || UI.copyFallbackToast)
-    });
-    if (p.externalUrl) {
-      if (p.externalUrl.startsWith("#")) {
-        actions.push({
-          label: p.externalLabel || DATA.statements?.defaultJumpLabel,
-          className: "btn btn-outline-dark",
-          onClick: () => {
-            closeModal();
-            document.querySelector(p.externalUrl)?.scrollIntoView({ behavior: "smooth" });
-          }
-        });
-      } else {
-        actions.push({
-          label: p.externalLabel || DATA.statements?.defaultExternalLabel,
-          className: "btn btn-outline-dark",
-          href: p.externalUrl
-        });
-      }
-    }
-
-    const paragraphs = [...(p.body || [])];
-    if (p.includeContactNote && DATA.contacts) {
-      const obs = (DATA.contacts.officeBearers || [])
-        .map((ob) => `${ob.role} ${ob.name} (${ob.phone})`)
-        .join(" · ");
-      paragraphs.push(`${DATA.contacts.email}${obs ? " · " + obs : ""}`);
-    }
-
-    openModal({
-      eyebrow: `${p.date} · ${p.topic}`,
-      title: p.title,
-      meta: DATA.statements?.modalMeta,
-      paragraphs,
-      actions
-    });
-  }
-
-  /* ---------------- Campus Events Filtering, Saved State & .ics Export ---------------- */
-  const STORAGE_KEY = "sfi_jnu_rsvps_v2";
-  let rsvps = {};
-  try { rsvps = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { rsvps = {}; }
-  let activeEventFilter = "all";
-  const eventList = $("#event-list");
-  const eventRows = $$("#event-list .event-row");
-  const savedEventCount = $("#saved-event-count");
-
-  function downloadICS(ev) {
-    const clean = (s) => (s || "").replace(/[,;]/g, "\\$&").replace(/\n/g, " ");
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      `PRODID:${DATA.events?.icsProdId || ""}`,
-      "BEGIN:VEVENT",
-      `UID:${ev.id}@sfijnuunit`,
-      `DTSTART:${ev.isoDate}`,
-      `DTEND:${ev.isoEnd}`,
-      `SUMMARY:${clean(ev.title)}`,
-      `LOCATION:${clean(ev.venue)}`,
-      `DESCRIPTION:${clean(ev.description)}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${ev.id}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast(formatTpl(DATA.events?.icsToastTemplate, { id: ev.id }));
-  }
-
-  function syncEvents() {
-    const savedTotal = EVENTS.filter((ev) => Boolean(rsvps[ev.id])).length;
-    if (savedEventCount) savedEventCount.textContent = String(savedTotal);
-
-    let shown = 0;
-    eventRows.forEach((row) => {
-      const id = row.dataset.eventId;
-      const ev = EVENTS.find((item) => item.id === id);
-      if (!ev) return;
-      const going = Boolean(rsvps[id]);
-      const match =
-        activeEventFilter === "all" ||
-        (activeEventFilter === "saved" ? going : row.dataset.organiser === activeEventFilter);
-      row.hidden = !match;
-      if (match) shown += 1;
-
-      const countEl = row.querySelector(`[data-rsvp-count="${id}"]`);
-      if (countEl) {
-        countEl.textContent = `${(Number(ev.baseCount) || 0) + (going ? 1 : 0)} ${DATA.events?.interestedSuffix || ""}`;
-      }
-      const btn = row.querySelector(`[data-rsvp-btn="${id}"]`);
-      if (btn) {
-        btn.classList.toggle("is-going", going);
-        btn.setAttribute("aria-pressed", String(going));
-        btn.textContent = going ? (DATA.events?.savedLabel || "") : (DATA.events?.saveLabel || "");
-      }
-    });
-
-    if (eventList) {
-      let emptyEl = $(".event-empty-msg", eventList);
-      if (!shown) {
-        if (!emptyEl) {
-          emptyEl = document.createElement("div");
-          emptyEl.className = "event-empty-msg";
-          emptyEl.style.cssText = "padding:2.5rem 0;font-family:var(--font-mono);font-size:0.84rem;color:var(--text-ink-muted);";
-          eventList.appendChild(emptyEl);
-        }
-        emptyEl.textContent = activeEventFilter === "saved"
-          ? (DATA.events?.emptySaved || "")
-          : (DATA.events?.emptyAll || "");
-      } else if (emptyEl) {
-        emptyEl.remove();
-      }
-    }
-  }
-  syncEvents();
-
-  $$("#event-filters .filter-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      $$("#event-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
-      chip.classList.add("is-active");
-      activeEventFilter = chip.dataset.efilter;
-      syncEvents();
-    });
-  });
-
-  /* ---------------- Delegated Click & Keyboard Actions ---------------- */
+  /* ---------------- Delegated Clicks & Keys ---------------- */
   document.addEventListener("click", (e) => {
     const copyBtn = e.target.closest("[data-copy]");
     if (copyBtn) {
-      const val = copyBtn.dataset.copy;
-      const lbl = copyBtn.dataset.copyLabel || UI.copyDefaultLabel || "";
-      copyText(val, formatTpl(UI.copyToastTemplate, { label: lbl }));
+      copyText(copyBtn.dataset.copy, formatTpl(UI.copyToastTemplate, { label: copyBtn.dataset.copyLabel || UI.copyDefaultLabel }));
       return;
     }
-
-    const inspectEl = e.target.closest("[data-inspect-src]");
-    if (inspectEl) {
-      const src = inspectEl.dataset.inspectSrc;
-      const idx = GALLERY.findIndex((item) => item.src === src);
-      if (idx !== -1) openLightbox(idx, GALLERY);
-      return;
-    }
-
-    const posterCard = e.target.closest("[data-gallery-index]");
-    if (posterCard) {
-      const item = GALLERY[Number(posterCard.dataset.galleryIndex)];
+    const card = e.target.closest("[data-gallery-index]");
+    if (card) {
+      const item = GALLERY[Number(card.dataset.galleryIndex)];
       const idx = item ? activeGalleryItems.indexOf(item) : -1;
       if (idx !== -1) openLightbox(idx, activeGalleryItems);
       return;
     }
-
     const campaignBtn = e.target.closest("[data-open-campaign]");
     if (campaignBtn) {
       openCampaignModal(campaignBtn.dataset.openCampaign);
       return;
     }
-
     const statementBtn = e.target.closest("[data-open-statement]");
     if (statementBtn) {
       openStatementModal(statementBtn.dataset.openStatement);
       return;
     }
-
     const chapterBtn = e.target.closest("[data-chapter-id]");
     if (chapterBtn) {
-      const idx = HISTORY_CHAPTERS.findIndex((ch) => ch.id === chapterBtn.dataset.chapterId);
-      const ch = HISTORY_CHAPTERS[idx];
+      const idx = CHAPTERS.findIndex((ch) => ch.id === chapterBtn.dataset.chapterId);
+      const ch = CHAPTERS[idx];
       if (ch) {
-        const text = `${ch.title} (${ch.year})\n\n${(ch.paragraphs || []).join("\n\n")}`;
-        copyText(text, formatTpl(DATA.history?.copyChapterToastTemplate, { num: String(idx + 1).padStart(2, "0") }));
+        copyText(`${ch.title} (${ch.year})\n\n${(ch.paragraphs || []).join("\n\n")}`, formatTpl(DATA.history?.copyChapterToastTemplate, { num: idx + 1 }));
       }
       return;
     }
-
     const rsvpBtn = e.target.closest("[data-rsvp-btn]");
     if (rsvpBtn) {
       const id = rsvpBtn.dataset.rsvpBtn;
@@ -973,49 +575,23 @@
       rsvps[id] = !rsvps[id];
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvps)); } catch {}
       syncEvents();
-      showToast(
-        rsvps[id]
-          ? formatTpl(DATA.events?.savedToastTemplate, { title: ev.title })
-          : (DATA.events?.removedToast || "")
-      );
+      showToast(rsvps[id] ? formatTpl(DATA.events?.savedToastTemplate, { title: ev.title }) : (DATA.events?.removedToast || ""));
       return;
     }
-
     const icsBtn = e.target.closest("[data-ics-btn]");
     if (icsBtn) {
       const ev = EVENTS.find((item) => item.id === icsBtn.dataset.icsBtn);
       if (ev) downloadICS(ev);
-      return;
-    }
-
-    const jumpFilter = e.target.closest("[data-jump-event-filter]");
-    if (jumpFilter) {
-      const target = jumpFilter.dataset.jumpEventFilter;
-      activeEventFilter = target;
-      $$("#event-filters .filter-chip").forEach((chip) => {
-        chip.classList.toggle("is-active", chip.dataset.efilter === target);
-      });
-      syncEvents();
     }
   });
 
   document.addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-inspect-src]:not(button):not(a)")) {
-      e.preventDefault();
-      const idx = GALLERY.findIndex((item) => item.src === e.target.dataset.inspectSrc);
-      if (idx !== -1) openLightbox(idx, GALLERY);
-      return;
-    }
-
     if (e.key === "Escape") {
-      setDrawerOpen(false);
       closeModal();
       closeLightbox();
     } else if (lightboxBackdrop && !lightboxBackdrop.hidden) {
       if (e.key === "ArrowLeft") openLightbox(lightboxIndex - 1);
       if (e.key === "ArrowRight") openLightbox(lightboxIndex + 1);
-      if (e.key === "+" || e.key === "=") setLightboxZoom(true);
-      if (e.key === "-") setLightboxZoom(false);
     }
   });
 })();

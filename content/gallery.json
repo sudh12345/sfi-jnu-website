@@ -22,16 +22,12 @@
     }
   ],
   "allFilterLabel": "All",
-  "searchPlaceholder": "Search archive...",
-  "searchAriaLabel": "Search official media archive",
+  "searchPlaceholder": "Search photos and posters...",
+  "searchAriaLabel": "Search gallery",
   "clearSearchLabel": "Clear search",
-  "viewGroupLabel": "Gallery layout view",
-  "viewWallLabel": "Wall",
-  "viewSheetLabel": "Sheet",
-  "countTemplate": "Showing {shown} of {total} plates",
-  "integrityNote": "100% Real Official Media · Zero AI Images",
-  "emptyTemplate": "No official plates match \"{query}\". Clear your search or switch category.",
-  "inspectAriaPrefix": "Inspect official plate:",
+  "countTemplate": "Showing {shown} of {total} items",
+  "emptyTemplate": "No items match \"{query}\".",
+  "inspectAriaPrefix": "Open image:",
   "items": [
     {
       "src": "assets/fb-bekhauf-azadi.jpg",
@@ -138,7 +134,7 @@
       "category": "statements",
       "tag": "Solidarity · Facebook",
       "title": "Solidarity with Protesting Contract Workers of JNU",
-      "caption": "Official SFI JNU flyer standing with contractual workers and worker-student unity.",
+      "caption": "SFI JNU flyer standing with contractual workers and worker-student unity.",
       "url": "https://www.facebook.com/sfijnuunit/",
       "linkLabel": "Facebook ↗",
       "visible": true
@@ -178,7 +174,7 @@
       "category": "posters",
       "tag": "Helpdesk · PhD 2026",
       "title": "SFI JNU 2026 PhD Admission Helpdesk",
-      "caption": "Verified unit and JNUSU councillor contacts with WhatsApp group QR for PhD interview applicants.",
+      "caption": "Unit and JNUSU councillor contacts with WhatsApp group QR for PhD interview applicants.",
       "url": "https://www.facebook.com/sfijnuunit/",
       "linkLabel": "Facebook ↗",
       "visible": true
@@ -198,7 +194,7 @@
       "category": "posters",
       "tag": "Membership · 31 Oct 2026",
       "title": "Join SFI JNU — Study & Struggle",
-      "caption": "Official membership poster with QR codes, student rally photo, and unit contacts.",
+      "caption": "Membership poster with QR codes, student rally photo, and unit contacts.",
       "url": "https://x.com/sfijnuunit/status/2116445710501753095",
       "linkLabel": "Original on X ↗",
       "visible": true
@@ -246,12 +242,14 @@
     {
       "src": "assets/banner-march.jpg",
       "category": "marches",
-      "tag": "March · Official Banner",
+      "tag": "March · Banner",
       "title": "Student-Teacher Solidarity March",
-      "caption": "Real photograph from @sfijnuunit banner showing SFI flags and JNUTA marchers demanding equal education.",
+      "caption": "Photograph from @sfijnuunit banner showing SFI flags and JNUTA marchers demanding equal education.",
       "url": "https://x.com/sfijnuunit",
       "linkLabel": "@sfijnuunit on X ↗",
       "visible": true
     }
-  ]
+  ],
+  "title": "Photos and posters",
+  "intro": "Photographs, posters, memorandums, and statements from SFI JNU social channels."
 }

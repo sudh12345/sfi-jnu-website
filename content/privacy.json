@@ -1,41 +1,30 @@
 {
-  "title": "Privacy & Data Policy — SFI JNU Unit",
-  "metaDescription": "Privacy and data-handling policy for the SFI JNU Unit website and membership form.",
-  "eyebrow": "SFI JNU Unit",
-  "heading": "Privacy & Data Policy",
-  "intro": "This website provides public information about SFI JNU Unit activities. The membership and interest form collects only the details needed to respond to a student's enquiry or participation request.",
+  "title": "Privacy Policy — SFI JNU Unit",
+  "metaDescription": "Privacy policy for the SFI JNU Unit website.",
+  "heading": "Privacy policy",
+  "intro": "This is a static website providing public information about SFI JNU Unit activities. It has no user accounts, login system, or website database.",
   "sections": [
     {
-      "heading": "Information collected",
-      "body": "The form may collect a full name, email address, phone number, programme, school or centre, areas of interest, and an optional message.",
-      "visible": true
-    },
-    {
-      "heading": "How information is used",
-      "body": "Submitted details are stored in the unit's website database for membership administration, follow-up, campus welfare work, and event organisation. Information is not sold or used for advertising.",
-      "visible": true
-    },
-    {
-      "heading": "Storage and access",
-      "body": "Data is accessible only through the authenticated SFI JNU admin console. The unit should apply least-privilege access and retain submissions only as long as they are needed for active membership or support purposes.",
-      "visible": true
-    },
-    {
       "heading": "Membership form",
-      "body": "The optional official Google Form is controlled by Google. Google may process form information under Google's own privacy terms. Do not submit sensitive personal or confidential information through this website form.",
+      "body": "The membership form is hosted by Google Forms and governed by Google's own privacy terms. Only share details you are comfortable submitting there.",
       "visible": true
     },
     {
       "heading": "Local browser storage",
-      "body": "The website may store saved event preferences and a non-identifying browser client ID in local browser storage. Admin sessions are stored in session storage and expire according to the server session policy.",
+      "body": "When you bookmark an event, your browser stores that choice locally on your device. It is not sent to any server.",
+      "visible": true
+    },
+    {
+      "heading": "Fonts and external links",
+      "body": "Pages load web fonts from Google Fonts. Links to social media platforms, YouTube, WhatsApp, and sficec.in leave this site and follow those services' own policies.",
       "visible": true
     }
   ],
   "contactSection": {
-    "heading": "Requests, correction, or deletion",
-    "beforeEmail": "To ask for access, correction, or deletion of a membership submission, contact ",
-    "afterEmail": ". Include the submission reference code if available."
+    "heading": "Contact",
+    "beforeEmail": "For questions about this website or your membership form submission, write to ",
+    "afterEmail": "."
   },
-  "backLabel": "← Return to the website",
+  "backLabel": "Back to home",
   "backHref": "index.html"
 }

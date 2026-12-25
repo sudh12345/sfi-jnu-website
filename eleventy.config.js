@@ -1,5 +1,3 @@
-const fs = require("fs");
-const path = require("path");
 const {
   normalizeEvent,
   ensureSlugIds,
@@ -7,25 +5,22 @@ const {
   inferSocialIcon,
 } = require("./src/lib/normalize");
 
+function todayIsoIST() {
+  // Format today's date in IST (UTC+05:30) as YYYY-MM-DD
+  const ist = new Date(Date.now() + (5 * 60 + 30) * 60 * 1000);
+  const p2 = (n) => String(n).padStart(2, "0");
+  return `${ist.getUTCFullYear()}-${p2(ist.getUTCMonth() + 1)}-${p2(ist.getUTCDate())}`;
+}
+
 module.exports = function (eleventyConfig) {
-  // Static asset passthrough
   eleventyConfig.addPassthroughCopy({ assets: "assets" });
   eleventyConfig.addPassthroughCopy({ "styles.css": "styles.css" });
   eleventyConfig.addPassthroughCopy({ "src/js/app.js": "app.js" });
 
-  // Keep legacy admin files accessible in _site until live Pages CMS test passes
-  if (fs.existsSync(path.join(__dirname, "admin.html"))) {
-    eleventyConfig.addPassthroughCopy({ "admin.html": "admin.html" });
-    eleventyConfig.addPassthroughCopy({ "admin.css": "admin.css" });
-    eleventyConfig.addPassthroughCopy({ "admin.js": "admin.js" });
-  }
-
-  // Watch content and assets
   eleventyConfig.addWatchTarget("./content/");
   eleventyConfig.addWatchTarget("./styles.css");
   eleventyConfig.addWatchTarget("./src/js/");
 
-  // Helpers / filters for filtering visible items and computing dynamic values
   eleventyConfig.addFilter("visibleItems", (arr) => {
     if (!Array.isArray(arr)) return [];
     return arr.filter((item) => item && item.visible !== false);
@@ -36,20 +31,21 @@ module.exports = function (eleventyConfig) {
     return arr.map((ev, i) => normalizeEvent(ev, i));
   });
 
-  eleventyConfig.addFilter("ensureIds", (arr, prefix) => {
-    return ensureSlugIds(arr, prefix || "item");
+  eleventyConfig.addFilter("upcomingEvents", (arr) => {
+    if (!Array.isArray(arr)) return [];
+    const today = todayIsoIST();
+    return arr
+      .filter((ev) => ev && ev.visible !== false)
+      .map((ev, i) => normalizeEvent(ev, i))
+      .filter((ev) => !ev.date || ev.date >= today)
+      .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
   });
 
+  eleventyConfig.addFilter("ensureIds", (arr, prefix) => ensureSlugIds(arr, prefix || "item"));
   eleventyConfig.addFilter("telHref", (phone) => telHref(phone));
   eleventyConfig.addFilter("inferSocialIcon", (ch) => inferSocialIcon(ch));
-
   eleventyConfig.addFilter("pad2", (num) => String(num).padStart(2, "0"));
-
-  eleventyConfig.addFilter("replaceToken", (str, token, value) => {
-    if (typeof str !== "string") return "";
-    return str.split(`{${token}}`).join(String(value));
-  });
-
+  eleventyConfig.addFilter("take", (arr, n) => (Array.isArray(arr) ? arr.slice(0, n) : []));
   eleventyConfig.addFilter("findById", (arr, id) => {
     if (!Array.isArray(arr)) return null;
     return arr.find((item) => item && item.id === id) || null;

@@ -1,8 +1,7 @@
-{% set visibleGallery = gallery.items | visibleItems %}
 <div class="modal-backdrop" id="modal-backdrop" hidden>
-  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-dialog">
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button class="modal-close" type="button" id="modal-close" aria-label="{{ ui.modal.closeAriaLabel }}">&times;</button>
-    <p class="eyebrow" id="modal-eyebrow"></p>
+    <p class="modal-eyebrow" id="modal-eyebrow"></p>
     <h2 class="modal-title" id="modal-title"></h2>
     <p class="modal-meta" id="modal-meta"></p>
     <div class="modal-body" id="modal-body"></div>
@@ -11,13 +10,13 @@
 </div>
 
 <div class="lightbox-backdrop" id="lightbox-backdrop" hidden>
-  <div class="lightbox-topbar">
-    <span class="lightbox-counter" id="lightbox-counter">01 / {{ visibleGallery | length | pad2 }}</span>
+  <div class="lightbox-bar">
+    <span id="lightbox-counter"></span>
     <div class="lightbox-tools">
-      <button class="lb-tool-btn" type="button" id="lightbox-zoom" aria-pressed="false">{{ ui.lightbox.zoomInLabel }}</button>
-      <a class="lb-tool-btn" id="lightbox-download" href="#" download>{{ ui.lightbox.downloadLabel }}</a>
-      <a class="lb-tool-btn" id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" hidden>{{ ui.lightbox.sourceLabel }}</a>
-      <button class="lightbox-close" type="button" id="lightbox-close" aria-label="{{ ui.lightbox.closeAriaLabel }}">&times;</button>
+      <button class="lb-btn" type="button" id="lightbox-zoom" aria-pressed="false">{{ ui.lightbox.zoomInLabel }}</button>
+      <a class="lb-btn" id="lightbox-download" href="#" download>{{ ui.lightbox.downloadLabel }}</a>
+      <a class="lb-btn" id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" hidden>{{ ui.lightbox.sourceLabel }}</a>
+      <button class="lb-btn" type="button" id="lightbox-close" aria-label="{{ ui.lightbox.closeAriaLabel }}">&times;</button>
     </div>
   </div>
 
@@ -29,15 +28,12 @@
     <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="{{ ui.lightbox.nextAriaLabel }}">&rarr;</button>
   </div>
 
-  <div class="lightbox-bottom">
-    <div class="lightbox-caption-bar">
-      <div>
-        <strong id="lightbox-title"></strong>
-        <span id="lightbox-caption"></span>
-      </div>
-      <button class="lb-tool-btn" type="button" id="lightbox-copy-link">{{ ui.lightbox.copySourceLabel }}</button>
+  <div class="lightbox-caption">
+    <div>
+      <strong id="lightbox-title"></strong>
+      <span id="lightbox-caption"></span>
     </div>
-    <div class="lightbox-filmstrip" id="lightbox-filmstrip" aria-label="{{ ui.lightbox.filmstripAriaLabel }}"></div>
+    <button class="lb-btn" type="button" id="lightbox-copy-link">{{ ui.lightbox.copySourceLabel }}</button>
   </div>
 </div>
 

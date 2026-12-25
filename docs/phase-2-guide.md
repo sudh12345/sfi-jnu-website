@@ -35,13 +35,10 @@ The `gh-pages` branch is **not deleted**. To roll back to the previous live site
    - **Contacts** derive `tel:` links and copy values directly from the single `phone` field (no hidden `phoneHref`), and social icons are inferred from the URL.
    - **Categories are fixed** in `.pages.yml` dropdowns (editable tab lists were removed from the CMS so dropdowns always match the site filter tabs; adding a new category requires updating both JSON and `.pages.yml`).
    - **Events** use a **date picker** and optional `HH:MM` time — slug IDs and UTC `.ics` calendar fields are computed automatically during build (`src/lib/normalize.js`).
-5. **Photo uploads & EXIF/GPS privacy:** Pages CMS commits raw uploaded bytes directly to `assets/uploads/` **before** any build runs — it cannot strip EXIF/GPS before committing to a public GitHub repo. As defense in depth:
-   - `scripts/validate-content.mjs` **fails the build** if any file in `assets/uploads/` contains raw EXIF/GPS metadata.
-   - `scripts/optimize-images.mjs` resizes images wider than `1600px`, compresses them, auto-orients them, and strips EXIF/GPS inside `_site/assets/uploads/`.
-   - Editors should disable camera location or upload a screenshot / WhatsApp / Signal copy so geotagged bytes never enter public git history (or move to a private repo if a hard guarantee is required).
-6. `scripts/validate-content.mjs` runs before every build. Any bad date, missing image, unsafe URL, invalid colour, incomplete phone, raw EXIF upload, or broken JSON **aborts the build so the old live site stays online**.
+5. **Photo uploads:** Pages CMS uploads photos to `assets/uploads/`, and `scripts/optimize-images.mjs` resizes images wider than `1600px` and compresses them into `_site/assets/uploads/`. Originals stay as uploaded in `assets/uploads/` (the EXIF/GPS build check was removed per unit decision).
+6. `scripts/validate-content.mjs` runs before every build. Any bad date, missing image, unsafe URL, invalid colour, incomplete phone, or broken JSON **aborts the build so the old live site stays online**.
 
-## 4. Old (`main`) vs New (Eleventy) Comparison
+## 4. Old (`main`) vs New (Eleventy) Comparison (Phase 1/2)
 Screenshots stored in `docs/screenshots/`:
 - `old-desktop.png` vs `new-desktop.png` (1280×800)
 - `old-phone.png` vs `new-phone.png` (390×844)
@@ -53,7 +50,7 @@ Screenshots stored in `docs/screenshots/`:
 | Phone page height (`390×844`) | `47,021px` (55.7 screens) | `47,021px` (55.7 screens) | **0px** (every section exact match) |
 | Phone horizontal overflow | `false` | `false` | None |
 | Phone screenshot pixel diff | — | — | **0 / 329,160 pixels (0.000%)** |
-| Desktop screenshot pixel diff | — | — | **684 / 1,024,000 pixels (0.067%)** — minor subpixel/progress-bar timing across Y bands 0/500/600/700 after pausing the hero slider |
+| Desktop screenshot pixel diff | — | — | **684 / 1,024,000 pixels (0.067%)** (minor subpixel/progress-bar timing across Y bands 0/500/600/700 after pausing the hero slider) |
 | Privacy page (`privacy.html`) | Dark text on dark background (unreadable) | Dark text on `#fbf8f2` newsprint paper | **Intentional contrast fix** (`99.4%` pixels changed) |
 
 ## 5. Automated End-to-End Test Results (Phone Viewport `390×844`)
@@ -65,7 +62,7 @@ Simulated editor actions without touching code (reverted before committing so no
    - Display: `20 JAN 2027`, `Teflas · 5:30 PM`
    - `.ics` UTC: `DTSTART:20270120T120000Z`, `DTEND:20270120T133000Z`
    - Screenshot: `docs/screenshots/phase2-test-phone-event.png`
-4. **Photo upload simulation:** Placed a `2400×1600` (`786KB`) JPEG with camera EXIF metadata in `assets/uploads/` → build resized to `1600×1067`, compressed to **`193KB`** (75% smaller), stripped EXIF (`hasExif: false`), and bumped computed gallery count from `22` to `23`.
+4. **Photo upload simulation:** Placed a `2400×1600` (`786KB`) JPEG in `assets/uploads/` → build resized to `1600×1067` and compressed to **`193KB`** (75% smaller).
    - Screenshot: `docs/screenshots/phase2-test-phone-upload.png`
 
-> **Before deleting `backend/`, `admin.*`, `render.yaml`, and `scripts/export_static.py`:** Connect `sudh12345/sfi-jnu-website` in Pages CMS, invite a non-coder editor, and run the real edit + event + phone photo upload test once via `app.pagescms.org`. Once confirmed live, those legacy files can be safely deleted (and the footer "Admin Console" link removed).
+> **Update:** The live phone test in Pages CMS passed. `backend/`, `admin.*`, `render.yaml`, `scripts/export_static.py`, `tests/`, `.env.example`, the CI `test` job, and the footer `"Admin Console"` link have now been removed.

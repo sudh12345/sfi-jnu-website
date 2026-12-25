@@ -1,10 +1,5 @@
 {
-  "eyebrow": "Section 02 · Historical Chronicle · 1966–2026",
-  "titlePrefix": "SFI JNU:",
-  "highlightNum": "56",
-  "titleMid": "Years of Study, Struggle &",
-  "titleEmphasis": "Sacrifices",
-  "lead": "From the passing of the JNU Bill (16 Nov 1966) and the JNU Act (1969) to leading the student-created JNUSU for the maximum number of years since 1971 — the struggles that made JNU affordable, democratic, and inclusive.",
+  "lead": "From the JNU Bill (16 Nov 1966) and JNU Act (1969) to the autonomous JNUSU formed in 1971 and the struggles around admissions, hostels, GSCASH, scholarships, and fees.",
   "milestonesAriaLabel": "Key historical milestones",
   "milestones": [
     {
@@ -32,20 +27,20 @@
       "visible": true
     }
   ],
-  "preludeTag": "Opening Note",
+  "preludeTag": "Opening note",
   "preludeRange": "1966 → Today",
   "preludeText": "On 16th November 1966, the Lok Sabha passed the JNU Bill and the JNU Act came into force in 1969. SFI has been the organisation that has led the JNU Students’ Union (JNUSU) for the maximum number of years ever since the Union was formed in 1971. Whenever students speak of what sets JNU apart across India, the conversation is incomplete without the deprivation points system, GSCASH, Hostel for All, and the ₹268 fee structure. In every fight for gender justice and social justice, the Students’ Federation of India (SFI) has kept those struggles alive — undeterred and uncompromised.",
   "filterAllLabel": "All Chapters",
   "filterAriaLabel": "Filter historical chapters by era",
-  "countAllTemplate": "Showing all {count} historical chapters ({range})",
-  "countOneTemplate": "Showing Chapter {num} of {total} · {year}",
+  "countAllTemplate": "Showing {count} chapters ({range})",
+  "countOneTemplate": "Chapter {num} of {total} — {year}",
   "chronicleRange": "1971–2020",
-  "copyChronicleLabel": "Copy Full Chronicle",
+  "copyChronicleLabel": "Copy full text",
   "copyChronicleTitle": "SFI JNU: 56 YEARS OF STUDY, STRUGGLE AND SACRIFICES",
   "copyChronicleToast": "Full 56-year chronicle copied.",
-  "copyChapterLabel": "Copy Chapter",
+  "copyChapterLabel": "Copy chapter",
   "copyChapterToastTemplate": "Chapter {num} copied.",
-  "chapterFooterPrefix": "SFI JNU Chronicle",
+  "chapterFooterPrefix": "SFI JNU history",
   "surveyHeading": "2006 SFI-JNUSU Campus-Wide Financial Survey",
   "surveySubheading": "Basis for MCM Agitation",
   "chapters": [
@@ -230,5 +225,7 @@
       ],
       "visible": true
     }
-  ]
+  ],
+  "title": "SFI JNU: 56 years of study, struggle and sacrifices",
+  "sourceNote": "The unit is reviewing citations and dates for this chronicle. See docs/content_audit.md in the repository for items flagged for review."
 }

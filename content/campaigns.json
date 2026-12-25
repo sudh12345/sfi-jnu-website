@@ -29,12 +29,9 @@
   "demandCountSingular": "core demand",
   "demandCountPlural": "core demands",
   "actionLabel": "Read demands",
-  "modalEyebrowPrefix": "Campaign",
-  "modalMeta": "SFI JNU Unit — Active Demand Charter",
-  "modalCtaLabel": "Follow on WhatsApp ↗",
+  "modalMeta": "SFI JNU Unit",
+  "modalCtaLabel": "Updates on WhatsApp",
   "modalCtaChannelId": "whatsapp",
-  "inspectPlateLabel": "Inspect Related Plate",
-  "thumbTitle": "Related real unit media",
   "items": [
     {
       "id": "fee-hike",
@@ -114,5 +111,7 @@
       ],
       "visible": true
     }
-  ]
+  ],
+  "title": "Campaigns",
+  "intro": "Current campus issues and demands."
 }

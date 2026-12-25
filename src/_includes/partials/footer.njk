@@ -1,39 +1,39 @@
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <div class="footer-logo-row">
-        <img class="footer-logo" src="{{ site.emblemSrc }}" alt="{{ site.emblemAlt }}" width="48" height="48" />
-        <div>
-          <span class="footer-sfi">{{ site.unitShortName }}</span>
-          <span class="footer-unit">{{ site.organizationName }}</span>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="{{ site.emblemSrc }}" alt="{{ site.emblemAlt }}" width="38" height="38" />
+          <div>
+            <strong>{{ site.unitShortName }}</strong>
+            <span>{{ site.organizationName }}</span>
+          </div>
         </div>
+        <p class="footer-meta">{{ site.motto }}</p>
+        <p class="footer-meta">{{ site.hindiMotto }}</p>
+        <p class="footer-meta">{{ contacts.address }}<br /><a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></p>
+        <p class="footer-meta"><a href="{{ footer.privacyHref }}">{{ footer.privacyLabel }}</a></p>
       </div>
-      <p class="footer-motto">{{ site.motto }}</p>
-      <p class="footer-hindi">{{ site.hindiMotto }}</p>
-      <p class="footer-copy">{{ contacts.address }}<br /><a class="inline-link-light" href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></p>
-      <p class="footer-copy"><a class="inline-link-light" href="{{ footer.privacyHref }}">{{ footer.privacyLabel }}</a></p>
+
+      {%- for col in footer.columns | visibleItems %}
+      <div class="footer-col">
+        <h4>{{ col.heading }}</h4>
+        {%- if col.useSocialChannels %}
+          {%- for ch in contacts.socialChannels | visibleItems %}
+          <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel or ch.name }}</a>
+          {%- endfor %}
+        {%- else %}
+          {%- for link in col.links | visibleItems %}
+          <a href="{{ link.href }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
+          {%- endfor %}
+        {%- endif %}
+      </div>
+      {%- endfor %}
     </div>
 
-    {%- for col in footer.columns | visibleItems %}
-    <div class="footer-col">
-      <h4>{{ col.heading }}</h4>
-      {%- if col.useSocialChannels %}
-        {%- for ch in contacts.socialChannels | visibleItems %}
-        <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.footerLabel or (ch.name + " ↗") }}</a>
-        {%- endfor %}
-      {%- else %}
-        {%- for link in col.links | visibleItems %}
-        <a href="{{ link.href }}"{% if link.id %} id="{{ link.id }}"{% endif %}{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
-        {%- endfor %}
-      {%- endif %}
+    <div class="footer-bottom">
+      <span>{{ footer.bottomText }}</span>
+      <a href="{{ site.nationalUrl }}" target="_blank" rel="noopener noreferrer">{{ site.nationalSublabel }}</a>
     </div>
-    {%- endfor %}
   </div>
-
-  <div class="container footer-bottom">
-    <span>{{ footer.bottomLeft }}</span>
-    <span>{{ footer.bottomRight }}{% if footer.adminLink and footer.adminLink.visible %} &middot; <a class="inline-link-light" href="{{ footer.adminLink.href }}">{{ footer.adminLink.label }}</a>{% endif %}</span>
-  </div>
-
-  <div class="footer-wordmark" aria-hidden="true">{{ footer.wordmark }}</div>
 </footer>

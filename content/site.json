@@ -1,31 +1,17 @@
 {
-  "unitName": "SFI · JNU UNIT",
+  "unitName": "SFI JNU",
   "unitShortName": "SFI JNU",
   "unitFullName": "Students' Federation of India — JNU Unit",
   "organizationName": "Students' Federation of India",
   "campusLocation": "New Delhi",
-  "establishedLabel": "New Delhi · Est. 1970",
-  "coordinates": "28.5402° N, 77.1667° E",
-  "coordinatesFull": "28.5402° N, 77.1667° E · New Mehrauli Rd, New Delhi 110067",
-  "motto": "Independence · Democracy · Socialism",
+  "motto": "Independence, Democracy, Socialism",
   "hindiMotto": "अध्ययन और संघर्ष",
   "emblemSrc": "assets/logo-sfijnu.jpg",
-  "emblemAlt": "SFI JNU official emblem",
-  "bannerSrc": "assets/banner-march.jpg",
-  "bannerAlt": "Real march photograph with white SFI flags and JNUTA banner reading VC Hatao JNU Bachao",
-  "faviconSvg": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c8161d'/%3E%3Cpolygon points='32,11 38.4,25.5 54,26.8 42.1,37.2 45.7,52.5 32,44.4 18.3,52.5 21.9,37.2 10,26.8 25.6,25.5' fill='%23ffffff'/%3E%3C/svg%3E",
+  "emblemAlt": "SFI JNU emblem",
+  "faviconSvg": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c01820'/%3E%3Cpolygon points='32,11 38.4,25.5 54,26.8 42.1,37.2 45.7,52.5 32,44.4 18.3,52.5 21.9,37.2 10,26.8 25.6,25.5' fill='%23ffffff'/%3E%3C/svg%3E",
   "membershipUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform",
-  "membershipEmbedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeCUGpux9UXDgDKb3yVSjzxef4VRsf_WY5mG1mTgFbfBOYFQA/viewform?embedded=true",
-  "membershipIframeTitle": "SFI JNU Unit Membership and Interest Form",
-  "membershipPosterSrc": "assets/post-join.jpg",
-  "membershipPosterAlt": "Official JOIN SFI JNU poster with scannable QR codes and student rally photograph",
+  "joinLabel": "Join SFI",
   "nationalUrl": "https://www.sficec.in/",
-  "nationalLinkLabel": "sficec.in — Central Executive Committee ↗",
-  "nationalFooterLabel": "SFI National (sficec.in) ↗",
-  "nationalSublabel": "Students' Federation of India, New Delhi",
-  "mastheadItems": [
-    { "text": "Students' Federation of India · JNU Unit · New Delhi", "accent": false },
-    { "text": "28.5402° N · 77.1667° E", "accent": true },
-    { "text": "Independence · Democracy · Socialism", "accent": false }
-  ]
+  "nationalLinkLabel": "Students' Federation of India — Central Executive Committee",
+  "nationalSublabel": "sficec.in"
 }

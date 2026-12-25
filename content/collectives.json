@@ -1,48 +1,58 @@
 {
   "items": [
     {
-      "id": "rosc",
-      "theme": "rosc",
-      "logoSrc": "assets/logo-rosc.jpg",
-      "logoAlt": "Red October Study Circle (RoSC) official emblem",
-      "role": "Official Study Circle",
-      "stat": "43 posts · 363 followers",
-      "handle": "@roscjnu",
+      "visible": true,
       "name": "Red October Study Circle",
+      "role": "Study Circle",
+      "handle": "@roscjnu",
+      "stat": "43 posts · 363 followers",
+      "logoSrc": "assets/logo-rosc.jpg",
+      "logoAlt": "Red October Study Circle (RoSC) emblem",
       "bio": "“A progressive reading and discussion forum in JNU. Join us in our sessions and events!”",
       "highlights": [
-        { "lead": "Reading Series:", "text": "Introduction to Marxism–Leninism & Marxian Political Economy" },
-        { "lead": "Discussion:", "text": "The Social Basis of the Women Question — Alexandra Kollontai (13 Nov 2026, Teflas)" },
-        { "lead": "Film Screening:", "text": "The Young Karl Marx dir. Raoul Peck (26 Oct 2026, Teflas)" }
+        {
+          "lead": "Reading Series:",
+          "text": "Introduction to Marxism–Leninism & Marxian Political Economy"
+        },
+        {
+          "lead": "Discussion:",
+          "text": "The Social Basis of the Women Question — Alexandra Kollontai (13 Nov 2026, Teflas)"
+        },
+        {
+          "lead": "Film Screening:",
+          "text": "The Young Karl Marx dir. Raoul Peck (26 Oct 2026, Teflas)"
+        }
       ],
       "followLabel": "Follow @roscjnu ↗",
       "followUrl": "https://www.instagram.com/roscjnu/",
-      "eventsLabel": "See Sessions ↓",
-      "eventsHref": "#events",
-      "eventsFilter": "RoSC",
-      "visible": true
+      "eventsFilter": "RoSC"
     },
     {
-      "id": "dastak",
-      "theme": "dastak",
-      "logoSrc": "assets/logo-dastak.jpg",
-      "logoAlt": "DASTAK JNU official cultural forum logo",
-      "role": "Official Cultural Forum",
-      "stat": "53 posts · 780 followers",
-      "handle": "@dastakjnu",
+      "visible": true,
       "name": "DASTAK JNU",
+      "role": "Cultural Forum",
+      "handle": "@dastakjnu",
+      "stat": "53 posts · 780 followers",
+      "logoSrc": "assets/logo-dastak.jpg",
+      "logoAlt": "DASTAK JNU cultural forum logo",
       "bio": "“Progressive Student Cultural forum based in JNU” — uniting theatre, singing, storytelling, and visual arts.",
       "highlights": [
-        { "lead": "Storytelling Show:", "text": "Circle of Life by Ijaz Ahmed (23 Sept, Teflas)" },
-        { "lead": "Memorial Week:", "text": "Pens of Resistance calligraphy & Theatre Workshop (Teflas)" },
-        { "lead": "Tributes & Open Call:", "text": "Remembering Pete Seeger & Satyajit Ray · Artists welcome in Theatre, Singing & Visual" }
+        {
+          "lead": "Storytelling Show:",
+          "text": "Circle of Life by Ijaz Ahmed (23 Sept, Teflas)"
+        },
+        {
+          "lead": "Memorial Week:",
+          "text": "Pens of Resistance calligraphy & Theatre Workshop (Teflas)"
+        },
+        {
+          "lead": "Tributes & Open Call:",
+          "text": "Remembering Pete Seeger & Satyajit Ray · Artists welcome in Theatre, Singing & Visual"
+        }
       ],
       "followLabel": "Follow @dastakjnu ↗",
       "followUrl": "https://www.instagram.com/dastakjnu/",
-      "eventsLabel": "See Shows ↓",
-      "eventsHref": "#events",
-      "eventsFilter": "Dastak",
-      "visible": true
+      "eventsFilter": "Dastak"
     }
   ]
 }

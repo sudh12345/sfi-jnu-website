@@ -1,24 +1,21 @@
 {
   "copyDefaultLabel": "Value",
   "copyPhoneLabel": "Copy number",
-  "copyPhoneShortLabel": "Copy",
   "copyToastTemplate": "{label} copied.",
-  "copyFallbackToast": "Copied to clipboard.",
+  "copyFallbackToast": "Copied.",
   "modal": {
     "closeAriaLabel": "Close dialog"
   },
   "lightbox": {
-    "zoomInLabel": "Zoom 1.65×",
-    "zoomOutLabel": "Fit 1×",
+    "zoomInLabel": "Zoom",
+    "zoomOutLabel": "Fit",
     "downloadLabel": "Download",
-    "sourceLabel": "Source ↗",
-    "closeAriaLabel": "Close lightbox",
+    "sourceLabel": "Source",
+    "closeAriaLabel": "Close image viewer",
     "prevAriaLabel": "Previous image",
     "nextAriaLabel": "Next image",
-    "copySourceLabel": "Copy source link",
-    "sourceCopiedToast": "Source URL copied.",
-    "filmstripAriaLabel": "Gallery filmstrip",
-    "jumpToPrefix": "Jump to "
+    "copySourceLabel": "Copy link",
+    "sourceCopiedToast": "Link copied."
   },
   "phoneSuffix": "'s number"
 }

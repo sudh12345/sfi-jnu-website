@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+permalink: /gallery.html
+activeNav: Gallery
+eleventyComputed:
+  pageTitle: "{{ gallery.title }} — {{ site.unitName }}"
+  pageDescription: "{{ gallery.intro }}"
+---
+{% set visibleCats = gallery.categories | visibleItems -%}
+{% set visibleItems = gallery.items | visibleItems -%}
+{% set totalGallery = visibleItems | length -%}
+<div class="page-header">
+  <div class="container">
+    <h1>{{ gallery.title }}</h1>
+    {%- if gallery.intro %}<p>{{ gallery.intro }}</p>{% endif %}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-toolbar">
+      <div class="filter-bar" role="group" aria-label="Filter gallery by category" id="gallery-filters" style="margin-bottom:0;">
+        <button class="filter-chip is-active" type="button" data-gfilter="all">{{ gallery.allFilterLabel }} ({{ totalGallery }})</button>
+        {%- for cat in visibleCats %}
+        <button class="filter-chip" type="button" data-gfilter="{{ cat.id }}">{{ cat.label }}</button>
+        {%- endfor %}
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="gallery-search" placeholder="{{ gallery.searchPlaceholder }}" aria-label="{{ gallery.searchAriaLabel }}" />
+        <button type="button" id="gallery-search-clear" aria-label="{{ gallery.clearSearchLabel }}" hidden>&times;</button>
+      </div>
+    </div>
+
+    <div class="gallery-count" id="gallery-count" aria-live="polite">{{ gallery.countTemplate | formatTemplate({ shown: totalGallery, total: totalGallery }) }}</div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      {%- for item in visibleItems %}
+      <button type="button" class="gallery-card" data-category="{{ item.category }}" data-gallery-index="{{ loop.index0 }}" aria-label="{{ gallery.inspectAriaPrefix }} {{ item.title }}">
+        <img src="{{ item.src }}" alt="{{ item.title }}" loading="lazy" />
+        <div class="gallery-card-meta">
+          {%- if item.tag %}<span class="gallery-card-tag">{{ item.tag }}</span>{% endif %}
+          <h3>{{ item.title }}</h3>
+          {%- if item.caption %}<p>{{ item.caption }}</p>{% endif %}
+        </div>
+      </button>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

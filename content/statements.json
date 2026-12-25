@@ -18,13 +18,11 @@
   ],
   "allFilterLabel": "All",
   "readLabel": "Read",
-  "placeholderLabel": "Text Docket",
-  "modalMeta": "SFI JNU Unit — Official Reading Room",
-  "inspectOriginalLabel": "Inspect Original Scan",
-  "copySummaryLabel": "Copy Summary",
-  "copiedToast": "Statement summary copied.",
-  "defaultExternalLabel": "Open Source ↗",
-  "defaultJumpLabel": "Jump to Section ↓",
+  "modalMeta": "SFI JNU Unit",
+  "copySummaryLabel": "Copy summary",
+  "copiedToast": "Summary copied.",
+  "defaultExternalLabel": "Open link",
+  "defaultJumpLabel": "Open page",
   "items": [
     {
       "id": "st-56-years",
@@ -34,11 +32,11 @@
       "summary": "Complete historical chronicle — autonomous JNUSU (1971), deprivation points, Emergency resistance, Hostel for All, GSCASH (1999), 2006 MCM survey, and 2019 Fees Must Fall.",
       "imageSrc": "assets/banner-march.jpg",
       "body": [
-        "Spanning 56 years from the JNU Bill (16 Nov 1966) and JNU Act (1969) through the formation of the autonomous JNUSU in 1971 and the historic 2019–20 Fees Must Fall movement, this chronicle documents the struggles that built JNU's inclusive public education model.",
-        "Scroll directly to Section 02 — Historical Chronicle (#history) to read all 8 chapters, filter by era, explore the 2006 MCM survey data bars, or copy the full text."
+        "Chronicle spanning the JNU Bill (16 Nov 1966), the JNU Act (1969), the autonomous JNUSU (1971), deprivation points, Emergency resistance, Hostel for All, GSCASH (1999), the 2006 MCM survey, and the 2019–20 fee hike movement.",
+        "Open the History page to read all 8 chapters and filter by period."
       ],
-      "externalUrl": "#history",
-      "externalLabel": "Jump to Full Chronicle ↓",
+      "externalUrl": "history.html",
+      "externalLabel": "Read history timeline",
       "visible": true
     },
     {
@@ -46,7 +44,7 @@
       "date": "PhD 2026–27",
       "topic": "Statement",
       "title": "Reservation Violation in JNU PhD Admissions Prospectus 2026–27",
-      "summary": "Official SFI JNU data analysis examining statutory reservation shortfalls and roster implementation in PhD admissions.",
+      "summary": "SFI JNU data analysis examining statutory reservation shortfalls and roster implementation in PhD admissions.",
       "imageSrc": "assets/fb-reservation-statement.jpg",
       "body": [
         "Published on SFI JNU Unit's official Facebook page, this statement documents centre-wise discrepancies in SC/ST/OBC reservation compliance and calls for transparent roster implementation across PhD admissions.",
@@ -61,7 +59,7 @@
       "date": "Campus",
       "topic": "Statement",
       "title": "SFI Stands in Solidarity with Protesting Contract Workers of JNU",
-      "summary": "Official solidarity note affirming worker-student unity and demanding the protection of contractual workers' rights.",
+      "summary": "Solidarity note affirming worker-student unity and demanding the protection of contractual workers' rights.",
       "imageSrc": "assets/fb-workers-solidarity.jpg",
       "body": [
         "SFI JNU Unit affirmed full solidarity with protesting contractual workers demanding fair wages, timely payments, safe working conditions, and dignity on campus.",
@@ -104,7 +102,7 @@
       "date": "14 Aug 2026",
       "topic": "Statement",
       "title": "Hindutva Intimidation Cannot Be the Measure of Democracy",
-      "summary": "Official SFI JNU Unit condemnation of the cancellation of Prof. Zoya Hasan's Independence Day address at Sardar Patel Vidyalaya.",
+      "summary": "SFI JNU Unit condemnation of the cancellation of Prof. Zoya Hasan's Independence Day address at Sardar Patel Vidyalaya.",
       "imageSrc": "assets/post-statement.jpg",
       "body": [
         "The Students' Federation of India, JNU, unequivocally condemns the cancellation of Prof. Zoya Hasan's address at Sardar Patel Vidyalaya's Independence Day celebration following VHP protests outside the school and Delhi Police intervention.",
@@ -155,5 +153,11 @@
       "visible": true,
       "includeContactNote": true
     }
-  ]
+  ],
+  "title": "Statements and pamphlets",
+  "intro": "Statements, notes, memorandums, and reading guides published by SFI JNU.",
+  "homeHeading": "Latest statements",
+  "homeAllLabel": "View all statements",
+  "homeAllHref": "statements.html",
+  "viewImageLabel": "View image"
 }
